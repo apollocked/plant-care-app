@@ -1,6 +1,13 @@
+import 'dart:io';
 import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:flutter/material.dart';
+import 'package:plant_care_app/core/app_global.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
+import 'package:plant_care_app/data/services/storage_service.dart';
+import 'package:plant_care_app/logic/plant_viewmodel.dart';
+import 'package:plant_care_app/presentation/pages/home_page.dart';
+import 'package:plant_care_app/presentation/pages/plant_details_page.dart';
+import 'package:provider/provider.dart';
 
 const String basicChannelKey = 'basic_channel';
 const String scheduledChannelKey = 'scheduled_channel';
@@ -13,6 +20,48 @@ int notificationIdForPlant(String plantId, PlantReminderType type) {
     return hash * 10 + 1;
   }
   return hash * 10 + 2;
+}
+
+@pragma('vm:entry-point')
+Future<void> onActionReceivedMethod(ReceivedAction receivedAction) async {
+  if (receivedAction.buttonKeyPressed == 'MARK_DONE') {
+    await _markDone(receivedAction);
+    return;
+  }
+  if (receivedAction.channelKey == basicChannelKey && Platform.isIOS) {
+    final int badgeCount = await AwesomeNotifications().getGlobalBadgeCounter();
+    await AwesomeNotifications().setGlobalBadgeCounter(badgeCount - 1);
+  }
+  final String? plantId = receivedAction.payload?['plantId'];
+  if (plantId == null || plantId.isEmpty) {
+    navigatorKey.currentState?.pushAndRemoveUntil(
+      MaterialPageRoute(
+        builder: (_) => HomePage(storageService: StorageService()),
+      ),
+      (route) => route.isFirst,
+    );
+    return;
+  }
+  navigatorKey.currentState?.push(
+    MaterialPageRoute(builder: (_) => PlantDetailsPage(plantId: plantId)),
+  );
+}
+
+Future<void> _markDone(ReceivedAction receivedAction) async {
+  final ctx = navigatorKey.currentContext;
+  if (ctx == null) return;
+  final vm = ctx.read<PlantViewModel>();
+  final String? plantId = receivedAction.payload?['plantId'];
+  final String? reminderType = receivedAction.payload?['reminderType'];
+  if (plantId == null || reminderType == null) return;
+  final plant = vm.getPlantById(plantId);
+  if (plant == null) return;
+  if (reminderType == 'water') {
+    plant.lastWateredAt = DateTime.now();
+  } else {
+    plant.lastFedAt = DateTime.now();
+  }
+  await vm.updatePlant(plant, ctx);
 }
 
 Future<void> createPlantReminderNotification({
@@ -47,6 +96,7 @@ Future<void> createPlantReminderNotification({
       NotificationActionButton(
         key: 'MARK_DONE',
         label: l10n.notifActionMarkDone,
+        actionType: ActionType.SilentAction,
       ),
     ],
     schedule: NotificationCalendar(
@@ -55,6 +105,7 @@ Future<void> createPlantReminderNotification({
       second: 0,
       millisecond: 0,
       repeats: true,
+      timeZone: await AwesomeNotifications().getLocalTimeZoneIdentifier(),
     ),
   );
 }

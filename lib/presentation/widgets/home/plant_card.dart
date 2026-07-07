@@ -3,7 +3,7 @@ import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/theme/app_colors.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
 import 'package:plant_care_app/logic/plant_viewmodel.dart';
-import 'package:plant_care_app/main.dart' as app;
+import 'package:plant_care_app/core/app_global.dart' as app;
 import 'package:plant_care_app/presentation/widgets/details/delete_plant_dialog.dart';
 import 'package:plant_care_app/presentation/widgets/settings/glass_container.dart';
 import 'package:plant_care_app/presentation/widgets/home/plant_card_components.dart';

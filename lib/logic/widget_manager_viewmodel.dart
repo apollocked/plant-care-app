@@ -3,7 +3,7 @@ import 'package:home_widget/home_widget.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
 import 'package:plant_care_app/logic/language_viewmodel.dart';
-import 'package:plant_care_app/main.dart';
+import 'package:plant_care_app/core/app_global.dart';
 import 'package:plant_care_app/presentation/widgets/home_screen_widget/plant_widget_canvas.dart';
 import 'package:provider/provider.dart';
 

@@ -1,8 +1,6 @@
-import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:flutter/material.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
-import 'package:plant_care_app/core/notifications/notification_controller.dart';
 import 'package:plant_care_app/presentation/pages/plant_details_page.dart';
 import 'package:plant_care_app/presentation/widgets/home/add_plant_fab.dart';
 import 'package:plant_care_app/presentation/widgets/home/empty_state.dart';
@@ -56,16 +54,6 @@ class _HomePageState extends State<HomePage>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _startTourOrRequestPermission();
     });
-
-    AwesomeNotifications().setListeners(
-      onNotificationCreatedMethod:
-          NotificationController.onNotificationCreatedMethod,
-      onActionReceivedMethod: NotificationController.onActionReceivedMethod,
-      onNotificationDisplayedMethod:
-          NotificationController.onNotificationDisplayedMethod,
-      onDismissActionReceivedMethod:
-          NotificationController.onDismissActionReceivedMethod,
-    );
   }
 
   @override
@@ -101,7 +89,6 @@ class _HomePageState extends State<HomePage>
   void _scrollToUrgentPlants() {
     if (!mounted) return;
     setState(() => _highlightUrgent = true);
-
     Future.delayed(const Duration(milliseconds: 300), () {
       if (mounted) {
         _scrollController.animateTo(
@@ -111,7 +98,6 @@ class _HomePageState extends State<HomePage>
         );
       }
     });
-
     Future.delayed(const Duration(seconds: 3), () {
       if (mounted) {
         setState(() => _highlightUrgent = false);
@@ -122,20 +108,16 @@ class _HomePageState extends State<HomePage>
   @override
   Widget build(BuildContext context) {
     final PlantViewModel plantVm = context.watch<PlantViewModel>();
-
     final ThemeViewModel themeVm = context.watch<ThemeViewModel>();
     final bool isDark = themeVm.isDarkMode;
     final ColorScheme scheme = Theme.of(context).colorScheme;
     final loc = AppLocalizations.of(context)!;
     final int plantCount = plantVm.plants.length;
-
     final int urgent = plantVm.plants
         .where((p) => p.needsWaterNow || p.needsFoodNow)
         .length;
-
     return Scaffold(
       extendBodyBehindAppBar: true,
-
       appBar: HomeAppBar(
         isDark: isDark,
         onSurface: scheme.onSurface,
@@ -147,7 +129,6 @@ class _HomePageState extends State<HomePage>
           MaterialPageRoute(builder: (_) => const SettingsPage()),
         ),
       ),
-
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(

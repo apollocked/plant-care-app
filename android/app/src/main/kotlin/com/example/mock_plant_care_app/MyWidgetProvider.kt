@@ -25,8 +25,21 @@ class MyWidgetProvider : HomeWidgetProvider() {
             Intent(context, MainActivity::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
+        // The app draws pictures ahead for the days on which the numbers
+        // change, as "startMillis:key,startMillis:key". Showing the newest
+        // one whose day has started keeps the widget right while the app is
+        // closed.
+        val now = System.currentTimeMillis()
+        val pictureKey = widgetData.getString("widget_schedule", null)
+            ?.split(',')
+            ?.mapNotNull { entry ->
+                val parts = entry.split(':')
+                val from = parts.getOrNull(0)?.toLongOrNull()
+                if (parts.size == 2 && from != null && from <= now) parts[1] else null
+            }
+            ?.lastOrNull() ?: "widget_image_path"
         for (appWidgetId in appWidgetIds) {
-            val imagePath = widgetData.getString("widget_image_path", null)
+            val imagePath = widgetData.getString(pictureKey, null)
             val views = RemoteViews(context.packageName, R.layout.widget_layout)
             views.setOnClickPendingIntent(R.id.widget_root, openApp)
 

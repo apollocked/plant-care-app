@@ -3,6 +3,7 @@ import 'package:home_widget/home_widget.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
 import 'package:plant_care_app/core/theme/app_theme.dart';
+import 'package:plant_care_app/logic/care_plan.dart';
 import 'package:plant_care_app/logic/language_viewmodel.dart';
 import 'package:plant_care_app/logic/theme_viewmodel.dart';
 import 'package:plant_care_app/core/app_global.dart';
@@ -13,6 +14,7 @@ class WidgetManager {
   static const String _androidWidgetName = 'MyWidgetProvider';
   static const String _iosWidgetName = 'MyWidgetExtension';
   static const String _widgetKey = 'widget_image_path';
+  static const String _scheduleKey = 'widget_schedule';
 
   static Future<bool> updateHomeScreenWidget(List<PlantModel> plants) async {
     try {
@@ -32,38 +34,40 @@ class WidgetManager {
           : AppTheme.lightTheme;
       debugPrint('🎨 Widget: Using locale: ${locale.languageCode}');
 
-      final int total = plants.length;
-      final int needWater = plants.where((p) => p.needsWaterNow).length;
-      final int needFood = plants.where((p) => p.needsFoodNow).length;
-      final int happy =
-          total - plants.where((p) => p.needsWaterNow || p.needsFoodNow).length;
-
-      debugPrint(
-        '🎨 Widget: Stats - Total: $total, Happy: $happy, Water: $needWater, Food: $needFood',
-      );
-
-      await HomeWidget.renderFlutterWidget(
-        Theme(
-          data: theme,
-          child: PlantWidgetCanvas(
-            total: total,
-            happy: happy,
-            needWater: needWater,
-            needFood: needFood,
-            locale: locale,
-            textMyPlants: l10n.myPlants,
-            textTotal: l10n.statTotal,
-            textHealthy: l10n.statHealthy,
-            textWater: l10n.statWater,
-            textFeed: l10n.statFeed,
+      // The widget is a saved picture and cannot count by itself. So that it
+      // stays right while the app is closed, one picture is drawn for today
+      // and one for each coming day on which the numbers change; the Android
+      // side shows the newest one whose day has started.
+      final List<String> schedule = <String>[];
+      for (final day in widgetDays(plants, DateTime.now())) {
+        final String key = schedule.isEmpty
+            ? _widgetKey
+            : '${_widgetKey}_${schedule.length}';
+        await HomeWidget.renderFlutterWidget(
+          Theme(
+            data: theme,
+            child: PlantWidgetCanvas(
+              total: plants.length,
+              happy: day.happy,
+              needWater: day.needWater,
+              needFood: day.needFood,
+              locale: locale,
+              textMyPlants: l10n.myPlants,
+              textTotal: l10n.statTotal,
+              textHealthy: l10n.statHealthy,
+              textWater: l10n.statWater,
+              textFeed: l10n.statFeed,
+            ),
           ),
-        ),
-        key: _widgetKey,
-        logicalSize: const Size(360, 180),
-        pixelRatio: 3.0,
-      );
+          key: key,
+          logicalSize: const Size(360, 180),
+          pixelRatio: 3.0,
+        );
+        schedule.add('${day.from.millisecondsSinceEpoch}:$key');
+      }
+      await HomeWidget.saveWidgetData<String>(_scheduleKey, schedule.join(','));
 
-      debugPrint('✅ Widget: Rendered successfully');
+      debugPrint('✅ Widget: Rendered ${schedule.length} day(s)');
 
       await HomeWidget.updateWidget(
         androidName: _androidWidgetName,

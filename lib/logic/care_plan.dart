@@ -92,3 +92,40 @@ int? overwateredCount(PlantModel plant, int suggestedDays, DateTime now) {
       ? count
       : null;
 }
+
+/// What the home screen widget shows from [now] on: today's numbers, then one
+/// entry for each later day on which they change.
+///
+/// shortcut: looks [days] ahead. If the app stays closed longer, the widget
+/// keeps the last entry; count on the Android side if that ever matters.
+List<({DateTime from, int happy, int needWater, int needFood})> widgetDays(
+  Iterable<PlantModel> plants,
+  DateTime now, {
+  int days = 14,
+}) {
+  final List<({DateTime from, int happy, int needWater, int needFood})> result =
+      <({DateTime from, int happy, int needWater, int needFood})>[];
+  for (int d = 0; d < days; d++) {
+    final DateTime day = DateTime(now.year, now.month, now.day + d);
+    int happy = 0, needWater = 0, needFood = 0;
+    for (final PlantModel p in plants) {
+      final bool water = p.waterItem.isDueOn(day);
+      final bool food = p.feedItem.isDueOn(day);
+      if (water) needWater++;
+      if (food) needFood++;
+      if (!water && !food) happy++;
+    }
+    if (result.isEmpty ||
+        result.last.happy != happy ||
+        result.last.needWater != needWater ||
+        result.last.needFood != needFood) {
+      result.add((
+        from: day,
+        happy: happy,
+        needWater: needWater,
+        needFood: needFood,
+      ));
+    }
+  }
+  return result;
+}

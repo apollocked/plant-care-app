@@ -137,4 +137,31 @@ void main() {
     expect(overwateredCount(plant(log: every(14)), 14, now), isNull);
     expect(overwateredCount(plant(log: every(7)), 14, now), 3);
   });
+
+  group('widgetDays', () {
+    test('has today, then only the days on which the numbers change', () {
+      final DateTime now = DateTime(2027, 1, 10, 15);
+      final days = widgetDays(
+        [
+          // Watered today, every 3 days: due from the 13th.
+          plant(id: 'a', watered: now, fed: now, water: 3),
+          // Overdue since the 9th.
+          plant(id: 'b', watered: DateTime(2027, 1, 2), fed: now, water: 7),
+        ],
+        now,
+      );
+      expect(days.map((d) => d.from), [
+        DateTime(2027, 1, 10),
+        DateTime(2027, 1, 13),
+      ]);
+      expect(days.first.needWater, 1);
+      expect(days.first.happy, 1);
+      expect(days.last.needWater, 2);
+      expect(days.last.happy, 0);
+    });
+
+    test('an empty garden still has a picture for today', () {
+      expect(widgetDays(const [], DateTime(2027, 1, 10)).single.happy, 0);
+    });
+  });
 }

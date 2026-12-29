@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
+import 'package:plant_care_app/core/theme/app_theme.dart';
 import 'package:plant_care_app/logic/language_viewmodel.dart';
+import 'package:plant_care_app/logic/theme_viewmodel.dart';
 import 'package:plant_care_app/core/app_global.dart';
 import 'package:plant_care_app/presentation/widgets/home_screen_widget/plant_widget_canvas.dart';
 import 'package:provider/provider.dart';
@@ -21,13 +23,13 @@ class WidgetManager {
         return false;
       }
 
-      final l10n = AppLocalizations.of(context);
-      if (l10n == null) {
-        debugPrint('❌ Widget: No localization available');
-        return false;
-      }
-
+      // Read the settings themselves: right after a language or theme change
+      // the widget tree still holds the old ones.
       final locale = context.read<LanguageService>().locale;
+      final l10n = lookupAppLocalizations(locale);
+      final ThemeData theme = context.read<ThemeViewModel>().isDarkMode
+          ? AppTheme.darkTheme
+          : AppTheme.lightTheme;
       debugPrint('🎨 Widget: Using locale: ${locale.languageCode}');
 
       final int total = plants.length;
@@ -42,7 +44,7 @@ class WidgetManager {
 
       await HomeWidget.renderFlutterWidget(
         Theme(
-          data: Theme.of(context),
+          data: theme,
           child: PlantWidgetCanvas(
             total: total,
             happy: happy,

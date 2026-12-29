@@ -1,27 +1,17 @@
-// ignore_for_file: unused_field
-
 import 'package:flutter/material.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
 import 'package:plant_care_app/data/plant_library.dart';
-import 'package:plant_care_app/data/services/notification_service.dart';
-import 'package:plant_care_app/data/services/storage_service.dart';
 
 class AddPlantViewModel extends ChangeNotifier {
-  AddPlantViewModel(this._storageService, this._notificationService);
-
-  final StorageService _storageService;
-  final NotificationService _notificationService;
-
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final TextEditingController nameCtrl = TextEditingController();
   final TextEditingController speciesCtrl = TextEditingController();
-  final TextEditingController waterDaysCtrl = TextEditingController(text: '2');
+  final TextEditingController waterDaysCtrl = TextEditingController(text: '7');
   final TextEditingController feedDaysCtrl = TextEditingController(text: '1');
 
   TimeOfDay waterTime = const TimeOfDay(hour: 9, minute: 0);
   TimeOfDay feedTime = const TimeOfDay(hour: 10, minute: 0);
   bool remindersEnabled = true;
-  bool isSaving = false;
 
   bool waterUnitIsWeeks = false;
   bool feedUnitIsWeeks = true;

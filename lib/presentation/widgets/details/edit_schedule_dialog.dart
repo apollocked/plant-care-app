@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
 import 'package:plant_care_app/logic/plant_viewmodel.dart';
+import 'package:plant_care_app/presentation/widgets/add/form_helpers.dart';
 
 class EditScheduleDialog extends StatefulWidget {
   const EditScheduleDialog({super.key, required this.plant, required this.vm});
@@ -14,6 +15,7 @@ class EditScheduleDialog extends StatefulWidget {
 }
 
 class _EditScheduleDialogState extends State<EditScheduleDialog> {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   late TextEditingController _waterIntervalCtrl;
   late TextEditingController _feedIntervalCtrl;
   late TimeOfDay _waterTime;
@@ -39,15 +41,11 @@ class _EditScheduleDialogState extends State<EditScheduleDialog> {
   }
 
   Future<void> _save() async {
-    // An empty or zero interval keeps the current one.
-    final int water = int.tryParse(_waterIntervalCtrl.text) ?? 0;
-    final int feed = int.tryParse(_feedIntervalCtrl.text) ?? 0;
-    if (water > 0) {
-      widget.plant.waterIntervalDays = _waterInWeeks ? water * 7 : water;
-    }
-    if (feed > 0) {
-      widget.plant.feedIntervalDays = _feedInWeeks ? feed * 7 : feed;
-    }
+    if (!_formKey.currentState!.validate()) return;
+    final int water = int.parse(_waterIntervalCtrl.text);
+    final int feed = int.parse(_feedIntervalCtrl.text);
+    widget.plant.waterIntervalDays = _waterInWeeks ? water * 7 : water;
+    widget.plant.feedIntervalDays = _feedInWeeks ? feed * 7 : feed;
     widget.plant.waterReminderTime = _waterTime;
     widget.plant.feedReminderTime = _feedTime;
 
@@ -60,11 +58,17 @@ class _EditScheduleDialogState extends State<EditScheduleDialog> {
     final loc = AppLocalizations.of(context)!;
     return AlertDialog(
       title: Text(loc.editCareSchedule),
-      content: SingleChildScrollView(
-        child: Column(
+      content: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
+          child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _buildIntervalField(loc.labelWateringInterval, _waterIntervalCtrl),
+            _buildIntervalField(
+              loc.labelWateringInterval,
+              _waterIntervalCtrl,
+              _waterInWeeks,
+            ),
             _buildUnitToggle(_waterInWeeks, (v) => setState(() {
               if (_waterInWeeks == v) return;
               final int cur = int.tryParse(_waterIntervalCtrl.text) ?? 0;
@@ -78,7 +82,11 @@ class _EditScheduleDialogState extends State<EditScheduleDialog> {
               _waterInWeeks = v;
             })),
             const SizedBox(height: 12),
-            _buildIntervalField(loc.labelFeedingInterval, _feedIntervalCtrl),
+            _buildIntervalField(
+              loc.labelFeedingInterval,
+              _feedIntervalCtrl,
+              _feedInWeeks,
+            ),
             _buildUnitToggle(_feedInWeeks, (v) => setState(() {
               if (_feedInWeeks == v) return;
               final int cur = int.tryParse(_feedIntervalCtrl.text) ?? 0;
@@ -104,6 +112,7 @@ class _EditScheduleDialogState extends State<EditScheduleDialog> {
               (t) => setState(() => _feedTime = t),
             ),
           ],
+          ),
         ),
       ),
       actions: [
@@ -116,12 +125,21 @@ class _EditScheduleDialogState extends State<EditScheduleDialog> {
     );
   }
 
-  Widget _buildIntervalField(String label, TextEditingController ctrl) {
-    return TextField(
+  Widget _buildIntervalField(
+    String label,
+    TextEditingController ctrl,
+    bool weeks,
+  ) {
+    final loc = AppLocalizations.of(context)!;
+    return TextFormField(
       controller: ctrl,
       keyboardType: TextInputType.number,
       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-      decoration: InputDecoration(labelText: label),
+      decoration: InputDecoration(
+        labelText: label,
+        suffixText: weeks ? loc.suffixWeeks : loc.suffixDays,
+      ),
+      validator: (String? v) => validatePositiveInt(v, loc, weeks: weeks),
     );
   }
 

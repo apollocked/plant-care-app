@@ -158,8 +158,15 @@ class PlantModel {
       libraryId: map['libraryId'] as String?,
       lastWateredAt: DateTime.parse(map['lastWateredAt'] as String),
       lastFedAt: DateTime.parse(map['lastFedAt'] as String),
-      waterIntervalDays: map['waterIntervalDays'] as int,
-      feedIntervalDays: map['feedIntervalDays'] as int,
+      // Older versions accepted any number; a huge one broke every start.
+      waterIntervalDays: (map['waterIntervalDays'] as int).clamp(
+        1,
+        maxIntervalDays,
+      ),
+      feedIntervalDays: (map['feedIntervalDays'] as int).clamp(
+        1,
+        maxIntervalDays,
+      ),
       waterReminderHour: map['waterReminderHour'] as int,
       waterReminderMinute: map['waterReminderMinute'] as int,
       feedReminderHour: map['feedReminderHour'] as int,

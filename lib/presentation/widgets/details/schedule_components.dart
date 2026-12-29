@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
+import 'package:plant_care_app/core/l10n/care_labels.dart';
 import 'package:plant_care_app/core/theme/app_colors.dart';
 
 class ScheduleRow extends StatelessWidget {
@@ -107,7 +107,8 @@ class UpcomingDateRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                label,
+                // A date already passed is not "next" any more.
+                isOverdue ? loc.wasDue : label,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   fontSize: 13,
                 ),
@@ -124,7 +125,7 @@ class UpcomingDateRow extends StatelessWidget {
           ),
         ),
         Text(
-          DateFormat('MMM d, h:mm a').format(date),
+          dateTimeLabel(context, date),
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
             fontWeight: FontWeight.w600,
             color: active,

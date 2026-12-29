@@ -9,9 +9,22 @@ class LanguageService extends ChangeNotifier {
   Locale get locale => _locale;
 
   void loadLocale() {
-    final String? languageCode = _storageService.getLanguage();
-    if (languageCode != null &&
-        L10n.all.any((l) => l.languageCode == languageCode)) {
+    String? languageCode = _storageService.getLanguage();
+    if (languageCode == null) {
+      // A first start follows the phone. People who already use the app got
+      // English without choosing it, so they keep it. Saved because reminders
+      // and the widget read the language from storage.
+      String phone =
+          WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+      if (phone == 'ckb') phone = 'ku'; // Android's code for Sorani Kurdish
+      languageCode =
+          _storageService.getIsFirstTime() &&
+              L10n.all.any((l) => l.languageCode == phone)
+          ? phone
+          : 'en';
+      _storageService.saveLanguage(languageCode);
+    }
+    if (L10n.all.any((l) => l.languageCode == languageCode)) {
       _locale = Locale(languageCode);
       notifyListeners();
     }

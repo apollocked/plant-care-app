@@ -94,10 +94,10 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'plants',
-      one: 'plant',
+      other: '$count plants need care',
+      one: '$count plant needs care',
     );
-    return '$count $_temp0 need care';
+    return '$_temp0';
   }
 
   @override
@@ -168,7 +168,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noPlantsDesc =>
-      'Add your first plant and start tracking its care schedule with daily reminders.';
+      'Add your first plant and start tracking its care schedule, with reminders on the days care is due.';
 
   @override
   String get noPlantsHint => '🌱 Tap \"Add Plant\" to get started';
@@ -243,7 +243,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonCareTips => 'Common Care Tips';
 
   @override
-  String get tipWater => 'Water: 2-3 days for succulents, 5-7 for tropicals.';
+  String get tipWater =>
+      'Water: every 2-3 weeks for succulents, every 5-7 days for tropicals.';
 
   @override
   String get tipFeed =>
@@ -460,10 +461,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editCareSchedule => 'Edit Care Schedule';
 
   @override
-  String get labelWateringInterval => 'Watering Interval (Days)';
+  String get labelWateringInterval => 'Watering Interval';
 
   @override
-  String get labelFeedingInterval => 'Feeding Interval (Days)';
+  String get labelFeedingInterval => 'Feeding Interval';
 
   @override
   String get labelWateringTime => 'Watering Time';
@@ -515,7 +516,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingInfoBody2 =>
-      'Your data stays on your device.\nHigh performance tracking allows you to get the most out of your plant.';
+      'Your data is stored on your device.\nHigh performance tracking allows you to get the most out of your plant.';
 
   @override
   String get onboardingStartBody =>
@@ -611,7 +612,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAbout => 'About';
 
   @override
-  String get settingsVersion => 'Version 1.1.0';
+  String get settingsVersion => 'Version 1.1.1';
 
   @override
   String get settingsWidget => 'Home Screen Widget';
@@ -624,7 +625,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createWidget => 'Create Widget';
 
   @override
-  String get widgetCreatedSuccess => 'Widget created successfully! 🎉';
+  String get widgetCreatedSuccess =>
+      'Confirm on your home screen to add the widget.';
 
   @override
   String get darkMode => 'Dark Mode';
@@ -637,7 +639,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacySection1Body =>
-      'Plant Care does not collect, store, or transmit any personal data to external servers. All information you provide — including plant names, species, care schedules, reminder preferences, care history and photos — is stored exclusively on your device using local storage (Hive).\n\nWe do not use analytics SDKs, crash reporting tools, or any third-party services that collect personally identifiable information.';
+      'Plant Care does not collect, store, or transmit any personal data to external servers. All information you provide — including plant names, species, care schedules, reminder preferences, care history and photos — is stored on your device using local storage (Hive).\n\nWe do not use analytics SDKs, crash reporting tools, or any third-party services that collect personally identifiable information.';
 
   @override
   String get privacySection2Title => '2. Notifications';
@@ -651,7 +653,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacySection3Body =>
-      'Your data is stored locally using Hive, a lightweight local database, and photos are kept in the app\'s private storage. We never receive your data. It leaves your device only if you share a backup file or a holiday sheet yourself. A backup file contains your plants and photos and is not encrypted, so share it only with places you trust. Because we hold none of your data, there is no risk of data breach from our side.\n\nIf you uninstall the app, all stored data is permanently deleted.';
+      'Your data is stored locally using Hive, a lightweight local database, and photos are kept in the app\'s private storage. We never receive your data. It leaves your device only if you share a backup file or a holiday sheet yourself, or through Android\'s own backup: if backup is turned on in your phone\'s settings, Android may include this app\'s data in your own Google backup. A backup file contains your plants and photos and is not encrypted, so share it only with places you trust. Because we hold none of your data, there is no risk of data breach from our side.\n\nIf you uninstall the app, the data stored on your device is deleted.';
 
   @override
   String get privacySection4Title => '4. Third-Party Services';
@@ -665,7 +667,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacySection5Body =>
-      'Plant Care is safe for all ages. We do not collect any personal information from anyone, including children under 13. All data remains on the user\'s device.';
+      'Plant Care is safe for all ages. We do not collect any personal information from anyone, including children under 13. All data is stored on the user\'s device.';
 
   @override
   String get privacySection6Title => '6. Changes to This Policy';
@@ -1015,4 +1017,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupFailed => 'The backup did not finish. Please try again.';
+
+  @override
+  String get validatorTooLong => 'At most 3650 days';
+
+  @override
+  String get notificationsBlocked =>
+      'Notifications are blocked. Allow them in settings to get reminders.';
+
+  @override
+  String get widgetCreateFailed =>
+      'Couldn\'t add the widget. Try adding it from your home screen\'s widget list.';
+
+  @override
+  String get settingsFooter =>
+      '2026 - Apollo © - All rights reserved\nMade with ❤️ in Kurdistan';
+
+  @override
+  String get wasDue => 'Was due';
+
+  @override
+  String get close => 'Close';
 }

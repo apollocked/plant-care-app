@@ -57,38 +57,29 @@ class WidgetCreationSection extends StatelessWidget {
                 ),
                 onPressed: () async {
                   final plantVm = context.read<PlantViewModel>();
-                  final successMsg = loc.widgetCreatedSuccess;
                   final scaffold = ScaffoldMessenger.of(context);
 
-                  // Step 1: Render widget
-                  final success = await WidgetManager.updateHomeScreenWidget(
-                    plantVm.plants,
-                  );
-
-                  if (success) {
-                    // Step 2: Add to home screen automatically
-                    await WidgetInstallerService.addWidgetToHomeScreen();
-
-                    scaffold.showSnackBar(
-                      SnackBar(
-                        content: Text(successMsg),
-                        duration: const Duration(seconds: 3),
-                        backgroundColor: AppColors.widgetSuccess,
+                  // Draw the picture, then ask the launcher to place it. A yes
+                  // only means the launcher is asking the user, who can still
+                  // decline, so the message does not claim more than that.
+                  final bool asked =
+                      await WidgetManager.updateHomeScreenWidget(
+                        plantVm.plants,
+                      ) &&
+                      await WidgetInstallerService.addWidgetToHomeScreen();
+                  scaffold.showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        asked
+                            ? loc.widgetCreatedSuccess
+                            : loc.widgetCreateFailed,
                       ),
-                    );
-                  } else {
-                    if (context.mounted) {
-                      scaffold.showSnackBar(
-                        SnackBar(
-                          content: const Text(
-                            'Widget creation failed. Try again!',
-                          ),
-                          duration: const Duration(seconds: 3),
-                          backgroundColor: AppColors.widgetFailure,
-                        ),
-                      );
-                    }
-                  }
+                      duration: const Duration(seconds: 4),
+                      backgroundColor: asked
+                          ? AppColors.widgetSuccess
+                          : AppColors.widgetFailure,
+                    ),
+                  );
                 },
                 child: Padding(
                   padding: const EdgeInsets.symmetric(

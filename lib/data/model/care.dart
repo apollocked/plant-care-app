@@ -19,6 +19,9 @@ abstract final class CareType {
   };
 }
 
+/// Longest interval the app accepts. Far larger ones overflow date maths.
+const int maxIntervalDays = 3650;
+
 DateTime dayOf(DateTime d) => DateTime(d.year, d.month, d.day);
 
 bool isSameDay(DateTime a, DateTime b) => dayOf(a) == dayOf(b);
@@ -54,7 +57,7 @@ class CareTask {
   factory CareTask.fromMap(Map<dynamic, dynamic> map) => CareTask(
     id: map['id'] as String,
     name: map['name'] as String?,
-    intervalDays: map['intervalDays'] as int,
+    intervalDays: (map['intervalDays'] as int).clamp(1, maxIntervalDays),
     lastDoneAt: DateTime.parse(map['lastDoneAt'] as String),
   );
 }

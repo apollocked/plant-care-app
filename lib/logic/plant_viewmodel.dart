@@ -68,7 +68,12 @@ class PlantViewModel extends ChangeNotifier {
     return removed;
   }
 
-  Future<void> undoDeletePlant(PlantModel plant) => addPlant(plant);
+  /// Reloading puts the plant back where it was: storage keeps plants in the
+  /// order they were created.
+  Future<void> undoDeletePlant(PlantModel plant) async {
+    await _storageService.savePlant(plant);
+    await loadPlants();
+  }
 
   Future<void> confirmDeletePlant(PlantModel plant) =>
       _storageService.deletePhotos(plant.photos);
@@ -142,6 +147,8 @@ class PlantViewModel extends ChangeNotifier {
     ]);
   }
 
-  /// Rewrites pending reminders, for example in a newly chosen language.
-  void refreshReminders() => _changed();
+  /// Plans every reminder again and redraws the widget, for example after a
+  /// language change or when the app comes back to the front.
+  void rescheduleAll({bool dismissShown = true}) =>
+      _changed(dismissShown: dismissShown);
 }

@@ -245,7 +245,7 @@ abstract class AppLocalizations {
   /// No description provided for @urgentBannerTitle.
   ///
   /// In en, this message translates to:
-  /// **'{count} {count, plural, one{plant} other{plants}} need care'**
+  /// **'{count, plural, one{{count} plant needs care} other{{count} plants need care}}'**
   String urgentBannerTitle(int count);
 
   /// No description provided for @urgentBannerSubtitle.
@@ -359,7 +359,7 @@ abstract class AppLocalizations {
   /// No description provided for @noPlantsDesc.
   ///
   /// In en, this message translates to:
-  /// **'Add your first plant and start tracking its care schedule with daily reminders.'**
+  /// **'Add your first plant and start tracking its care schedule, with reminders on the days care is due.'**
   String get noPlantsDesc;
 
   /// No description provided for @noPlantsHint.
@@ -509,7 +509,7 @@ abstract class AppLocalizations {
   /// No description provided for @tipWater.
   ///
   /// In en, this message translates to:
-  /// **'Water: 2-3 days for succulents, 5-7 for tropicals.'**
+  /// **'Water: every 2-3 weeks for succulents, every 5-7 days for tropicals.'**
   String get tipWater;
 
   /// No description provided for @tipFeed.
@@ -833,13 +833,13 @@ abstract class AppLocalizations {
   /// No description provided for @labelWateringInterval.
   ///
   /// In en, this message translates to:
-  /// **'Watering Interval (Days)'**
+  /// **'Watering Interval'**
   String get labelWateringInterval;
 
   /// No description provided for @labelFeedingInterval.
   ///
   /// In en, this message translates to:
-  /// **'Feeding Interval (Days)'**
+  /// **'Feeding Interval'**
   String get labelFeedingInterval;
 
   /// No description provided for @labelWateringTime.
@@ -935,7 +935,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingInfoBody2.
   ///
   /// In en, this message translates to:
-  /// **'Your data stays on your device.\nHigh performance tracking allows you to get the most out of your plant.'**
+  /// **'Your data is stored on your device.\nHigh performance tracking allows you to get the most out of your plant.'**
   String get onboardingInfoBody2;
 
   /// No description provided for @onboardingStartBody.
@@ -1097,7 +1097,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsVersion.
   ///
   /// In en, this message translates to:
-  /// **'Version 1.1.0'**
+  /// **'Version 1.1.1'**
   String get settingsVersion;
 
   /// No description provided for @settingsWidget.
@@ -1121,7 +1121,7 @@ abstract class AppLocalizations {
   /// No description provided for @widgetCreatedSuccess.
   ///
   /// In en, this message translates to:
-  /// **'Widget created successfully! 🎉'**
+  /// **'Confirm on your home screen to add the widget.'**
   String get widgetCreatedSuccess;
 
   /// No description provided for @darkMode.
@@ -1145,7 +1145,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacySection1Body.
   ///
   /// In en, this message translates to:
-  /// **'Plant Care does not collect, store, or transmit any personal data to external servers. All information you provide — including plant names, species, care schedules, reminder preferences, care history and photos — is stored exclusively on your device using local storage (Hive).\n\nWe do not use analytics SDKs, crash reporting tools, or any third-party services that collect personally identifiable information.'**
+  /// **'Plant Care does not collect, store, or transmit any personal data to external servers. All information you provide — including plant names, species, care schedules, reminder preferences, care history and photos — is stored on your device using local storage (Hive).\n\nWe do not use analytics SDKs, crash reporting tools, or any third-party services that collect personally identifiable information.'**
   String get privacySection1Body;
 
   /// No description provided for @privacySection2Title.
@@ -1169,7 +1169,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacySection3Body.
   ///
   /// In en, this message translates to:
-  /// **'Your data is stored locally using Hive, a lightweight local database, and photos are kept in the app\'s private storage. We never receive your data. It leaves your device only if you share a backup file or a holiday sheet yourself. A backup file contains your plants and photos and is not encrypted, so share it only with places you trust. Because we hold none of your data, there is no risk of data breach from our side.\n\nIf you uninstall the app, all stored data is permanently deleted.'**
+  /// **'Your data is stored locally using Hive, a lightweight local database, and photos are kept in the app\'s private storage. We never receive your data. It leaves your device only if you share a backup file or a holiday sheet yourself, or through Android\'s own backup: if backup is turned on in your phone\'s settings, Android may include this app\'s data in your own Google backup. A backup file contains your plants and photos and is not encrypted, so share it only with places you trust. Because we hold none of your data, there is no risk of data breach from our side.\n\nIf you uninstall the app, the data stored on your device is deleted.'**
   String get privacySection3Body;
 
   /// No description provided for @privacySection4Title.
@@ -1193,7 +1193,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacySection5Body.
   ///
   /// In en, this message translates to:
-  /// **'Plant Care is safe for all ages. We do not collect any personal information from anyone, including children under 13. All data remains on the user\'s device.'**
+  /// **'Plant Care is safe for all ages. We do not collect any personal information from anyone, including children under 13. All data is stored on the user\'s device.'**
   String get privacySection5Body;
 
   /// No description provided for @privacySection6Title.
@@ -1759,6 +1759,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The backup did not finish. Please try again.'**
   String get backupFailed;
+
+  /// No description provided for @validatorTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'At most 3650 days'**
+  String get validatorTooLong;
+
+  /// No description provided for @notificationsBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are blocked. Allow them in settings to get reminders.'**
+  String get notificationsBlocked;
+
+  /// No description provided for @widgetCreateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t add the widget. Try adding it from your home screen\'s widget list.'**
+  String get widgetCreateFailed;
+
+  /// No description provided for @settingsFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'2026 - Apollo © - All rights reserved\nMade with ❤️ in Kurdistan'**
+  String get settingsFooter;
+
+  /// No description provided for @wasDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Was due'**
+  String get wasDue;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
 }
 
 class _AppLocalizationsDelegate

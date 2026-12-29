@@ -89,8 +89,12 @@ class _PlantCardState extends State<PlantCard>
             onPressed: () => viewModel.undoDeletePlant(removed),
           ),
           duration: const Duration(seconds: 4),
+          // With an action the default is to stay until dismissed.
+          persist: false,
         ),
       ).closed.then((SnackBarClosedReason reason) {
+        // Reminders and the widget are already updated; only the photo files
+        // wait for the chance to undo.
         if (reason != SnackBarClosedReason.action) {
           viewModel.confirmDeletePlant(removed);
         }

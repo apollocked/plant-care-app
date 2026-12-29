@@ -118,7 +118,7 @@ class _IntervalField extends StatelessWidget {
             suffixText: unitIsWeeks ? suffixWeeks : suffixDays,
             prefixIcon: Icon(prefixIcon, color: prefixColor, size: 20),
           ),
-          validator: (v) => validatePositiveInt(v, loc),
+          validator: (v) => validatePositiveInt(v, loc, weeks: unitIsWeeks),
         ),
         const SizedBox(height: 6),
         if (onUnitChanged != null)

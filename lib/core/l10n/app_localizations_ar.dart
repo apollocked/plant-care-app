@@ -168,7 +168,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noPlantsDesc =>
-      'أضف نباتك الأول وابدأ في تتبع جدول رعايته مع تذكيرات يومية.';
+      'أضف نباتك الأول وابدأ في تتبع جدول رعايته مع تذكيرات في أيام الرعاية المستحقة.';
 
   @override
   String get noPlantsHint => '🌱 اضغط على \"إضافة نبات\" للبدء';
@@ -244,7 +244,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tipWater =>
-      'الري: 2-3 أيام للنباتات العصارية، 5-7 للنباتات الاستوائية.';
+      'الري: كل 2-3 أسابيع للنباتات العصارية، وكل 5-7 أيام للنباتات الاستوائية.';
 
   @override
   String get tipFeed => 'التغذية: 7-14 يوماً في موسم النمو، نادرة في الشتاء.';
@@ -461,10 +461,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get editCareSchedule => 'تعديل جدول الرعاية';
 
   @override
-  String get labelWateringInterval => 'فترة الري (أيام)';
+  String get labelWateringInterval => 'فترة الري';
 
   @override
-  String get labelFeedingInterval => 'فترة الإطعام (أيام)';
+  String get labelFeedingInterval => 'فترة الإطعام';
 
   @override
   String get labelWateringTime => 'وقت الري';
@@ -516,7 +516,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onboardingInfoBody2 =>
-      'تبقى بياناتك على جهازك.\nيتيح لك التتبع عالي الأداء الاستفادة القصوى من نباتاتك.';
+      'تُخزن بياناتك على جهازك.\nيتيح لك التتبع عالي الأداء الاستفادة القصوى من نباتاتك.';
 
   @override
   String get onboardingStartBody =>
@@ -609,7 +609,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsAbout => 'حول';
 
   @override
-  String get settingsVersion => 'الإصدار 1.1.0';
+  String get settingsVersion => 'الإصدار 1.1.1';
 
   @override
   String get settingsWidget => 'عنصر شاشة البداية';
@@ -622,7 +622,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get createWidget => 'إنشاء عنصر';
 
   @override
-  String get widgetCreatedSuccess => 'تم إنشاء العنصر بنجاح! 🎉';
+  String get widgetCreatedSuccess => 'أكّد على الشاشة الرئيسية لإضافة العنصر.';
 
   @override
   String get darkMode => 'الوضع الداكن';
@@ -635,7 +635,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacySection1Body =>
-      'تطبيق Plant Care لا يجمع أو يخزن أو ينقل أي بيانات شخصية إلى خوادم خارجية. جميع المعلومات التي تقدمها — بما في ذلك أسماء النباتات وأنواعها وجداول الرعاية وتفضيلات التذكير وسجل الرعاية والصور — تُخزن حصراً على جهازك باستخدام التخزين المحلي (Hive).\n\nنحن لا نستخدم أدوات تحليلات أو تقارير الأعطال أو أي خدمات طرف ثالث تجمع معلومات تعريف شخصية.';
+      'تطبيق Plant Care لا يجمع أو يخزن أو ينقل أي بيانات شخصية إلى خوادم خارجية. جميع المعلومات التي تقدمها — بما في ذلك أسماء النباتات وأنواعها وجداول الرعاية وتفضيلات التذكير وسجل الرعاية والصور — تُخزن على جهازك باستخدام التخزين المحلي (Hive).\n\nنحن لا نستخدم أدوات تحليلات أو تقارير الأعطال أو أي خدمات طرف ثالث تجمع معلومات تعريف شخصية.';
 
   @override
   String get privacySection2Title => '2. الإشعارات';
@@ -649,7 +649,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacySection3Body =>
-      'بياناتك مخزنة محلياً باستخدام Hive، وهي قاعدة بيانات محلية خفيفة، وتُحفظ الصور في مساحة التخزين الخاصة بالتطبيق. نحن لا نتلقى بياناتك أبداً. لا تغادر بياناتك جهازك إلا إذا شاركت بنفسك ملف نسخة احتياطية أو ورقة إجازة. يحتوي ملف النسخة الاحتياطية على نباتاتك وصورك وهو غير مشفر، لذا شاركه فقط مع جهات تثق بها. ولأننا لا نحتفظ بأي من بياناتك، فلا يوجد خطر اختراق للبيانات من جهتنا.\n\nإذا قمت بإلغاء تثبيت التطبيق، سيتم حذف جميع البيانات المخزنة نهائياً.';
+      'بياناتك مخزنة محلياً باستخدام Hive، وهي قاعدة بيانات محلية خفيفة، وتُحفظ الصور في مساحة التخزين الخاصة بالتطبيق. نحن لا نتلقى بياناتك أبداً. لا تغادر بياناتك جهازك إلا إذا شاركت بنفسك ملف نسخة احتياطية أو ورقة إجازة، أو عبر النسخ الاحتياطي الخاص بنظام Android: إذا كان النسخ الاحتياطي مفعّلاً في إعدادات هاتفك، فقد يضمّن Android بيانات هذا التطبيق في نسختك الاحتياطية على Google. يحتوي ملف النسخة الاحتياطية على نباتاتك وصورك وهو غير مشفر، لذا شاركه فقط مع جهات تثق بها. ولأننا لا نحتفظ بأي من بياناتك، فلا يوجد خطر اختراق للبيانات من جهتنا.\n\nإذا قمت بإلغاء تثبيت التطبيق، سيتم حذف البيانات المخزنة على جهازك.';
 
   @override
   String get privacySection4Title => '4. خدمات الطرف الثالث';
@@ -663,7 +663,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacySection5Body =>
-      'Plant Care آمن لجميع الأعمار. نحن لا نجمع أي معلومات شخصية من أي شخص، بما في ذلك الأطفال دون سن 13. جميع البيانات تبقى على جهاز المستخدم.';
+      'Plant Care آمن لجميع الأعمار. نحن لا نجمع أي معلومات شخصية من أي شخص، بما في ذلك الأطفال دون سن 13. جميع البيانات تُخزن على جهاز المستخدم.';
 
   @override
   String get privacySection6Title => '6. التغييرات على هذه السياسة';
@@ -1008,4 +1008,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backupFailed => 'لم تكتمل العملية. حاول مرة أخرى.';
+
+  @override
+  String get validatorTooLong => 'الحد الأقصى 3650 يومًا';
+
+  @override
+  String get notificationsBlocked =>
+      'الإشعارات محظورة. اسمح بها من الإعدادات لتصلك التذكيرات.';
+
+  @override
+  String get widgetCreateFailed =>
+      'تعذّرت إضافة العنصر. جرّب إضافته من قائمة العناصر في الشاشة الرئيسية.';
+
+  @override
+  String get settingsFooter =>
+      '2026 - Apollo © - جميع الحقوق محفوظة\nصُنع بـ ❤️ في كوردستان';
+
+  @override
+  String get wasDue => 'كان مستحقًا';
+
+  @override
+  String get close => 'إغلاق';
 }

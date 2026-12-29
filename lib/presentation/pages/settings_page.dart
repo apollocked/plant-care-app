@@ -4,7 +4,6 @@ import 'package:plant_care_app/core/l10n/l10n.dart';
 import 'package:plant_care_app/logic/language_viewmodel.dart';
 import 'package:plant_care_app/logic/theme_viewmodel.dart';
 import 'package:plant_care_app/presentation/pages/privacy_policy_page.dart';
-import 'package:plant_care_app/logic/plant_viewmodel.dart';
 import 'package:plant_care_app/presentation/widgets/settings/backup_section.dart';
 import 'package:plant_care_app/presentation/widgets/settings/glass_container.dart';
 import 'package:plant_care_app/presentation/widgets/settings/gradient_scaffold.dart';
@@ -111,10 +110,7 @@ class SettingsPage extends StatelessWidget {
                                   color: scheme.primary,
                                 )
                               : null,
-                          onTap: () {
-                            langService.setLocale(locale);
-                            context.read<PlantViewModel>().refreshReminders();
-                          },
+                          onTap: () => langService.setLocale(locale),
                         );
                       }).toList(),
                     ),
@@ -175,7 +171,7 @@ class SettingsPage extends StatelessWidget {
                 const SizedBox(height: 24),
                 Center(
                   child: Text(
-                    '2026 - Apollo © - All rights reserved \n Made with ❤️ in Kurdistan',
+                    loc.settingsFooter,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       height: 1.4,
                       letterSpacing: 0.2,

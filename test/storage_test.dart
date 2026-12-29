@@ -143,12 +143,16 @@ void main() {
         });
     // Names that point outside the photo folder are ignored.
     expect(BackupService.parse(file()).photos, isEmpty);
+    // An impossible interval is repaired, as it is for plants already saved.
+    expect(
+      BackupService.parse(file(interval: 0)).plants.single.waterIntervalDays,
+      1,
+    );
     for (final String bad in [
       '',
       'hello',
       '[]',
       '{}',
-      file(interval: 0),
       file(app: 'other'),
       file(v: 2),
     ]) {

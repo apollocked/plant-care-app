@@ -157,7 +157,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get noPlantsDesc =>
-      'یەکەم ڕووەکت زیاد بکە و بەدواداچوون بۆ خشتەی چاودێرییەکەی بکە لەگەڵ بیرخستنەوەی ڕۆژانە.';
+      'یەکەم ڕووەکت زیاد بکە و بەدواداچوون بۆ خشتەی چاودێرییەکەی بکە لەگەڵ بیرخستنەوە لەو ڕۆژانەی چاودێری پێویستە.';
 
   @override
   String get noPlantsHint => '🌱 کرتە لە \"زیادکردنی ڕووەک\" بکە بۆ دەستپێکردن';
@@ -233,7 +233,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get tipWater =>
-      'ئاودان: ٢-٣ ڕۆژ بۆ کاکتۆس، ٥-٧ بۆ ڕووەکە خولگەییەکان.';
+      'ئاودان: هەر ٢-٣ هەفتە جارێک بۆ کاکتۆس، هەر ٥-٧ ڕۆژ جارێک بۆ ڕووەکە خولگەییەکان.';
 
   @override
   String get tipFeed =>
@@ -435,10 +435,10 @@ class AppLocalizationsKu extends AppLocalizations {
   String get editCareSchedule => 'دەستکاریکردنی خشتەی چاودێری';
 
   @override
-  String get labelWateringInterval => 'ماوەی ئاودان (ڕۆژ)';
+  String get labelWateringInterval => 'ماوەی ئاودان';
 
   @override
-  String get labelFeedingInterval => 'ماوەی خۆراکدان (ڕۆژ)';
+  String get labelFeedingInterval => 'ماوەی خۆراکدان';
 
   @override
   String get labelWateringTime => 'کاتی ئاودان';
@@ -490,7 +490,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get onboardingInfoBody2 =>
-      'داتاکەت لەسەر ئامێرەکەت دەمێنێتەوە.\nبەدواداچوونی ئاستبەرز ڕێگەت پێدەدات زۆرترین سوود لە ڕووەکەکەت وەربگریت.';
+      'داتاکەت لەسەر ئامێرەکەت هەڵدەگیرێت.\nبەدواداچوونی ئاستبەرز ڕێگەت پێدەدات زۆرترین سوود لە ڕووەکەکەت وەربگریت.';
 
   @override
   String get onboardingStartBody =>
@@ -586,7 +586,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get settingsAbout => 'دەربارە';
 
   @override
-  String get settingsVersion => 'وەشانی 1.1.0';
+  String get settingsVersion => 'وەشانی 1.1.1';
 
   @override
   String get settingsWidget => 'وێجەتی شاشە';
@@ -599,7 +599,8 @@ class AppLocalizationsKu extends AppLocalizations {
   String get createWidget => 'دروستکردنی وێجەت';
 
   @override
-  String get widgetCreatedSuccess => 'وێجەت بە سەرکەوتویی دروست کرا! 🎉';
+  String get widgetCreatedSuccess =>
+      'لە ڕووکاری سەرەکی پشتڕاستی بکەوە بۆ زیادکردنی وێجەت.';
 
   @override
   String get darkMode => 'ڕووکاری تاریک';
@@ -612,7 +613,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get privacySection1Body =>
-      'Plant Care هیچ داتایەکی تایبەتی کۆناکاتەوە، هەڵی ناگرێت، یان بۆ سێرڤەری دەرەکی نانێرێت. هەموو ئەو زانیارییانەی کە دابینی دەکەیت — لەوانە ناوی ڕووەک، جۆرەکانی، خشتەکانی چاودێری و هەڵبژاردەی بیرخستنەوە و مێژووی چاودێری و وێنەکان — تەنها لەسەر ئامێرەکەت هەڵدەگیرێت بە بەکارهێنانی Hive.\n\nئێمە هیچ SDK شیکاری، ئامرازی ڕاپۆرتی کێشە، یان هیچ خزمەتگوزارییەکی دەرەکی کە زانیاری تایبەتی کۆدەکەنەوە بەکارناهێنین.';
+      'Plant Care هیچ داتایەکی تایبەتی کۆناکاتەوە، هەڵی ناگرێت، یان بۆ سێرڤەری دەرەکی نانێرێت. هەموو ئەو زانیارییانەی کە دابینی دەکەیت — لەوانە ناوی ڕووەک، جۆرەکانی، خشتەکانی چاودێری و هەڵبژاردەی بیرخستنەوە و مێژووی چاودێری و وێنەکان — لەسەر ئامێرەکەت هەڵدەگیرێت بە بەکارهێنانی Hive.\n\nئێمە هیچ SDK شیکاری، ئامرازی ڕاپۆرتی کێشە، یان هیچ خزمەتگوزارییەکی دەرەکی کە زانیاری تایبەتی کۆدەکەنەوە بەکارناهێنین.';
 
   @override
   String get privacySection2Title => '2. ئاگادارکردنەوەکان';
@@ -626,7 +627,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get privacySection3Body =>
-      'داتاکەت بە شێوەیەکی ناوخۆیی هەڵدەگیرێت بە بەکارهێنانی Hive، کە بنکەدراوەیەکی ناوخۆیی سووکە، و وێنەکان لە بیرگەی تایبەتی ئەپەکەدا هەڵدەگیرێن. ئێمە هەرگیز داتاکەت وەرناگرین. تەنها کاتێک ئامێرەکەت بەجێدەهێڵێت کە خۆت فایلی پاڵپشت یان پەڕەی پشوو هاوبەش بکەیت. فایلی پاڵپشت ڕووەک و وێنەکانتی تێدایە و ڕمزکراو نییە، بۆیە تەنها لەگەڵ شوێنی جێی متمانە هاوبەشی بکە. بەهۆی ئەوەی هیچ داتایەکت لای ئێمە نییە، مەترسی دزینی داتا لەلایەن ئێمەوە نییە.\n\nئەگەر ئەپەکەت سڕییەوە، هەموو داتا هەڵگیراوەکان بە شێوەیەکی هەرەمەکی دەسڕدرێنەوە.';
+      'داتاکەت بە شێوەیەکی ناوخۆیی هەڵدەگیرێت بە بەکارهێنانی Hive، کە بنکەدراوەیەکی ناوخۆیی سووکە، و وێنەکان لە بیرگەی تایبەتی ئەپەکەدا هەڵدەگیرێن. ئێمە هەرگیز داتاکەت وەرناگرین. تەنها کاتێک ئامێرەکەت بەجێدەهێڵێت کە خۆت فایلی پاڵپشت یان پەڕەی پشوو هاوبەش بکەیت، یان لە ڕێگەی پاڵپشتی خودی Android: ئەگەر پاڵپشت لە ڕێکخستنەکانی مۆبایلەکەت چالاک بێت، لەوانەیە Android داتای ئەم ئەپە بخاتە ناو پاڵپشتی Google ـی خۆتەوە. فایلی پاڵپشت ڕووەک و وێنەکانتی تێدایە و ڕمزکراو نییە، بۆیە تەنها لەگەڵ شوێنی جێی متمانە هاوبەشی بکە. بەهۆی ئەوەی هیچ داتایەکت لای ئێمە نییە، مەترسی دزینی داتا لەلایەن ئێمەوە نییە.\n\nئەگەر ئەپەکەت سڕییەوە، ئەو داتایانەی لەسەر ئامێرەکەت هەڵگیراون دەسڕدرێنەوە.';
 
   @override
   String get privacySection4Title => '4. خزمەتگوزارییەکانی لایەنی سێیەم';
@@ -640,7 +641,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get privacySection5Body =>
-      'Plant Care بۆ هەموو تەمەنەکان سەلامەتە. ئێمە هیچ زانیارییەکی تایبەتی کەسێک کۆناکەینەوە، لەوانە منداڵانی خوار ١٣ ساڵ. هەموو داتاکان لەسەر ئامێری بەکارهێنەر دەمێننەوە.';
+      'Plant Care بۆ هەموو تەمەنەکان سەلامەتە. ئێمە هیچ زانیارییەکی تایبەتی کەسێک کۆناکەینەوە، لەوانە منداڵانی خوار ١٣ ساڵ. هەموو داتاکان لەسەر ئامێری بەکارهێنەر هەڵدەگیرێن.';
 
   @override
   String get privacySection6Title => '6. گۆڕانکارییەکانی ئەم سیاسەتە';
@@ -969,4 +970,25 @@ class AppLocalizationsKu extends AppLocalizations {
   @override
   String get backupFailed =>
       'پاڵپشتەکە تەواو نەبوو. تکایە دووبارە هەوڵ بدەرەوە.';
+
+  @override
+  String get validatorTooLong => 'زۆرترین ماوە ٣٦٥٠ ڕۆژە';
+
+  @override
+  String get notificationsBlocked =>
+      'ئاگادارکردنەوەکان ڕاگیراون. لە ڕێکخستنەکان ڕێگەیان پێبدە بۆ ئەوەی بیرخستنەوەکانت پێبگات.';
+
+  @override
+  String get widgetCreateFailed =>
+      'وێجەت زیاد نەکرا. لە لیستی وێجەتەکانی ڕووکاری سەرەکییەوە زیادی بکە.';
+
+  @override
+  String get settingsFooter =>
+      '2026 - Apollo © - هەموو مافەکان پارێزراون\nبە ❤️ لە کوردستان دروستکراوە';
+
+  @override
+  String get wasDue => 'وادەی بەسەرچوو';
+
+  @override
+  String get close => 'داخستن';
 }

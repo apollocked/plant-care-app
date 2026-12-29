@@ -24,7 +24,7 @@ class NotificationService {
           NotificationChannel(
             channelKey: scheduledChannelKey,
             channelName: 'Scheduled notifications',
-            channelDescription: 'Daily plant reminders',
+            channelDescription: 'Reminders on the days a plant needs care',
             defaultColor: AppColors.primaryGreen,
             importance: NotificationImportance.Max,
             enableVibration: true,
@@ -39,11 +39,11 @@ class NotificationService {
     );
   }
 
-  Future<void> ensurePermission() async {
-    final bool allowed = await AwesomeNotifications().isNotificationAllowed();
-    if (!allowed) {
-      await AwesomeNotifications().requestPermissionToSendNotifications();
-    }
+  /// Asks for permission if needed. False means reminders are still blocked.
+  Future<bool> ensurePermission() async {
+    final AwesomeNotifications notifications = AwesomeNotifications();
+    return await notifications.isNotificationAllowed() ||
+        await notifications.requestPermissionToSendNotifications();
   }
 
   Future<void> _queue = Future<void>.value();

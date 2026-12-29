@@ -28,26 +28,28 @@ class _AddPlantButtonState extends State<AddPlantButton> {
       final plant = await widget.vm.createPlant();
       if (mounted) {
         final PlantViewModel plantVm = context.read<PlantViewModel>();
-        final bool isFirstPlant = plantVm.plants.isEmpty;
+        final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+        final AppLocalizations loc = AppLocalizations.of(context)!;
 
-        if (isFirstPlant && mounted) {
-          bool allowed = await AwesomeNotifications().isNotificationAllowed();
-          if (!allowed && mounted) {
-            final bool wantsAllow =
-                await NotificationPermissionHandler.showPermissionDialog(
-                  context,
-                );
-            if (wantsAllow && mounted) {
-              allowed = await AwesomeNotifications()
-                  .requestPermissionToSendNotifications();
-            }
-          }
+        bool blocked = false;
+        if (plant.remindersEnabled &&
+            !await AwesomeNotifications().isNotificationAllowed()) {
+          // The first plant gets the explanation and the system's question.
+          // Later plants only get a hint: asking on every save would nag.
+          blocked =
+              !(plantVm.plants.isEmpty &&
+                  mounted &&
+                  await NotificationPermissionHandler.showPermissionDialog(
+                    context,
+                  ) &&
+                  await plantVm.notificationService.ensurePermission());
         }
 
         await plantVm.addPlant(plant);
         if (mounted) {
           Navigator.of(context).pop();
         }
+        if (blocked) NotificationPermissionHandler.showBlocked(messenger, loc);
       }
     } catch (e) {
       if (mounted) {

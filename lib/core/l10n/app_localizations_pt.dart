@@ -94,10 +94,10 @@ class AppLocalizationsPt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'plantas',
-      one: 'planta',
+      other: '$count plantas precisam de cuidados',
+      one: '$count planta precisa de cuidados',
     );
-    return '$count $_temp0 precisa(m) de cuidados';
+    return '$_temp0';
   }
 
   @override
@@ -169,7 +169,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get noPlantsDesc =>
-      'Adicione sua primeira planta e comece a acompanhar seus cuidados com lembretes diários.';
+      'Adicione sua primeira planta e comece a acompanhar seus cuidados com lembretes nos dias certos.';
 
   @override
   String get noPlantsHint => '🌱 Toque em \"Adicionar Planta\" para começar';
@@ -244,7 +244,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String get commonCareTips => 'Dicas de Cuidados';
 
   @override
-  String get tipWater => 'Rega: 2-3 dias para suculentas, 5-7 para tropicais.';
+  String get tipWater =>
+      'Rega: a cada 2-3 semanas para suculentas, a cada 5-7 dias para tropicais.';
 
   @override
   String get tipFeed =>
@@ -463,10 +464,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get editCareSchedule => 'Editar Agenda de Cuidados';
 
   @override
-  String get labelWateringInterval => 'Intervalo de Rega (Dias)';
+  String get labelWateringInterval => 'Intervalo de Rega';
 
   @override
-  String get labelFeedingInterval => 'Intervalo de Adubo (Dias)';
+  String get labelFeedingInterval => 'Intervalo de Adubo';
 
   @override
   String get labelWateringTime => 'Horário de Rega';
@@ -518,7 +519,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get onboardingInfoBody2 =>
-      'Seus dados permanecem no seu dispositivo.\nO acompanhamento de alto desempenho permite que você aproveite ao máximo sua planta.';
+      'Seus dados ficam armazenados no seu dispositivo.\nO acompanhamento de alto desempenho permite que você aproveite ao máximo sua planta.';
 
   @override
   String get onboardingStartBody =>
@@ -614,7 +615,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsAbout => 'Sobre';
 
   @override
-  String get settingsVersion => 'Versão 1.1.0';
+  String get settingsVersion => 'Versão 1.1.1';
 
   @override
   String get settingsWidget => 'Widget da Tela Inicial';
@@ -627,7 +628,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String get createWidget => 'Criar Widget';
 
   @override
-  String get widgetCreatedSuccess => 'Widget criado com sucesso! 🎉';
+  String get widgetCreatedSuccess =>
+      'Confirme na tela inicial para adicionar o widget.';
 
   @override
   String get darkMode => 'Modo Escuro';
@@ -640,7 +642,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get privacySection1Body =>
-      'O Plant Care não coleta, armazena ou transmite nenhum dado pessoal para servidores externos. Todas as informações que você fornece — incluindo nomes de plantas, espécies, agendas de cuidados preferências de lembretes, histórico de cuidados e fotos — são armazenadas exclusivamente no seu dispositivo usando armazenamento local (Hive).\n\nNão utilizamos SDKs de análise, ferramentas de relatório de falhas ou qualquer serviço de terceiros que colete informações pessoais identificáveis.';
+      'O Plant Care não coleta, armazena ou transmite nenhum dado pessoal para servidores externos. Todas as informações que você fornece — incluindo nomes de plantas, espécies, agendas de cuidados, preferências de lembretes, histórico de cuidados e fotos — são armazenadas no seu dispositivo usando armazenamento local (Hive).\n\nNão utilizamos SDKs de análise, ferramentas de relatório de falhas ou qualquer serviço de terceiros que colete informações pessoais identificáveis.';
 
   @override
   String get privacySection2Title => '2. Notificações';
@@ -654,7 +656,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get privacySection3Body =>
-      'Seus dados são armazenados localmente usando Hive, um banco de dados local leve, e as fotos ficam no armazenamento privado do app. Nunca recebemos seus dados. Eles só saem do seu dispositivo se você compartilhar um arquivo de backup ou uma folha de férias. O arquivo de backup contém suas plantas e fotos e não é criptografado, então compartilhe apenas com lugares de confiança. Como não temos nenhum dos seus dados, não há risco de violação de dados da nossa parte.\n\nSe você desinstalar o aplicativo, todos os dados armazenados são permanentemente excluídos.';
+      'Seus dados são armazenados localmente usando Hive, um banco de dados local leve, e as fotos ficam no armazenamento privado do app. Nunca recebemos seus dados. Eles só saem do seu dispositivo se você compartilhar um arquivo de backup ou uma folha de férias, ou pelo backup do próprio Android: se o backup estiver ativado nas configurações do seu telefone, o Android pode incluir os dados deste app no seu backup do Google. O arquivo de backup contém suas plantas e fotos e não é criptografado, então compartilhe apenas com lugares de confiança. Como não temos nenhum dos seus dados, não há risco de violação de dados da nossa parte.\n\nSe você desinstalar o aplicativo, os dados armazenados no seu dispositivo são excluídos.';
 
   @override
   String get privacySection4Title => '4. Serviços de Terceiros';
@@ -668,7 +670,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get privacySection5Body =>
-      'O Plant Care é seguro para todas as idades. Não coletamos informações pessoais de ninguém, incluindo crianças menores de 13 anos. Todos os dados permanecem no dispositivo do usuário.';
+      'O Plant Care é seguro para todas as idades. Não coletamos informações pessoais de ninguém, incluindo crianças menores de 13 anos. Todos os dados são armazenados no dispositivo do usuário.';
 
   @override
   String get privacySection6Title => '6. Alterações nesta Política';
@@ -1020,4 +1022,25 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get backupFailed => 'O backup não foi concluído. Tente novamente.';
+
+  @override
+  String get validatorTooLong => 'Máximo de 3650 dias';
+
+  @override
+  String get notificationsBlocked =>
+      'As notificações estão bloqueadas. Permita-as nas configurações para receber lembretes.';
+
+  @override
+  String get widgetCreateFailed =>
+      'Não foi possível adicionar o widget. Adicione-o pela lista de widgets da tela inicial.';
+
+  @override
+  String get settingsFooter =>
+      '2026 - Apollo © - Todos os direitos reservados\nFeito com ❤️ no Curdistão';
+
+  @override
+  String get wasDue => 'Venceu';
+
+  @override
+  String get close => 'Fechar';
 }

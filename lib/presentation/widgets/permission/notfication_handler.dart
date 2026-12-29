@@ -1,5 +1,7 @@
 import 'dart:ui';
+import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:flutter/material.dart';
+import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/theme/app_colors.dart';
 import 'plant_icon_circle.dart';
 import 'notif_dialog_content.dart';
@@ -16,6 +18,26 @@ class NotificationPermissionHandler {
       builder: (_) => const _PermissionDialog(),
     );
     return result ?? false;
+  }
+
+  /// Says reminders cannot show and offers the system's notification settings.
+  static void showBlocked(
+    ScaffoldMessengerState messenger,
+    AppLocalizations loc,
+  ) {
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(loc.notificationsBlocked),
+          duration: const Duration(seconds: 6),
+          persist: false,
+          action: SnackBarAction(
+            label: loc.settings,
+            onPressed: AwesomeNotifications().showNotificationConfigPage,
+          ),
+        ),
+      );
   }
 }
 

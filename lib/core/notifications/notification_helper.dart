@@ -28,11 +28,25 @@ Future<void> onActionReceivedMethod(ReceivedAction receivedAction) async {
     final int badgeCount = await AwesomeNotifications().getGlobalBadgeCounter();
     await AwesomeNotifications().setGlobalBadgeCounter(badgeCount - 1);
   }
-  final Set<String> plantIds = _itemsIn(
-    receivedAction,
-  ).map((({String plantId, String type}) i) => i.plantId).toSet();
+  _open(
+    _itemsIn(
+      receivedAction,
+    ).map((({String plantId, String type}) i) => i.plantId).toSet(),
+  );
+}
+
+Set<String>? _pendingPlantIds;
+
+/// Shows the plant a reminder is about, or Home when it covers several.
+void _open(Set<String> plantIds) {
+  final NavigatorState? navigator = navigatorKey.currentState;
+  if (navigator == null) {
+    // A tap that started the app arrives before there is a screen.
+    _pendingPlantIds = plantIds;
+    return;
+  }
   if (plantIds.length != 1) {
-    navigatorKey.currentState?.pushAndRemoveUntil(
+    navigator.pushAndRemoveUntil(
       MaterialPageRoute(
         builder: (_) => HomePage(storageService: StorageService()),
       ),
@@ -40,9 +54,16 @@ Future<void> onActionReceivedMethod(ReceivedAction receivedAction) async {
     );
     return;
   }
-  navigatorKey.currentState?.push(
+  navigator.push(
     MaterialPageRoute(builder: (_) => PlantDetailsPage(plantId: plantIds.first)),
   );
+}
+
+/// Call after the first frame, for a reminder tap that started the app.
+void openPendingNotification() {
+  final Set<String>? plantIds = _pendingPlantIds;
+  _pendingPlantIds = null;
+  if (plantIds != null) _open(plantIds);
 }
 
 /// The care a reminder is about, as written by [createCareReminder].
@@ -139,6 +160,8 @@ Future<void> createCareReminder(
       second: 0,
       millisecond: 0,
       timeZone: timeZone,
+      // Without this, battery saving can hold a reminder back for hours.
+      allowWhileIdle: true,
     ),
   );
 }

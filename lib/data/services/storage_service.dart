@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:plant_care_app/data/model/care.dart';
@@ -55,10 +56,18 @@ class StorageService {
     _settingsBox.put('seen_home_tour', true);
   }
 
+  /// A record that cannot be read is left out, not deleted: one bad record
+  /// must not stop the app from starting, and a later version may read it.
   List<PlantModel> getPlants() {
-    return _plantsBox.values
-        .map((Map raw) => PlantModel.fromMap(raw))
-        .toList(growable: false);
+    final List<PlantModel> plants = <PlantModel>[];
+    for (final Map raw in _plantsBox.values) {
+      try {
+        plants.add(PlantModel.fromMap(raw));
+      } catch (e) {
+        debugPrint('Skipped an unreadable plant record: $e');
+      }
+    }
+    return plants;
   }
 
   Future<void> savePlant(PlantModel plant) async {

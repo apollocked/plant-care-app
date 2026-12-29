@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
+import 'package:plant_care_app/core/l10n/care_labels.dart';
 import 'package:plant_care_app/core/theme/app_colors.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
 import 'package:plant_care_app/data/plant_library.dart';
@@ -21,8 +21,15 @@ class CareInfoTab extends StatelessWidget {
     return loc.justNow;
   }
 
-  String _dueLabel(String label, DateTime dueAt) {
-    return '$label: ${DateFormat('MMM d, h:mm a').format(dueAt)}';
+  /// A date already passed is not "next" any more.
+  String _dueLabel(
+    BuildContext context,
+    String label,
+    DateTime dueAt,
+    bool overdue,
+  ) {
+    final String name = overdue ? AppLocalizations.of(context)!.wasDue : label;
+    return '$name: ${dateTimeLabel(context, dueAt)}';
   }
 
   @override
@@ -59,8 +66,10 @@ class CareInfoTab extends StatelessWidget {
             lastActionAt: plant.lastWateredAt,
             nextDueAt: plant.nextWaterDue,
             nextDueLabel: _dueLabel(
+              context,
               loc.scheduleNextWatering,
               plant.nextWaterDue,
+              plant.needsWaterNow,
             ),
             intervalLabel: plant.waterIntervalDays % 7 == 0
                 ? loc.everyNWeeks(plant.waterIntervalDays ~/ 7)
@@ -78,7 +87,12 @@ class CareInfoTab extends StatelessWidget {
             lastActionLabel: loc.lastFed(_timeAgo(plant.lastFedAt, loc)),
             lastActionAt: plant.lastFedAt,
             nextDueAt: plant.nextFoodDue,
-            nextDueLabel: _dueLabel(loc.scheduleNextFeeding, plant.nextFoodDue),
+            nextDueLabel: _dueLabel(
+              context,
+              loc.scheduleNextFeeding,
+              plant.nextFoodDue,
+              plant.needsFoodNow,
+            ),
             intervalLabel: plant.feedIntervalDays % 7 == 0
                 ? loc.everyNWeeks(plant.feedIntervalDays ~/ 7)
                 : loc.everyNDays(plant.feedIntervalDays),

@@ -5,17 +5,22 @@ class ThemeViewModel extends ChangeNotifier {
   ThemeViewModel(this._storageService);
 
   final StorageService _storageService;
-  ThemeMode _themeMode = ThemeMode.light;
+  ThemeMode _themeMode = ThemeMode.system;
   ThemeMode get themeMode => _themeMode;
-  bool get isDarkMode => _themeMode == ThemeMode.dark;
+
+  /// Until the user picks a theme, the phone's own setting decides.
+  bool get isDarkMode => _themeMode == ThemeMode.system
+      ? WidgetsBinding.instance.platformDispatcher.platformBrightness ==
+            Brightness.dark
+      : _themeMode == ThemeMode.dark;
 
   Future<void> loadThemeMode() async {
     final String? mode = _storageService.getThemeMode();
-    if (mode == ThemeMode.dark.name) {
-      _themeMode = ThemeMode.dark;
-    } else {
-      _themeMode = ThemeMode.light;
-    }
+    _themeMode = mode == null
+        ? ThemeMode.system
+        : mode == ThemeMode.dark.name
+        ? ThemeMode.dark
+        : ThemeMode.light;
     notifyListeners();
   }
 

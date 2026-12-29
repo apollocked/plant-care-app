@@ -109,7 +109,7 @@ class StatsDetailsOverlay extends StatelessWidget {
                     vertical: 12,
                   ),
                   child: Text(
-                    AppLocalizations.of(context)?.cancel ?? 'Cancel',
+                    AppLocalizations.of(context)!.close,
                     style: Theme.of(
                       context,
                     ).textTheme.labelLarge?.copyWith(color: Colors.white),

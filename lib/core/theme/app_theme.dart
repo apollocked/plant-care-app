@@ -85,7 +85,11 @@ class AppTheme {
         foregroundColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         padding: const EdgeInsets.symmetric(vertical: 14),
-        textStyle: const TextStyle(fontWeight: FontWeight.w600),
+        // A text style set here replaces the theme's, font included.
+        textStyle: const TextStyle(
+          fontFamily: 'bahij',
+          fontWeight: FontWeight.w600,
+        ),
       ),
     ),
     switchTheme: SwitchThemeData(
@@ -164,7 +168,11 @@ class AppTheme {
         foregroundColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         padding: const EdgeInsets.symmetric(vertical: 14),
-        textStyle: const TextStyle(fontWeight: FontWeight.w600),
+        // A text style set here replaces the theme's, font included.
+        textStyle: const TextStyle(
+          fontFamily: 'bahij',
+          fontWeight: FontWeight.w600,
+        ),
       ),
     ),
     snackBarTheme: const SnackBarThemeData(

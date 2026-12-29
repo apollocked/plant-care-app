@@ -11,6 +11,10 @@ class UrgentBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
+    final Color text = AppColors.readable(
+      AppColors.warning,
+      Theme.of(context).brightness,
+    );
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
@@ -31,7 +35,7 @@ class UrgentBanner extends StatelessWidget {
               color: AppColors.warning.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(
+            child: const Icon(
               Icons.warning_amber_rounded,
               color: AppColors.warning,
               size: 20,
@@ -46,25 +50,19 @@ class UrgentBanner extends StatelessWidget {
                   loc.urgentBannerTitle(urgentCount),
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w600,
-                    color: AppColors.warning,
+                    color: text,
                   ),
                 ),
                 Text(
                   loc.urgentBannerSubtitle,
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: AppColors.warning.withValues(alpha: 0.7),
+                    color: text,
                   ),
                 ),
               ],
             ),
           ),
-          InkWell(
-            child: Icon(
-              Icons.arrow_forward_ios_rounded,
-              color: AppColors.warning,
-              size: 20,
-            ),
-          ),
+          Icon(Icons.arrow_forward_ios_rounded, color: text, size: 20),
         ],
       ),
     );

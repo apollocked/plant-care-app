@@ -157,10 +157,10 @@ void main() {
   group('PrivacyPolicyPage', () {
     testWidgets('renders privacy policy title', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const PrivacyPolicyPage(),
+          home: PrivacyPolicyPage(),
         ),
       );
       await tester.pumpAndSettle();
@@ -170,10 +170,10 @@ void main() {
 
     testWidgets('renders last updated text', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const PrivacyPolicyPage(),
+          home: PrivacyPolicyPage(),
         ),
       );
       await tester.pumpAndSettle();
@@ -183,10 +183,10 @@ void main() {
 
     testWidgets('renders all section headings', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const PrivacyPolicyPage(),
+          home: PrivacyPolicyPage(),
         ),
       );
       await tester.pumpAndSettle();

@@ -30,81 +30,86 @@ class _InfoOnboardingWidgetState extends State<InfoOnboardingWidget>
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 30),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Spacer(flex: 5),
-          SizedBox(
-            height: 250,
-            child: Lottie.asset(
-              'assets/animations/plant.json',
-              controller: controller,
-              onLoaded: (composition) {
-                controller.duration = const Duration(milliseconds: 1250);
-                controller.repeat(reverse: true, min: 0.05, max: 0.25);
-              },
+    return Center(
+      child: SingleChildScrollView(
+        // Room for the app bar above and the page controls below.
+        padding: EdgeInsets.fromLTRB(
+          30,
+          MediaQuery.paddingOf(context).top + 8,
+          30,
+          120,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              height: 250,
+              child: Lottie.asset(
+                'assets/animations/plant.json',
+                controller: controller,
+                onLoaded: (composition) {
+                  controller.duration = const Duration(milliseconds: 1250);
+                  controller.repeat(reverse: true, min: 0.05, max: 0.25);
+                },
+              ),
             ),
-          ),
-          const Spacer(flex: 1),
-          SizedBox(
-            height: 250,
-            width: double.infinity,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                Expanded(
-                  child: myGlassCard(
-                    context,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          loc.onboardingInfoTitle1,
-                          style: theme.textTheme.headlineSmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: theme.colorScheme.primary,
+            const SizedBox(height: 16),
+            // As tall as the longer text needs, and both cards the same.
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: myGlassCard(
+                      context,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            loc.onboardingInfoTitle1,
+                            style: theme.textTheme.headlineSmall?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: theme.colorScheme.primary,
+                            ),
                           ),
-                        ),
-                        const Divider(),
-                        Text(
-                          loc.onboardingInfoBody1,
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.labelMedium,
-                        ),
-                      ],
+                          const Divider(),
+                          Text(
+                            loc.onboardingInfoBody1,
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.labelMedium,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: myGlassCard(
-                    context,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          loc.onboardingInfoTitle2,
-                          style: theme.textTheme.headlineSmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: theme.colorScheme.primary,
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: myGlassCard(
+                      context,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            loc.onboardingInfoTitle2,
+                            style: theme.textTheme.headlineSmall?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: theme.colorScheme.primary,
+                            ),
                           ),
-                        ),
-                        const Divider(),
-                        Text(
-                          loc.onboardingInfoBody2,
-                          style: theme.textTheme.labelMedium,
-                        ),
-                      ],
+                          const Divider(),
+                          Text(
+                            loc.onboardingInfoBody2,
+                            style: theme.textTheme.labelMedium,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          const Spacer(flex: 4),
-        ],
+          ],
+        ),
       ),
     );
   }

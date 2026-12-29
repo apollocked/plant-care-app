@@ -1,6 +1,14 @@
 import 'package:flutter/material.dart';
 
 abstract final class AppColors {
+  /// [color] for use as text. The semantic shades below suit icons and fills,
+  /// but as text on the light theme they fall under the 4.5:1 contrast people
+  /// need to read them, so they are darkened there.
+  static Color readable(Color color, Brightness brightness) =>
+      brightness == Brightness.light
+      ? Color.lerp(color, Colors.black, 0.45)!
+      : color;
+
   // ── Theme Core ──
   static const Color primaryGreen = Color(0xFF2E7D52);
   static const Color primaryGreenDark = Color(0xFF4CAF82);

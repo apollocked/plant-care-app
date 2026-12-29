@@ -39,6 +39,8 @@ class _HomePageState extends State<HomePage>
   final GlobalKey _bannerKey = GlobalKey();
   final GlobalKey _statsKey = GlobalKey();
   final GlobalKey _sectionHeaderKey = GlobalKey();
+  // The tour keys above do not sit on a widget of their own.
+  final GlobalKey _listHeadingKey = GlobalKey();
   final GlobalKey _emptyStateKey = GlobalKey();
   final GlobalKey _fabKey = GlobalKey();
   final GlobalKey _urgentPlantKey = GlobalKey();
@@ -91,15 +93,15 @@ class _HomePageState extends State<HomePage>
   void _scrollToUrgentPlants() {
     if (!mounted) return;
     setState(() => _highlightUrgent = true);
-    Future.delayed(const Duration(milliseconds: 300), () {
-      if (mounted) {
-        _scrollController.animateTo(
-          _scrollController.position.maxScrollExtent * 0.6,
-          duration: const Duration(milliseconds: 600),
-          curve: Curves.easeInOut,
-        );
-      }
-    });
+    // Plants that need care are at the top of the list, under its heading.
+    final BuildContext? heading = _listHeadingKey.currentContext;
+    if (heading != null) {
+      Scrollable.ensureVisible(
+        heading,
+        duration: const Duration(milliseconds: 600),
+        curve: Curves.easeInOut,
+      );
+    }
     Future.delayed(const Duration(seconds: 3), () {
       if (mounted) {
         setState(() => _highlightUrgent = false);
@@ -115,9 +117,13 @@ class _HomePageState extends State<HomePage>
     final ColorScheme scheme = Theme.of(context).colorScheme;
     final loc = AppLocalizations.of(context)!;
     final int plantCount = plantVm.plants.length;
-    final int urgent = plantVm.plants
-        .where((p) => p.needsWaterNow || p.needsFoodNow)
-        .length;
+    bool needsCare(PlantModel p) => p.needsWaterNow || p.needsFoodNow;
+    // Plants that need care come first; otherwise the order they were added.
+    final List<PlantModel> plants = <PlantModel>[
+      ...plantVm.plants.where(needsCare),
+      ...plantVm.plants.where((PlantModel p) => !needsCare(p)),
+    ];
+    final int urgent = plants.where(needsCare).length;
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: HomeAppBar(
@@ -206,6 +212,7 @@ class _HomePageState extends State<HomePage>
                   description: loc.tourSectionDesc,
                   isDark: isDark,
                   child: SectionHeader(
+                    key: _listHeadingKey,
                     count: plantVm.plants.length,
                     onSurface: scheme.onSurface,
                     scheme: scheme,
@@ -229,10 +236,10 @@ class _HomePageState extends State<HomePage>
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
                   sliver: SliverList.separated(
                     key: _urgentPlantKey,
-                    itemCount: plantVm.plants.length,
+                    itemCount: plants.length,
                     itemBuilder: (BuildContext ctx, int i) {
-                      final PlantModel p = plantVm.plants[i];
-                      final bool isUrgent = p.needsWaterNow || p.needsFoodNow;
+                      final PlantModel p = plants[i];
+                      final bool isUrgent = needsCare(p);
                       final bool shouldHighlight = _highlightUrgent && isUrgent;
 
                       return AnimatedContainer(

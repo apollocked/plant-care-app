@@ -21,9 +21,9 @@ Whether you're a plant parent caring for a few favorites or managing a lush indo
 ### 📊 Intelligent Dashboard
 
 - **Home Summary** – Live dashboard showing total plants, healthy plants, and plants needing water or food
-- **Interactive Statistics** – Long-press on any stat card to view detailed information with helpful tips
+- **Interactive Statistics** – Tap any stat card to view detailed information with helpful tips
 - **Urgent Care Alerts** – Instantly identify plants that need immediate attention
-- **Smart Scrolling** – Click the urgent banner to automatically scroll to and highlight plants needing care
+- **Urgent Plants First** – Plants that need care are listed first; tap the urgent banner to jump to them
 - **Quick Action Controls** – Water or feed plants directly from the home screen or details page
 
 ### 🔔 Smart Notifications
@@ -32,20 +32,20 @@ Whether you're a plant parent caring for a few favorites or managing a lush indo
 - **Action-Based Notifications** – Directly water or feed plants from notification actions
 - **Permission-Aware Setup** – Guided permission prompting for seamless notification setup
 
-### 📱 Home Screen Widget
+### 📱 Home Screen Widget (Android)
 
-- **At-a-Glance Garden Summary** – Plant statistics and care status right on your home screen
+- **At-a-Glance Garden Summary** – Plant statistics and care status right on your home screen; tap it to open the app
 - **Multi-Language Support** – Widget displays in your preferred language
 
 ### 🎨 Beautiful User Experience
 
-- **Light & Dark Themes** – Choose your preferred visual style with easy toggle in the app bar
+- **Light & Dark Themes** – Follows your phone's theme until you choose one with the toggle in settings
 - **Smooth Animations** – Polished transitions and interactive elements throughout
 - **Guided Onboarding** – First-run walkthrough with an in-app showcase tour
 
 ### 🌍 Multi-Language & Accessibility
 
-- **Full Localization** – English, Arabic, and Kurdish support
+- **Full Localization** – English, Arabic, Kurdish, Spanish and Portuguese
 - **RTL Layout Support** – Fully responsive design for right-to-left languages
 - **Inclusive Design** – Carefully crafted UI for users across different regions
 
@@ -53,7 +53,7 @@ Whether you're a plant parent caring for a few favorites or managing a lush indo
 
 - **Backup and Restore** – One file with plants, history and photos to move to a new phone
 - **Offline Persistence** – All plant data stored locally on your device with Hive
-- **No Cloud Required** – Your plant data never leaves your device
+- **No Account, No Server** – Your plant data is stored on your device and is never sent to us. If backup is turned on in your phone's settings, Android may include the app's data in your own Google backup
 - **Full Privacy Control** – See our comprehensive privacy policy in-app
 
 ## Tech Stack
@@ -62,7 +62,7 @@ Whether you're a plant parent caring for a few favorites or managing a lush indo
 - Provider for state management
 - Hive and hive_flutter for local storage
 - Awesome Notifications for local reminders
-- home_widget for Android/iOS home screen widgets
+- home_widget for the Android home screen widget
 - image_picker, share_plus and file_picker for photos, sharing and backup files
 - flutter_localizations and generated ARB-based l10n
 - Lottie and smooth_page_indicator for onboarding
@@ -141,8 +141,9 @@ flutter build ios --release
 
 ## 📝 Important Notes
 
-- **Default Language**: The app initializes in Kurdish through the `LanguageService`—change via the language toggle in settings
-- **Data Storage**: All plant information is stored locally on your device using Hive (no cloud sync)
+- **Default Language**: The first start uses the phone's language when the app supports it, otherwise English—change it in settings
+- **iOS**: The iOS project is not ready for release. It has no home screen widget yet, and its bundle id and language list still need setting up
+- **Data Storage**: All plant information is stored locally on your device using Hive, without encryption (no cloud sync of our own)
 - **Notifications**: Full notification support requires device permissions; behavior may vary on emulators
 - **Privacy**: No personal data is collected or sent to external servers
 
@@ -152,13 +153,13 @@ flutter build ios --release
 - **State Management**: Provider
 - **Local Storage**: Hive & hive_flutter
 - **Notifications**: Awesome Notifications
-- **Widgets**: home_widget (iOS & Android home screen widgets)
+- **Widgets**: home_widget (Android home screen widget)
 - **Localization**: flutter_localizations with ARB-based i18n
 - **UI/UX**:
   - Lottie for animations
   - smooth_page_indicator for onboarding
   - showcaseview for guided tours
-  - Google Fonts for typography
+  - Bahij font, bundled with the app
 
 ## 📂 Project Architecture
 

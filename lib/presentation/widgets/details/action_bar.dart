@@ -49,7 +49,7 @@ class DetailsActionBar extends StatelessWidget {
             child: GradientActionButton(
               label: loc.actionWatered,
               icon: Icons.water_drop_rounded,
-              colors: [AppColors.actionWaterStart, AppColors.actionWaterEnd],
+              colors: const [AppColors.actionWaterStart, AppColors.actionWaterEnd],
               shadowColor: AppColors.water,
               onTap: () => logCare(context, plant.waterItem),
             ),
@@ -59,7 +59,7 @@ class DetailsActionBar extends StatelessWidget {
             child: GradientActionButton(
               label: loc.actionFed,
               icon: Icons.grass_rounded,
-              colors: [AppColors.actionFeedStart, AppColors.actionFeedEnd],
+              colors: const [AppColors.actionFeedStart, AppColors.actionFeedEnd],
               shadowColor: AppColors.success,
               onTap: () => logCare(context, plant.feedItem),
             ),
@@ -88,35 +88,46 @@ class GradientActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        height: 52,
-        decoration: BoxDecoration(
+    return Semantics(
+      button: true,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
           borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(colors: colors),
-          boxShadow: [
-            BoxShadow(
-              color: shadowColor.withValues(alpha: 0.35),
-              blurRadius: 14,
-              offset: const Offset(0, 5),
+          onTap: onTap,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 52),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              gradient: LinearGradient(colors: colors),
+              boxShadow: [
+                BoxShadow(
+                  color: shadowColor.withValues(alpha: 0.35),
+                  blurRadius: 14,
+                  offset: const Offset(0, 5),
+                ),
+              ],
             ),
-          ],
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, color: Colors.white, size: 20),
-            const SizedBox(width: 8),
-            Text(
-              label,
-              style: const TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.w600,
-                fontSize: 15,
-              ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon, color: Colors.white, size: 20),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 15,
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

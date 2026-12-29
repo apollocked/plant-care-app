@@ -45,10 +45,13 @@ class ReminderSection extends StatelessWidget {
                 label: loc.sectionReminders,
                 onSurface: onSurface,
               ),
-              Switch.adaptive(
-                value: remindersEnabled,
-                onChanged: onToggleReminders,
-                activeColor: scheme.primary,
+              Semantics(
+                label: loc.sectionReminders,
+                child: Switch.adaptive(
+                  value: remindersEnabled,
+                  onChanged: onToggleReminders,
+                  activeColor: scheme.primary,
+                ),
               ),
             ],
           ),

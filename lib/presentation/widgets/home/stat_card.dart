@@ -8,21 +8,22 @@ class StatCard extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.color,
-    this.onLongPress,
+    this.onTap,
   });
 
   final String value;
   final String label;
   final IconData icon;
   final Color color;
-  final VoidCallback? onLongPress;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return GestureDetector(
-      onLongPress: onLongPress,
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: onTap,
       child: GlassContainer(
         borderRadius: 16,
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),

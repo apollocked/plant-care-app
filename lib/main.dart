@@ -99,7 +99,7 @@ class AppWidget extends StatelessWidget {
       themeMode: themeVm.themeMode,
       title: 'Plant Care',
       locale: langService.locale,
-      localizationsDelegates: [
+      localizationsDelegates: const [
         KurdishMaterialLocalizations.delegate,
         KurdishWidgetsLocalizations.delegate,
         KurdishCupertinoLocalizations.delegate,

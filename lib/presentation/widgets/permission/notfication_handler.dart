@@ -82,23 +82,26 @@ class _PermissionDialog extends StatelessWidget {
                 ),
               ],
             ),
-            padding: const EdgeInsets.fromLTRB(28, 36, 28, 28),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                PlantIconCircle(scheme: scheme),
-                const SizedBox(height: 24),
-                NotifDialogContent(
-                  textColor: textColor,
-                  subtextColor: subtextColor,
-                ),
-                const SizedBox(height: 16),
-                FeaturePillsRow(isDark: isDark),
-                const SizedBox(height: 28),
-                AllowButton(scheme: scheme),
-                const SizedBox(height: 10),
-                LaterButton(subtextColor: subtextColor, isDark: isDark),
-              ],
+            // Scrolls when the phone is sideways or the text is large.
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(28, 36, 28, 28),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  PlantIconCircle(scheme: scheme),
+                  const SizedBox(height: 24),
+                  NotifDialogContent(
+                    textColor: textColor,
+                    subtextColor: subtextColor,
+                  ),
+                  const SizedBox(height: 16),
+                  FeaturePillsRow(isDark: isDark),
+                  const SizedBox(height: 28),
+                  AllowButton(scheme: scheme),
+                  const SizedBox(height: 10),
+                  LaterButton(subtextColor: subtextColor, isDark: isDark),
+                ],
+              ),
             ),
           ),
         ),

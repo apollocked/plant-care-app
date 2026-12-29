@@ -41,13 +41,17 @@ class OnboardingBottomControls extends StatelessWidget {
                     ),
                   ),
           ),
-          SmoothPageIndicator(
-            controller: controller,
-            count: 3,
-            effect: ExpandingDotsEffect(
-              activeDotColor: theme.colorScheme.primary,
-              dotHeight: 8,
-              dotWidth: 8,
+          // Decoration only: Skip and Next are the controls. Left in, screen
+          // readers would find an 8 pixel high button with no name.
+          ExcludeSemantics(
+            child: SmoothPageIndicator(
+              controller: controller,
+              count: 3,
+              effect: ExpandingDotsEffect(
+                activeDotColor: theme.colorScheme.primary,
+                dotHeight: 8,
+                dotWidth: 8,
+              ),
             ),
           ),
           SizedBox(

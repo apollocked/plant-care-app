@@ -28,29 +28,25 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    /**
+     * True only when the launcher is now asking the user where to put the
+     * widget. The user can still say no, so this is not "widget created".
+     */
     private fun addWidgetToHomeScreen(): Boolean {
+        // Apps can ask to pin a widget from Android 8, and not on every launcher.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false
         return try {
             val appWidgetManager = AppWidgetManager.getInstance(this)
             val myProvider = ComponentName(this, MyWidgetProvider::class.java)
-
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                // Android 8+ (API 26+): requestPinAppWidget shows a simple confirmation dialog
-                val pendingIntent = android.app.PendingIntent.getActivity(
-                    this,
-                    0,
-                    Intent(this, MainActivity::class.java),
-                    android.app.PendingIntent.FLAG_UPDATE_CURRENT or
-                    android.app.PendingIntent.FLAG_IMMUTABLE,
-                )
+            val pendingIntent = android.app.PendingIntent.getActivity(
+                this,
+                0,
+                Intent(this, MainActivity::class.java),
+                android.app.PendingIntent.FLAG_UPDATE_CURRENT or
+                android.app.PendingIntent.FLAG_IMMUTABLE,
+            )
+            appWidgetManager.isRequestPinAppWidgetSupported &&
                 appWidgetManager.requestPinAppWidget(myProvider, null, pendingIntent)
-            } else {
-                // Fallback: just update the widget if already placed
-                appWidgetManager.notifyAppWidgetViewDataChanged(
-                    appWidgetManager.getAppWidgetIds(myProvider),
-                    android.R.id.list,
-                )
-            }
-            true
         } catch (e: Exception) {
             android.util.Log.e("WidgetInstall", "Error: ${e.message}")
             false

@@ -86,7 +86,12 @@ class WidgetCreationSection extends StatelessWidget {
                     horizontal: 12,
                     vertical: 8,
                   ),
-                  child: Icon(Icons.add, color: Colors.white, size: 20),
+                  child: Icon(
+                    Icons.add,
+                    color: Colors.white,
+                    size: 20,
+                    semanticLabel: loc.createWidget,
+                  ),
                 ),
               ),
             ],

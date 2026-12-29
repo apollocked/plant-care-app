@@ -11,7 +11,8 @@ class EmptyPlantState extends StatelessWidget {
 
     return Center(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
+        // The bottom keeps the hint clear of the floating Add Plant button.
+        padding: const EdgeInsets.fromLTRB(32, 24, 32, 100),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,

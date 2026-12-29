@@ -16,7 +16,6 @@ class StorageService {
   static const String plantsBoxName = 'plants_box';
   static const String settingsBoxName = 'settings_box';
   static const String themeKey = 'theme_mode';
-  static const String firstTimeKey = 'isFirstTime';
   static const int _compactThreshold = 15;
   int _operationCount = 0;
   late Directory _photosDir;
@@ -134,9 +133,5 @@ class StorageService {
 
   Future<void> saveLanguage(String languageCode) async {
     await _settingsBox.put('language_code', languageCode);
-  }
-
-  Future<void> setIsFirstTime(bool value) async {
-    await _settingsBox.put(firstTimeKey, value);
   }
 }

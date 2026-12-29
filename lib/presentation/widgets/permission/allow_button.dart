@@ -44,10 +44,13 @@ class AllowButton extends StatelessWidget {
             children: [
               const Icon(Icons.notifications_active_outlined, size: 20),
               const SizedBox(width: 8),
-              Text(
-                loc.allowNotifications,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: Colors.white,
+              Flexible(
+                child: Text(
+                  loc.allowNotifications,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: Colors.white,
+                  ),
                 ),
               ),
             ],

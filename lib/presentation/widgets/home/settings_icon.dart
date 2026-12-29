@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:plant_care_app/core/l10n/app_localizations.dart';
 
 class SettingsIcon extends StatelessWidget {
   const SettingsIcon({
@@ -14,9 +15,13 @@ class SettingsIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
+    // An IconButton is 48 wide to the finger and has a name for screen
+    // readers; the circle drawn inside keeps its size.
+    return IconButton(
+      tooltip: AppLocalizations.of(context)!.settings,
+      padding: EdgeInsets.zero,
+      onPressed: onTap,
+      icon: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
           shape: BoxShape.circle,

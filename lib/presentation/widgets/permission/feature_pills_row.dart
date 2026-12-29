@@ -10,8 +10,10 @@ class FeaturePillsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 8,
+      runSpacing: 8,
       children: [
         FeaturePill(
           icon: Icons.water_drop_outlined,
@@ -19,14 +21,12 @@ class FeaturePillsRow extends StatelessWidget {
           color: AppColors.pillWater,
           isDark: isDark,
         ),
-        const SizedBox(width: 8),
         FeaturePill(
           icon: Icons.grass_outlined,
           label: loc.pillFeed,
           color: AppColors.pillFeed,
           isDark: isDark,
         ),
-        const SizedBox(width: 8),
         FeaturePill(
           icon: Icons.wb_sunny_outlined,
           label: loc.pillLight,

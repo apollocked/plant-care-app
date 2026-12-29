@@ -90,7 +90,10 @@ class CardHeader extends StatelessWidget {
                 healthLabel,
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   fontWeight: FontWeight.w600,
-                  color: healthColor,
+                  color: AppColors.readable(
+                    healthColor,
+                    Theme.of(context).brightness,
+                  ),
                 ),
               ),
             ],

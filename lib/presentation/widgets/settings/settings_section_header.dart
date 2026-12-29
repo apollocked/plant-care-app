@@ -20,12 +20,14 @@ class SettingsSectionHeader extends StatelessWidget {
         children: [
           Icon(icon, size: 16, color: scheme.primary),
           const SizedBox(width: 8),
-          Text(
-            label.toUpperCase(),
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-              letterSpacing: 1,
-              color: scheme.primary,
+          Flexible(
+            child: Text(
+              label.toUpperCase(),
+              style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+                letterSpacing: 1,
+                color: scheme.primary,
+              ),
             ),
           ),
         ],

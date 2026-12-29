@@ -75,7 +75,7 @@ class StatsRow extends StatelessWidget {
               label: cards[i].label,
               icon: cards[i].icon,
               color: cards[i].color,
-              onLongPress: () => _showStatsDetails(context, cards[i]),
+              onTap: () => _showStatsDetails(context, cards[i]),
             ),
           ),
         ],

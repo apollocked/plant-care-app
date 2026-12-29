@@ -39,19 +39,24 @@ class ScheduleRow extends StatelessWidget {
               child: Icon(icon, size: 14, color: color),
             ),
             const SizedBox(width: 12),
-            Text(
-              label,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontSize: 13,
+            Expanded(
+              child: Text(
+                label,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  fontSize: 13,
+                ),
               ),
             ),
-            const Spacer(),
-            Text(
-              value,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: color,
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                value,
+                textAlign: TextAlign.end,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.readable(color, Theme.of(context).brightness),
+                ),
               ),
             ),
             if (onEdit != null) ...[
@@ -117,18 +122,25 @@ class UpcomingDateRow extends StatelessWidget {
                 Text(
                   loc.overdue,
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: AppColors.error,
+                    color: AppColors.readable(
+                      AppColors.error,
+                      Theme.of(context).brightness,
+                    ),
                     fontWeight: FontWeight.w600,
                   ),
                 ),
             ],
           ),
         ),
-        Text(
-          dateTimeLabel(context, date),
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            fontWeight: FontWeight.w600,
-            color: active,
+        const SizedBox(width: 8),
+        Flexible(
+          child: Text(
+            dateTimeLabel(context, date),
+            textAlign: TextAlign.end,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              fontWeight: FontWeight.w600,
+              color: AppColors.readable(active, Theme.of(context).brightness),
+            ),
           ),
         ),
       ],

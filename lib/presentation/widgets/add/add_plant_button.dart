@@ -69,56 +69,68 @@ class _AddPlantButtonState extends State<AddPlantButton> {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    return GestureDetector(
-      onTap: _isSaving ? null : () => _savePlant(context),
-      child: Container(
-        width: double.infinity,
-        height: 54,
-        decoration: BoxDecoration(
+    return Semantics(
+      button: true,
+      enabled: !_isSaving,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
           borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            colors: [
-              widget.scheme.primary,
-              Color.lerp(widget.scheme.primary, AppColors.tealAccent, 0.45)!,
-            ],
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: widget.scheme.primary.withValues(alpha: 0.4),
-              blurRadius: 18,
-              offset: const Offset(0, 7),
-            ),
-          ],
-        ),
-        child: Center(
-          child: _isSaving
-              ? const SizedBox(
-                  width: 22,
-                  height: 22,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2.5,
-                    color: Colors.white,
-                  ),
-                )
-              : Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(
-                      Icons.local_florist_outlined,
-                      color: Colors.white,
-                      size: 20,
-                    ),
-                    const SizedBox(width: 10),
-                    Text(
-                      loc.savePlant,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 16,
-                      ),
-                    ),
-                  ],
+          onTap: _isSaving ? null : () => _savePlant(context),
+          child: Container(
+            width: double.infinity,
+            height: 54,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              gradient: LinearGradient(
+                colors: [
+                  widget.scheme.primary,
+                  Color.lerp(
+                    widget.scheme.primary,
+                    AppColors.tealAccent,
+                    0.45,
+                  )!,
+                ],
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: widget.scheme.primary.withValues(alpha: 0.4),
+                  blurRadius: 18,
+                  offset: const Offset(0, 7),
                 ),
+              ],
+            ),
+            child: Center(
+              child: _isSaving
+                  ? const SizedBox(
+                      width: 22,
+                      height: 22,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2.5,
+                        color: Colors.white,
+                      ),
+                    )
+                  : Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(
+                          Icons.local_florist_outlined,
+                          color: Colors.white,
+                          size: 20,
+                        ),
+                        const SizedBox(width: 10),
+                        Text(
+                          loc.savePlant,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ],
+                    ),
+            ),
+          ),
         ),
       ),
     );

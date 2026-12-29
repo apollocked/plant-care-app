@@ -123,34 +123,17 @@ class _IntervalField extends StatelessWidget {
         const SizedBox(height: 6),
         if (onUnitChanged != null)
           Center(
-            child: Material(
-              color: Colors.transparent,
-              child: InkWell(
-                borderRadius: BorderRadius.circular(8),
-                onTap: () => onUnitChanged!(!unitIsWeeks),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: primary.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: primary.withValues(alpha: 0.2)),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        unitIsWeeks ? loc.switchToDays : loc.switchToWeeks,
-                        style: textTheme.labelSmall?.copyWith(
-                          color: primary,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(width: 4),
-                      Icon(Icons.swap_horiz_rounded, size: 14, color: primary),
-                    ],
-                  ),
+            child: TextButton.icon(
+              onPressed: () => onUnitChanged!(!unitIsWeeks),
+              style: TextButton.styleFrom(
+                backgroundColor: primary.withValues(alpha: 0.1),
+                textStyle: textTheme.labelSmall?.copyWith(
+                  fontWeight: FontWeight.w600,
                 ),
               ),
+              iconAlignment: IconAlignment.end,
+              icon: const Icon(Icons.swap_horiz_rounded, size: 14),
+              label: Text(unitIsWeeks ? loc.switchToDays : loc.switchToWeeks),
             ),
           ),
       ],

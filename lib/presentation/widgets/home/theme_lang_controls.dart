@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/l10n/l10n.dart';
 import 'package:plant_care_app/logic/language_viewmodel.dart';
 import 'package:provider/provider.dart';
@@ -17,14 +18,17 @@ class ThemeLangControls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsetsDirectional.only(end: 8),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          GestureDetector(
-            onTap: onToggleTheme,
-            child: Container(
+          IconButton(
+            tooltip: isDark ? loc.lightMode : loc.darkMode,
+            padding: EdgeInsets.zero,
+            onPressed: onToggleTheme,
+            icon: Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
@@ -39,10 +43,10 @@ class ThemeLangControls extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 4),
           Consumer<LanguageService>(
             builder: (context, langService, _) {
               return PopupMenuButton<Locale>(
+                tooltip: loc.settingsLanguage,
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
                 offset: const Offset(0, 45),

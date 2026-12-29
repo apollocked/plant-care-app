@@ -1,8 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@android:color/transparent">
+
+<!-- Shown until the app has drawn the widget's first picture. -->
+<ImageView
+    android:id="@+id/widget_placeholder"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:scaleType="centerInside"
+    android:src="@mipmap/launcher_icon"
+    android:contentDescription="@null" />
 
 <ImageView
     android:id="@+id/widget_image"

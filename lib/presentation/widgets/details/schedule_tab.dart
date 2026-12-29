@@ -144,22 +144,23 @@ class _EditableScheduleCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                title,
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
+              Expanded(
+                child: Text(
+                  title,
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
               IconButton(
+                tooltip: AppLocalizations.of(context)!.editCareSchedule,
                 onPressed: onEdit,
                 icon: Icon(
                   Icons.edit_outlined,
                   size: 18,
                   color: onSurface.withValues(alpha: 0.5),
                 ),
-                constraints: const BoxConstraints(),
-                padding: EdgeInsets.zero,
               ),
             ],
           ),

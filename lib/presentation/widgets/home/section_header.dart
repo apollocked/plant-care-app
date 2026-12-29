@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:plant_care_app/core/theme/app_colors.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 
 class SectionHeader extends StatelessWidget {
@@ -36,7 +37,10 @@ class SectionHeader extends StatelessWidget {
             child: Text(
               '$count',
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: scheme.primary,
+                color: AppColors.readable(
+                  scheme.primary,
+                  Theme.of(context).brightness,
+                ),
               ),
             ),
           ),

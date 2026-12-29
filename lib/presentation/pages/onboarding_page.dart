@@ -21,7 +21,8 @@ class OnboardingPage extends StatefulWidget {
 
 class _OnboardingPageState extends State<OnboardingPage> {
   late PageController _controller;
-  bool isLastPage = false;
+  int _page = 0;
+  bool get isLastPage => _page == pages.length - 1;
   Timer? _timer;
 
   final List<Widget> pages = [
@@ -75,52 +76,63 @@ class _OnboardingPageState extends State<OnboardingPage> {
         onToggleTheme: themeVm.toggleTheme,
         onSurface: theme.colorScheme.onSurface,
       ),
-      body: Stack(
-        children: [
-          onBoaerdingGradient(context, theme),
-          onboardingDecorativeCircle(theme),
-          Positioned(
-            top: 135,
-            left: 0,
-            right: 0,
-            child: TweenAnimationBuilder<double>(
-              tween: Tween<double>(begin: 0.0, end: 1.0),
-              duration: const Duration(milliseconds: 4000),
-              curve: Curves.easeOutCubic,
-              builder: (context, value, child) {
-                return Opacity(
-                  opacity: value,
-                  child: Transform.translate(
-                    offset: Offset(0, 190 * (1 - value)),
-                    child: child,
+      // People read at their own pace: once they touch the screen, the pages
+      // stop turning by themselves.
+      body: Listener(
+        onPointerDown: (_) => _timer?.cancel(),
+        child: Stack(
+          children: [
+            onBoaerdingGradient(context, theme),
+            onboardingDecorativeCircle(theme),
+            // On the other pages this heading would sit on top of the picture.
+            // It is hidden, not removed: taking a child out of the Stack makes
+            // Flutter rebuild the PageView below from its first page.
+            Positioned(
+              top: 135,
+              left: 0,
+              right: 0,
+              child: Visibility(
+                visible: _page == 0,
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween<double>(begin: 0.0, end: 1.0),
+                  duration: const Duration(milliseconds: 4000),
+                  curve: Curves.easeOutCubic,
+                  builder: (context, value, child) {
+                    return Opacity(
+                      opacity: value,
+                      child: Transform.translate(
+                        offset: Offset(0, 190 * (1 - value)),
+                        child: child,
+                      ),
+                    );
+                  },
+                  child: Text(
+                    loc.welcome,
+                    style: theme.textTheme.displaySmall?.copyWith(
+                      fontWeight: FontWeight.w900,
+                      color: theme.colorScheme.primary,
+                      letterSpacing: -1,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
-                );
-              },
-              child: Text(
-                loc.welcome,
-                style: theme.textTheme.displaySmall?.copyWith(
-                  fontWeight: FontWeight.w900,
-                  color: theme.colorScheme.primary,
-                  letterSpacing: -1,
                 ),
-                textAlign: TextAlign.center,
               ),
             ),
-          ),
-          const SizedBox(height: 15),
-          PageView.builder(
-            itemCount: pages.length,
-            itemBuilder: (_, i) => pages[i],
-            controller: _controller,
-            onPageChanged: (i) => setState(() => isLastPage = i == 2),
-          ),
-          if (isLastPage) OnboardingGetStartedButton(theme: theme),
-          OnboardingBottomControls(
-            isLastPage: isLastPage,
-            controller: _controller,
-            theme: theme,
-          ),
-        ],
+            const SizedBox(height: 15),
+            PageView.builder(
+              itemCount: pages.length,
+              itemBuilder: (_, i) => pages[i],
+              controller: _controller,
+              onPageChanged: (i) => setState(() => _page = i),
+            ),
+            if (isLastPage) OnboardingGetStartedButton(theme: theme),
+            OnboardingBottomControls(
+              isLastPage: isLastPage,
+              controller: _controller,
+              theme: theme,
+            ),
+          ],
+        ),
       ),
     );
   }

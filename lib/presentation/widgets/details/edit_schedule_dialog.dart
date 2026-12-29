@@ -149,16 +149,16 @@ class _EditScheduleDialogState extends State<EditScheduleDialog> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          _UnitChip(
-            label: AppLocalizations.of(context)!.switchToDays,
+          ChoiceChip(
+            label: Text(AppLocalizations.of(context)!.switchToDays),
             selected: !isWeeks,
-            onTap: () => onChanged(false),
+            onSelected: (_) => onChanged(false),
           ),
           const SizedBox(width: 8),
-          _UnitChip(
-            label: AppLocalizations.of(context)!.switchToWeeks,
+          ChoiceChip(
+            label: Text(AppLocalizations.of(context)!.switchToWeeks),
             selected: isWeeks,
-            onTap: () => onChanged(true),
+            onSelected: (_) => onChanged(true),
           ),
         ],
       ),
@@ -181,41 +181,6 @@ class _EditScheduleDialogState extends State<EditScheduleDialog> {
         );
         if (picked != null) onPick(picked);
       },
-    );
-  }
-}
-
-class _UnitChip extends StatelessWidget {
-  const _UnitChip({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final primary = Theme.of(context).colorScheme.primary;
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-        decoration: BoxDecoration(
-          color: selected ? primary : Colors.transparent,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: primary.withValues(alpha: 0.4)),
-        ),
-        child: Text(
-          label,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-            color: selected ? Colors.white : primary,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
     );
   }
 }

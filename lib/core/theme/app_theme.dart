@@ -1,188 +1,254 @@
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
+import 'plant_icons.dart';
 
 class AppTheme {
-  static ThemeData get lightTheme => ThemeData(
-    fontFamily: 'bahij',
+  static const String font = 'Estedad';
 
-    brightness: Brightness.light,
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: AppColors.primaryGreen,
-      brightness: Brightness.light,
-      primary: AppColors.primaryGreen,
-      onPrimary: Colors.white,
-      surface: AppColors.lightSurface,
-      onSurface: AppColors.lightText,
-    ),
-    useMaterial3: true,
-    scaffoldBackgroundColor: AppColors.lightBg,
-    appBarTheme: const AppBarTheme(
-      backgroundColor: Colors.transparent,
-      foregroundColor: AppColors.lightText,
-      elevation: 0,
-      centerTitle: false,
-      titleTextStyle: TextStyle(
-        color: AppColors.lightText,
-        fontSize: 17,
-        fontWeight: FontWeight.w700,
-      ),
-    ),
-    textTheme: const TextTheme(
-      displayLarge: TextStyle(color: AppColors.lightText),
-      displayMedium: TextStyle(color: AppColors.lightText),
-      displaySmall: TextStyle(color: AppColors.lightText),
-      headlineLarge: TextStyle(color: AppColors.lightText),
-      headlineMedium: TextStyle(color: AppColors.lightText),
-      headlineSmall: TextStyle(color: AppColors.lightText),
-      titleLarge: TextStyle(
-        color: AppColors.lightText,
-        fontWeight: FontWeight.w700,
-      ),
-      titleMedium: TextStyle(
-        color: AppColors.lightText,
-        fontWeight: FontWeight.w600,
-      ),
-      titleSmall: TextStyle(color: AppColors.lightText),
-      bodyLarge: TextStyle(color: AppColors.lightText),
-      bodyMedium: TextStyle(color: AppColors.lightSubtext),
-      bodySmall: TextStyle(color: AppColors.lightSubtext),
-      labelLarge: TextStyle(
-        color: AppColors.lightText,
-        fontWeight: FontWeight.w600,
-      ),
-      labelMedium: TextStyle(color: AppColors.lightSubtext),
-      labelSmall: TextStyle(color: AppColors.lightSubtext),
-    ),
-    cardColor: AppColors.lightSurface,
-    dividerColor: AppColors.primaryGreen.withValues(alpha: 0.12),
-    inputDecorationTheme: InputDecorationTheme(
-      filled: true,
-      fillColor: AppColors.lightSurface,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(
-          color: AppColors.primaryGreen.withValues(alpha: 0.2),
-        ),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(
-          color: AppColors.primaryGreen.withValues(alpha: 0.2),
-        ),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: AppColors.primaryGreen, width: 1.5),
-      ),
-      labelStyle: const TextStyle(color: AppColors.lightSubtext),
-      hintStyle: TextStyle(
-        color: AppColors.lightSubtext.withValues(alpha: 0.6),
-      ),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.primaryGreen,
-        foregroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        // A text style set here replaces the theme's, font included.
-        textStyle: const TextStyle(
-          fontFamily: 'bahij',
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    ),
-    switchTheme: SwitchThemeData(
-      thumbColor: WidgetStateProperty.resolveWith(
-        (states) => states.contains(WidgetState.selected)
-            ? AppColors.primaryGreen
-            : Colors.grey.shade400,
-      ),
-      trackColor: WidgetStateProperty.resolveWith(
-        (states) => states.contains(WidgetState.selected)
-            ? AppColors.primaryGreen.withValues(alpha: 0.3)
-            : Colors.grey.shade200,
-      ),
-    ),
-    snackBarTheme: const SnackBarThemeData(
-      behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(12)),
-      ),
-      backgroundColor: AppColors.snackbarBg,
-      contentTextStyle: TextStyle(color: AppColors.snackbarText),
-      actionTextColor: AppColors.snackbarAction,
-    ),
-  );
+  static ThemeData get lightTheme => _build(Brightness.light);
+  static ThemeData get darkTheme => _build(Brightness.dark);
 
-  static ThemeData get darkTheme => ThemeData(
-    fontFamily: 'bahij',
-    brightness: Brightness.dark,
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: AppColors.primaryGreen,
-      brightness: Brightness.dark,
-      primary: AppColors.primaryGreenDark,
-      onPrimary: Colors.white,
-      surface: AppColors.darkSurface,
-      onSurface: Colors.white,
-    ),
-    useMaterial3: true,
-    scaffoldBackgroundColor: AppColors.darkBg,
-    appBarTheme: const AppBarTheme(
-      backgroundColor: Colors.transparent,
-      foregroundColor: Colors.white,
-      elevation: 0,
-      centerTitle: false,
-      titleTextStyle: TextStyle(
-        color: Colors.white,
-        fontSize: 17,
-        fontWeight: FontWeight.w700,
+  static ThemeData _build(Brightness b) {
+    final bool light = b == Brightness.light;
+    final Color bg = light ? AppColors.lightBg : AppColors.darkBg;
+    final Color ink = light ? AppColors.lightText : AppColors.darkText;
+    final Color muted = light ? AppColors.lightSubtext : AppColors.darkSubtext;
+    final Color field = light ? AppColors.lightSurface : AppColors.darkSurface;
+    final Color off = light ? AppColors.lightOff : AppColors.darkOff;
+    final Color sheet = light ? bg : const Color(0xFF161B1A);
+
+    final ColorScheme scheme =
+        ColorScheme.fromSeed(
+          seedColor: AppColors.primaryGreen,
+          brightness: b,
+        ).copyWith(
+          // The action colour is the ink itself: black buttons on white.
+          primary: ink,
+          onPrimary: bg,
+          primaryContainer: field,
+          onPrimaryContainer: ink,
+          secondary: light
+              ? AppColors.primaryGreen
+              : AppColors.primaryGreenDark,
+          onSecondary: light ? Colors.white : AppColors.darkBg,
+          secondaryContainer: field,
+          onSecondaryContainer: ink,
+          surface: bg,
+          onSurface: ink,
+          onSurfaceVariant: muted,
+          surfaceContainerLowest: bg,
+          surfaceContainerLow: sheet,
+          surfaceContainer: sheet,
+          surfaceContainerHigh: sheet,
+          surfaceContainerHighest: field,
+          surfaceTint: Colors.transparent,
+          outline: off,
+          outlineVariant: field,
+          error: AppColors.error,
+          onError: Colors.white,
+        );
+
+    TextStyle t(double size, FontWeight w, Color c, {double? ls, double? h}) =>
+        TextStyle(
+          fontFamily: font,
+          fontSize: size,
+          fontWeight: w,
+          color: c,
+          // Extra spacing would pull joined Arabic and Kurdish letters apart.
+          letterSpacing: ls ?? 0,
+          height: h,
+        );
+    const FontWeight black = FontWeight.w900;
+    const FontWeight bold = FontWeight.w700;
+
+    final OutlineInputBorder inputBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(14),
+      borderSide: BorderSide.none,
+    );
+    final RoundedRectangleBorder control = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(14),
+    );
+    // A text style set on a button replaces the theme's, font included.
+    final TextStyle buttonText = t(15, bold, ink);
+
+    return ThemeData(
+      useMaterial3: true,
+      fontFamily: font,
+      brightness: b,
+      colorScheme: scheme,
+      scaffoldBackgroundColor: bg,
+      cardColor: field,
+      dividerColor: off.withValues(alpha: 0.35),
+      splashFactory: InkRipple.splashFactory,
+      textTheme: TextTheme(
+        displayLarge: t(57, black, ink, ls: -2, h: 1.0),
+        displayMedium: t(45, black, ink, ls: -1.5, h: 1.02),
+        displaySmall: t(36, black, ink, ls: -1.2, h: 1.05),
+        headlineLarge: t(32, black, ink, ls: -1, h: 1.08),
+        headlineMedium: t(28, black, ink, ls: -0.8, h: 1.1),
+        headlineSmall: t(24, black, ink, ls: -0.6, h: 1.15),
+        titleLarge: t(22, black, ink, ls: -0.5),
+        titleMedium: t(16, bold, ink, ls: -0.1),
+        titleSmall: t(14, bold, ink),
+        bodyLarge: t(16, FontWeight.w400, ink),
+        bodyMedium: t(14, FontWeight.w400, muted),
+        bodySmall: t(12, FontWeight.w400, muted),
+        labelLarge: t(14, bold, ink),
+        labelMedium: t(12, FontWeight.w500, muted),
+        labelSmall: t(11, FontWeight.w500, muted),
       ),
-    ),
-    cardColor: Colors.transparent,
-    dividerColor: Colors.white.withValues(alpha: 0.1),
-    inputDecorationTheme: InputDecorationTheme(
-      filled: true,
-      fillColor: Colors.white.withValues(alpha: 0.07),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.15)),
+      iconTheme: IconThemeData(color: ink),
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (_) => const Icon(PlantIcons.back),
+        closeButtonIconBuilder: (_) => const Icon(PlantIcons.close),
       ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.15)),
+      appBarTheme: AppBarTheme(
+        backgroundColor: bg,
+        foregroundColor: ink,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: false,
+        titleTextStyle: t(22, black, ink, ls: -0.5),
       ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(
-          color: AppColors.primaryGreenDark,
-          width: 1.5,
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: field,
+        border: inputBorder,
+        enabledBorder: inputBorder,
+        errorBorder: inputBorder.copyWith(
+          borderSide: const BorderSide(color: AppColors.error, width: 2),
+        ),
+        focusedErrorBorder: inputBorder.copyWith(
+          borderSide: const BorderSide(color: AppColors.error, width: 2),
+        ),
+        focusedBorder: inputBorder.copyWith(
+          borderSide: BorderSide(color: ink, width: 2),
+        ),
+        labelStyle: TextStyle(color: muted),
+        floatingLabelStyle: TextStyle(color: ink, fontWeight: bold),
+        hintStyle: TextStyle(color: off),
+        prefixIconColor: ink,
+        suffixIconColor: ink,
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: ink,
+          foregroundColor: bg,
+          disabledBackgroundColor: field,
+          disabledForegroundColor: off,
+          elevation: 0,
+          shadowColor: Colors.transparent,
+          shape: control,
+          minimumSize: const Size(64, 52),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+          textStyle: buttonText,
         ),
       ),
-      labelStyle: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
-      hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.35)),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.primaryGreenDark,
-        foregroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        padding: const EdgeInsets.symmetric(vertical: 14),
-        // A text style set here replaces the theme's, font included.
-        textStyle: const TextStyle(
-          fontFamily: 'bahij',
-          fontWeight: FontWeight.w600,
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: ink,
+          foregroundColor: bg,
+          shape: control,
+          minimumSize: const Size(64, 52),
+          textStyle: buttonText,
         ),
       ),
-    ),
-    snackBarTheme: const SnackBarThemeData(
-      behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(12)),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: ink,
+          backgroundColor: field,
+          side: BorderSide.none,
+          shape: control,
+          minimumSize: const Size(64, 52),
+          textStyle: buttonText,
+        ),
       ),
-      backgroundColor: AppColors.snackbarBg,
-      contentTextStyle: TextStyle(color: AppColors.snackbarText),
-      actionTextColor: AppColors.snackbarAction,
-    ),
-  );
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: ink,
+          shape: control,
+          minimumSize: const Size(48, 48),
+          textStyle: buttonText,
+        ),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(foregroundColor: ink),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: field,
+        selectedColor: ink,
+        disabledColor: field,
+        side: BorderSide.none,
+        shape: const StadiumBorder(),
+        showCheckmark: false,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+        labelStyle: t(14, bold, ink),
+        secondaryLabelStyle: t(14, bold, bg),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStatePropertyAll<Color>(bg),
+        trackColor: WidgetStateProperty.resolveWith(
+          (Set<WidgetState> s) => s.contains(WidgetState.selected) ? ink : off,
+        ),
+        trackOutlineColor: const WidgetStatePropertyAll<Color>(
+          Colors.transparent,
+        ),
+      ),
+      sliderTheme: SliderThemeData(
+        activeTrackColor: ink,
+        inactiveTrackColor: field,
+        thumbColor: ink,
+        overlayColor: ink.withValues(alpha: 0.08),
+        trackHeight: 6,
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: ink,
+        linearTrackColor: field,
+        circularTrackColor: field,
+      ),
+      dividerTheme: DividerThemeData(
+        color: off.withValues(alpha: 0.35),
+        thickness: 1,
+      ),
+      listTileTheme: ListTileThemeData(
+        iconColor: ink,
+        titleTextStyle: t(15, bold, ink),
+        subtitleTextStyle: t(13, FontWeight.w400, muted),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: sheet,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+        titleTextStyle: t(22, black, ink, ls: -0.5),
+        contentTextStyle: t(14, FontWeight.w400, muted, h: 1.5),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: sheet,
+        surfaceTintColor: Colors.transparent,
+        dragHandleColor: off,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        ),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: sheet,
+        surfaceTintColor: Colors.transparent,
+        elevation: 6,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        textStyle: t(14, bold, ink),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        elevation: 0,
+        shape: control,
+        backgroundColor: light
+            ? AppColors.snackbarBg
+            : AppColors.snackbarBgDark,
+        contentTextStyle: t(14, FontWeight.w500, AppColors.snackbarText),
+        actionTextColor: AppColors.snackbarAction,
+      ),
+    );
+  }
 }

@@ -15,8 +15,8 @@
   "welcome": "Welcome",
   "plantDetails": "Plant Details",
   "plantNotFound": "Plant not found",
-  "tabCareInfo": "🌿 Care Info",
-  "tabSchedule": "📋 Schedule",
+  "tabCareInfo": "Care Info",
+  "tabSchedule": "Schedule",
   "removePlant": "Remove Plant",
   "removePlantConfirm": "Remove \"{name}\" from your garden?",
   "@removePlantConfirm": {
@@ -34,7 +34,7 @@
   "next": "Next",
   "myPlants": "My Plants",
   "plantCare": "PlantCare",
-  "heroBannerUrgent": "🔔 {count} {count, plural, one{plant needs} other{plants need}} attention",
+  "heroBannerUrgent": "{count} {count, plural, one{plant needs} other{plants need}} attention",
   "@heroBannerUrgent": {
     "placeholders": {
       "count": {
@@ -42,8 +42,8 @@
       }
     }
   },
-  "heroBannerAllGood": "✅ All plants are happy",
-  "heroBannerHeading": "Your Green\nSanctuary 🌿",
+  "heroBannerAllGood": "All plants are happy",
+  "heroBannerHeading": "Your Green\nSanctuary",
   "urgentBannerTitle": "{count, plural, one{{count} plant needs care} other{{count} plants need care}}",
   "@urgentBannerTitle": {
     "placeholders": {
@@ -113,7 +113,7 @@
   "statFeedDetailFollow": "Follow feeding instructions per plant",
   "noPlantsYet": "No Plants Yet",
   "noPlantsDesc": "Add your first plant and start tracking its care schedule, with reminders on the days care is due.",
-  "noPlantsHint": "🌱 Tap \"Add Plant\" to get started",
+  "noPlantsHint": "Tap \"Add Plant\" to get started",
   "addPlant": "Add Plant",
   "unknownSpecies": "Unknown species",
   "healthThriving": "Thriving",
@@ -147,8 +147,8 @@
   "remindersDisabled": "Reminders are disabled for this plant.",
   "careCardWatering": "Watering",
   "careCardFeeding": "Feeding",
-  "careCardWatered": "Watered ✓",
-  "careCardFed": "Fed ✓",
+  "careCardWatered": "Watered",
+  "careCardFed": "Fed",
   "careCardWaterNow": "Water Now!",
   "careCardFeedNow": "Feed Now!",
   "lastWatered": "Last watered {time}",
@@ -208,7 +208,7 @@
       }
     }
   },
-  "careTipsHeading": "💡 Care Tips",
+  "careTipsHeading": "Care Tips",
   "tipSunlight": "Ensure adequate indirect sunlight every day.",
   "tipTemperature": "Keep temperature stable — avoid cold drafts and direct heat.",
   "tipPests": "Check for pests regularly and wipe leaves for better photosynthesis.",
@@ -228,9 +228,9 @@
       }
     }
   },
-  "scheduleCardIntervals": "🔁 Care Intervals",
-  "scheduleCardReminders": "⏰ Reminder Times",
-  "scheduleCardUpcoming": "📅 Upcoming Dates",
+  "scheduleCardIntervals": "Care Intervals",
+  "scheduleCardReminders": "Reminder Times",
+  "scheduleCardUpcoming": "Upcoming Dates",
   "scheduleWatering": "Watering",
   "scheduleFeeding": "Feeding",
   "scheduleWaterReminder": "Water Reminder",
@@ -246,14 +246,14 @@
     }
   },
   "overdue": "Overdue!",
-  "healthThriving2": "Thriving 🌟",
+  "healthThriving2": "Thriving",
   "healthNeedsCare2": "Needs Care",
-  "healthUrgent2": "Urgent! 🚨",
-  "remindersOn": "🔔 Reminders on",
-  "remindersOff": "🔕 Off",
+  "healthUrgent2": "Urgent!",
+  "remindersOn": "Reminders on",
+  "remindersOff": "Off",
   "actionWatered": "Watered!",
   "actionFed": "Fed!",
-  "snackWatered": "💧 {name} has been watered!",
+  "snackWatered": "{name} has been watered!",
   "@snackWatered": {
     "placeholders": {
       "name": {
@@ -261,7 +261,7 @@
       }
     }
   },
-  "snackFed": "🌿 {name} has been fed!",
+  "snackFed": "{name} has been fed!",
   "@snackFed": {
     "placeholders": {
       "name": {
@@ -272,7 +272,7 @@
   "pushReminders": "Push Reminders",
   "notificationsActive": "Reminders come only on days care is due",
   "tapToEnableNotifications": "Tap to enable notifications",
-  "snackRemindersOn": "🔔 Reminders turned ON for {name}",
+  "snackRemindersOn": "Reminders turned ON for {name}",
   "@snackRemindersOn": {
     "placeholders": {
       "name": {
@@ -280,7 +280,7 @@
       }
     }
   },
-  "snackRemindersOff": "🔕 Reminders turned OFF for {name}",
+  "snackRemindersOff": "Reminders turned OFF for {name}",
   "@snackRemindersOff": {
     "placeholders": {
       "name": {
@@ -294,7 +294,7 @@
   "labelWateringTime": "Watering Time",
   "labelFeedingTime": "Feeding Time",
   "saveChanges": "Save Changes",
-  "notifDialogTitle": "Stay on top of\nyour plant care! 🌿",
+  "notifDialogTitle": "Stay on top of\nyour plant care!",
   "notifDialogBody": "Enable notifications so we can remind you when your plants need watering or fertilizing.",
   "allowNotifications": "Allow Notifications",
   "maybeLater": "Maybe Later",
@@ -342,17 +342,17 @@
     }
   },
   "notifActionMarkDone": "Mark Done",
-  "tourSettingsTitle": "Settings ⚙️",
+  "tourSettingsTitle": "Settings",
   "tourSettingsDesc": "Tap here to open Settings and customize theme, language, and more.",
-  "tourBannerTitle": "Your Green Sanctuary 🌿",
+  "tourBannerTitle": "Your Green Sanctuary",
   "tourBannerDesc": "A quick overview of your garden's current status at a glance.",
-  "tourStatsTitle": "Live Statistics 📊",
+  "tourStatsTitle": "Live Statistics",
   "tourStatsDesc": "Track your total plants, healthy count, and upcoming watering and feeding needs.",
-  "tourSectionTitle": "My Plants 🪴",
+  "tourSectionTitle": "My Plants",
   "tourSectionDesc": "Browse the full list of all your registered plants right here.",
-  "tourEmptyTitle": "Empty Garden 🌱",
+  "tourEmptyTitle": "Empty Garden",
   "tourEmptyDesc": "No plants yet! Add your first plant to start your care schedule.",
-  "tourFabTitle": "Add a Plant ✨",
+  "tourFabTitle": "Add a Plant",
   "tourFabDesc": "Tap here to register a new plant and set up its care reminders.",
   "settings": "Settings",
   "privacyPolicy": "Privacy Policy",
@@ -388,7 +388,7 @@
   "todayComingUp": "Coming up",
   "todayAllDone": "All done for today",
   "done": "Done",
-  "careLogged": "✅ {label}",
+  "careLogged": "{label}",
   "@careLogged": {
     "placeholders": {
       "label": {
@@ -404,8 +404,8 @@
       }
     }
   },
-  "tabHistory": "📅 History",
-  "tabPhotos": "📷 Photos",
+  "tabHistory": "History",
+  "tabPhotos": "Photos",
   "historyWatered": "Watered",
   "historyFed": "Fed",
   "historyLate": "Late",
@@ -446,7 +446,7 @@
   "lightSun": "Bright light with some sun",
   "petsToxic": "Toxic to cats and dogs",
   "petsSafe": "Safe for cats and dogs",
-  "careTasks": "🧺 More care tasks",
+  "careTasks": "More care tasks",
   "taskMist": "Mist leaves",
   "taskRotate": "Rotate the pot",
   "taskWipe": "Wipe leaves",
@@ -555,7 +555,7 @@
     }
   },
   "backupReplace": "Replace",
-  "backupRestored": "Your garden is back 🌿",
+  "backupRestored": "Your garden is back",
   "backupInvalid": "This file is not a PlantCare backup, or it is damaged. Nothing was changed.",
   "backupFailed": "The backup did not finish. Please try again.",
   "validatorTooLong": "At most 3650 days",
@@ -563,5 +563,11 @@
   "widgetCreateFailed": "Couldn't add the widget. Try adding it from your home screen's widget list.",
   "settingsFooter": "2026 - Apollo © - All rights reserved\nMade with ❤️ in Kurdistan",
   "wasDue": "Was due",
-  "close": "Close"
+  "close": "Close",
+  "tabOther": "Other",
+  "tileDueToday": "Due today",
+  "tileDaysLeft": "{n, plural, one{day left} other{days left}}",
+  "tileDaysLate": "{n, plural, one{day late} other{days late}}",
+  "@tileDaysLeft": {"placeholders": {"n": {"type": "int"}}},
+  "@tileDaysLate": {"placeholders": {"n": {"type": "int"}}}
 }

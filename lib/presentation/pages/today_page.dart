@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:plant_care_app/core/theme/app_colors.dart';
+import 'package:plant_care_app/presentation/widgets/countdown.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/l10n/care_labels.dart';
 import 'package:plant_care_app/data/model/care.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
 import 'package:plant_care_app/logic/plant_viewmodel.dart';
 import 'package:plant_care_app/presentation/widgets/care/care_visuals.dart';
-import 'package:plant_care_app/presentation/widgets/settings/glass_container.dart';
-import 'package:plant_care_app/presentation/widgets/settings/gradient_scaffold.dart';
 import 'package:provider/provider.dart';
 
 class TodayPage extends StatelessWidget {
@@ -30,60 +30,48 @@ class TodayPage extends StatelessWidget {
         .toList();
 
     return Scaffold(
-      appBar: AppBar(title: Text(loc.today, style: text.titleLarge)),
-      body: GradientScaffold(
-        child: SafeArea(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-            children: <Widget>[
-              Text(dates.formatFullDate(now), style: text.bodyMedium),
-              const SizedBox(height: 16),
-              if (due.isEmpty)
-                GlassContainer(
-                  padding: const EdgeInsets.all(20),
-                  child: Row(
-                    children: <Widget>[
-                      Icon(
-                        Icons.check_circle_outline_rounded,
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(loc.todayAllDone, style: text.titleMedium),
-                      ),
-                    ],
+      appBar: AppBar(title: Text(loc.today)),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+          children: <Widget>[
+            BigHeader(
+              number: '${due.length}',
+              caption: due.isEmpty ? loc.todayAllDone : loc.todayDueNow,
+              detail: dates.formatFullDate(now),
+            ),
+            const SizedBox(height: 6),
+            for (final CareItem i in due)
+              _CareRow(
+                item: i,
+                tone: careTone(i.type),
+                subtitle: daysBetween(i.due, now) > 0
+                    ? loc.historyDaysLate(daysBetween(i.due, now))
+                    : intervalLabel(loc, i.intervalDays),
+                trailing: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: careTone(i.type).fg,
+                    foregroundColor: careTone(i.type).bg,
+                    shape: const StadiumBorder(),
+                    minimumSize: const Size(48, 48),
                   ),
-                )
-              else
-                Text(loc.todayDueNow, style: text.titleMedium),
-              for (final CareItem i in due)
-                _CareRow(
-                  item: i,
-                  subtitle: daysBetween(i.due, now) > 0
-                      ? loc.historyDaysLate(daysBetween(i.due, now))
-                      : intervalLabel(loc, i.intervalDays),
-                  trailing: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      minimumSize: const Size(48, 44),
-                    ),
-                    onPressed: () => logCare(context, i),
-                    child: Text(loc.done),
-                  ),
+                  onPressed: () => logCare(context, i),
+                  child: Text(loc.done),
                 ),
-              if (upcoming.isNotEmpty) ...<Widget>[
-                const SizedBox(height: 24),
-                Text(loc.todayComingUp, style: text.titleMedium),
-              ],
-              for (final CareItem i in upcoming)
-                _CareRow(
-                  item: i,
-                  subtitle: daysBetween(now, i.due) == 1
-                      ? loc.tomorrow
-                      : dates.formatMediumDate(i.due),
-                ),
+              ),
+            if (upcoming.isNotEmpty) ...<Widget>[
+              const SizedBox(height: 28),
+              Text(loc.todayComingUp, style: text.titleLarge),
             ],
-          ),
+            for (final CareItem i in upcoming)
+              _CareRow(
+                item: i,
+                tone: AppColors.fieldTone(Theme.of(context).brightness),
+                subtitle: daysBetween(now, i.due) == 1
+                    ? loc.tomorrow
+                    : dates.formatMediumDate(i.due),
+              ),
+          ],
         ),
       ),
     );
@@ -91,9 +79,15 @@ class TodayPage extends StatelessWidget {
 }
 
 class _CareRow extends StatelessWidget {
-  const _CareRow({required this.item, required this.subtitle, this.trailing});
+  const _CareRow({
+    required this.item,
+    required this.subtitle,
+    required this.tone,
+    this.trailing,
+  });
   final CareItem item;
   final String subtitle;
+  final Tone tone;
   final Widget? trailing;
 
   @override
@@ -101,24 +95,41 @@ class _CareRow extends StatelessWidget {
     final AppLocalizations loc = AppLocalizations.of(context)!;
     final TextTheme text = Theme.of(context).textTheme;
     return Padding(
-      padding: const EdgeInsets.only(top: 10),
-      child: GlassContainer(
-        borderRadius: 16,
+      padding: const EdgeInsets.only(top: 8),
+      child: Tile(
+        tone: tone,
+        radius: 18,
         padding: const EdgeInsets.all(12),
         child: Row(
           children: <Widget>[
-            CareIconBox(type: item.type),
+            // On its own colour the box would vanish, so only the icon shows.
+            if (trailing == null)
+              CareIconBox(type: item.type)
+            else
+              Padding(
+                padding: const EdgeInsets.all(8),
+                child: Icon(careIcon(item.type), size: 24),
+              ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text(careLabel(loc, item), style: text.titleSmall),
-                  Text(subtitle, style: text.bodySmall),
+                  Text(
+                    careLabel(loc, item),
+                    style: text.titleSmall?.copyWith(color: tone.fg),
+                  ),
+                  Text(
+                    subtitle,
+                    style: text.bodySmall?.copyWith(color: tone.fg),
+                  ),
                 ],
               ),
             ),
-            ?trailing,
+            if (trailing != null) ...<Widget>[
+              const SizedBox(width: 8),
+              trailing!,
+            ],
           ],
         ),
       ),

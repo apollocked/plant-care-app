@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:plant_care_app/presentation/widgets/countdown.dart';
+import 'package:plant_care_app/core/theme/plant_icons.dart';
 import 'package:plant_care_app/core/theme/app_colors.dart';
 
 class PlantWidgetCanvas extends StatelessWidget {
@@ -29,36 +31,73 @@ class PlantWidgetCanvas extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isRTL = ['ar', 'ku', 'fa'].contains(locale.languageCode);
-    final textDirection = isRTL ? TextDirection.rtl : TextDirection.ltr;
-    final theme = Theme.of(context);
-    final bgColor = theme.brightness == Brightness.dark
-        ? AppColors.darkBg
-        : AppColors.lightSurface;
-    final textColor = theme.colorScheme.onSurface;
-
+    final bool isRTL = ['ar', 'ku', 'fa'].contains(locale.languageCode);
+    final ThemeData theme = Theme.of(context);
+    final Brightness b = theme.brightness;
+    final Tone quiet = AppColors.fieldTone(b);
+    // As on the home screen, a tile is loud only while plants are waiting.
     return MediaQuery(
       data: const MediaQueryData(size: Size(360, 180)),
       child: Directionality(
-        textDirection: textDirection,
+        textDirection: isRTL ? TextDirection.rtl : TextDirection.ltr,
         child: Material(
           type: MaterialType.transparency,
           child: Container(
             width: 360,
             height: 180,
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: bgColor,
+              color: theme.scaffoldBackgroundColor,
               borderRadius: BorderRadius.circular(28),
-              border: Border.all(
-                color: theme.colorScheme.primary.withValues(alpha: 0.2),
-              ),
             ),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                _buildHeader(context, textColor),
-                _buildStatsRow(textColor),
+              children: <Widget>[
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  child: Row(
+                    children: <Widget>[
+                      const Icon(PlantIcons.plant, size: 22),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          textMyPlants,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        '$textTotal $total',
+                        style: theme.textTheme.titleSmall,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Expanded(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      _stat(theme, happy, textHealthy, AppColors.okTone(b)),
+                      const SizedBox(width: 8),
+                      _stat(
+                        theme,
+                        needWater,
+                        textWater,
+                        needWater > 0 ? AppColors.waterTone : quiet,
+                      ),
+                      const SizedBox(width: 8),
+                      _stat(
+                        theme,
+                        needFood,
+                        textFeed,
+                        needFood > 0 ? AppColors.foodTone : quiet,
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),
@@ -67,75 +106,23 @@ class PlantWidgetCanvas extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(BuildContext context, Color textColor) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            Icon(
-              Icons.local_florist,
-              color: Theme.of(context).colorScheme.primary,
-              size: 20,
-            ),
-            const SizedBox(width: 8),
-            Text(
-              textMyPlants,
-              style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
-            ),
-          ],
-        ),
-
-        Column(
-          children: [
-            Text(
-              textTotal,
-              style: TextStyle(color: Theme.of(context).colorScheme.primary),
-            ),
-            Text(
-              total.toString(),
-              style: TextStyle(fontSize: 12, color: textColor),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  Widget _buildStatsRow(Color textColor) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        _buildStatItem(happy, textHealthy, AppColors.success, textColor),
-        _buildStatItem(needWater, textWater, AppColors.water, textColor),
-        _buildStatItem(needFood, textFeed, AppColors.warning, textColor),
-      ],
-    );
-  }
-
-  Widget _buildStatItem(
-    int value,
-    String label,
-    Color iconColor,
-    Color textColor,
-  ) {
-    return Column(
-      children: [
-        Icon(Icons.circle, color: iconColor, size: 12),
-        Text(
-          "$value",
-          style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
-        ),
-        Text(
-          label,
-          style: TextStyle(
-            color: textColor.withValues(alpha: 0.6),
-            fontSize: 10,
+  Widget _stat(ThemeData theme, int value, String label, Tone tone) => Expanded(
+    child: Tile(
+      tone: tone,
+      radius: 18,
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Expanded(child: BigNumber('$value', size: 64)),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.labelLarge?.copyWith(color: tone.fg),
           ),
-        ),
-      ],
-    );
-  }
+        ],
+      ),
+    ),
+  );
 }

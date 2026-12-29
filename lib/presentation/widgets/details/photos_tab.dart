@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:plant_care_app/core/theme/plant_icons.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/data/model/care.dart';
@@ -32,12 +33,12 @@ class _PhotosTabState extends State<PhotosTab> {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             ListTile(
-              leading: const Icon(Icons.photo_camera_outlined),
+              leading: const Icon(PlantIcons.camera),
               title: Text(loc.takePhoto),
               onTap: () => Navigator.pop(ctx, ImageSource.camera),
             ),
             ListTile(
-              leading: const Icon(Icons.photo_library_outlined),
+              leading: const Icon(PlantIcons.gallery),
               title: Text(loc.chooseFromGallery),
               onTap: () => Navigator.pop(ctx, ImageSource.gallery),
             ),
@@ -90,7 +91,7 @@ class _PhotosTabState extends State<PhotosTab> {
     fit: BoxFit.cover,
     gaplessPlayback: true,
     errorBuilder: (_, _, _) =>
-        const Center(child: Icon(Icons.broken_image_outlined)),
+        const Center(child: Icon(PlantIcons.photoBroken)),
   );
 
   @override
@@ -114,11 +115,7 @@ class _PhotosTabState extends State<PhotosTab> {
             padding: const EdgeInsets.all(24),
             child: Column(
               children: <Widget>[
-                Icon(
-                  Icons.photo_camera_outlined,
-                  size: 40,
-                  color: scheme.primary,
-                ),
+                Icon(PlantIcons.camera, size: 40, color: scheme.primary),
                 const SizedBox(height: 12),
                 Text(loc.photosEmptyTitle, style: text.titleMedium),
                 const SizedBox(height: 6),
@@ -132,7 +129,7 @@ class _PhotosTabState extends State<PhotosTab> {
           )
         else ...<Widget>[
           ClipRRect(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(22),
             child: AspectRatio(
               aspectRatio: 4 / 3,
               child: Stack(
@@ -208,7 +205,7 @@ class _PhotosTabState extends State<PhotosTab> {
                             fit: BoxFit.cover,
                             cacheWidth: 280,
                             errorBuilder: (_, _, _) =>
-                                const Icon(Icons.broken_image_outlined),
+                                const Icon(PlantIcons.photoBroken),
                           ),
                         ),
                       ),
@@ -223,7 +220,7 @@ class _PhotosTabState extends State<PhotosTab> {
                           radius: 11,
                           backgroundColor: Colors.black54,
                           child: Icon(
-                            Icons.close_rounded,
+                            PlantIcons.close,
                             size: 14,
                             color: Colors.white,
                           ),
@@ -239,7 +236,7 @@ class _PhotosTabState extends State<PhotosTab> {
         const SizedBox(height: 16),
         ElevatedButton.icon(
           onPressed: _add,
-          icon: const Icon(Icons.add_a_photo_outlined, size: 20),
+          icon: const Icon(PlantIcons.addPhoto, size: 20),
           label: Text(loc.addPhoto),
         ),
       ],

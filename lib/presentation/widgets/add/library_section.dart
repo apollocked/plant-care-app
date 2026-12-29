@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:plant_care_app/core/theme/plant_icons.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/data/plant_library.dart';
 import 'package:plant_care_app/logic/add_plant_viewmodel.dart';
 import 'package:plant_care_app/presentation/widgets/care/species_facts.dart';
-import 'package:plant_care_app/presentation/widgets/settings/glass_container.dart';
+import 'package:plant_care_app/core/theme/app_colors.dart';
+import 'package:plant_care_app/presentation/widgets/countdown.dart';
 
 class LibrarySection extends StatelessWidget {
   const LibrarySection({super.key, required this.vm});
@@ -23,33 +25,59 @@ class LibrarySection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final ColorScheme scheme = Theme.of(context).colorScheme;
+    final TextTheme text = Theme.of(context).textTheme;
+    final Tone tone = AppColors.okTone(Theme.of(context).brightness);
     final PlantSpecies? species = vm.species;
-    return GlassContainer(
-      child: Material(
-        type: MaterialType.transparency,
-        child: Column(
-          children: <Widget>[
-            ListTile(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
-              ),
-              leading: Icon(Icons.menu_book_outlined, color: scheme.primary),
-              title: Text(
-                species?.nameIn(Localizations.localeOf(context).languageCode) ??
-                    loc.chooseFromLibrary,
-              ),
-              subtitle: Text(loc.libraryHint),
-              trailing: const Icon(Icons.search_rounded),
-              onTap: () => _choose(context),
+    return Tile(
+      tone: tone,
+      padding: EdgeInsets.zero,
+      onTap: () => _choose(context),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              children: <Widget>[
+                const Icon(PlantIcons.library, size: 26),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        species?.nameIn(
+                              Localizations.localeOf(context).languageCode,
+                            ) ??
+                            loc.chooseFromLibrary,
+                        style: text.titleMedium?.copyWith(
+                          color: tone.fg,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      Text(
+                        loc.libraryHint,
+                        style: text.bodySmall?.copyWith(color: tone.fg),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                const Icon(PlantIcons.search, size: 22),
+              ],
             ),
-            if (species != null)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(18, 0, 18, 16),
-                child: SpeciesFacts(species: species),
+          ),
+          if (species != null)
+            Container(
+              margin: const EdgeInsets.fromLTRB(6, 0, 6, 6),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Theme.of(context).scaffoldBackgroundColor,
+                borderRadius: BorderRadius.circular(16),
               ),
-          ],
-        ),
+              child: SpeciesFacts(species: species),
+            ),
+        ],
       ),
     );
   }
@@ -84,7 +112,7 @@ class _LibrarySheetState extends State<_LibrarySheet> {
                 onChanged: (String v) => setState(() => _query = v),
                 decoration: InputDecoration(
                   labelText: loc.searchPlants,
-                  prefixIcon: const Icon(Icons.search_rounded),
+                  prefixIcon: const Icon(PlantIcons.search),
                 ),
               ),
             ),

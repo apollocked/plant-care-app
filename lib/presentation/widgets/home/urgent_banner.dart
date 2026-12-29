@@ -1,68 +1,46 @@
 import 'package:flutter/material.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/theme/app_colors.dart';
+import 'package:plant_care_app/core/theme/plant_icons.dart';
+import 'package:plant_care_app/presentation/widgets/countdown.dart';
 
+/// Says how many plants are waiting; tapping it jumps to them.
 class UrgentBanner extends StatelessWidget {
-  const UrgentBanner({super.key, required this.urgentCount});
-
+  const UrgentBanner({super.key, required this.urgentCount, this.onTap});
   final int urgentCount;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color text = AppColors.readable(
-      AppColors.warning,
-      Theme.of(context).brightness,
-    );
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        gradient: LinearGradient(
-          colors: [
-            AppColors.warning.withValues(alpha: isDark ? 0.25 : 0.15),
-            AppColors.error.withValues(alpha: isDark ? 0.15 : 0.08),
-          ],
-        ),
-        border: Border.all(color: AppColors.warning.withValues(alpha: 0.35)),
-      ),
+    final Tone tone = AppColors.alertTone(Theme.of(context).brightness);
+    final TextTheme text = Theme.of(context).textTheme;
+    return Tile(
+      tone: tone,
+      radius: 18,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      onTap: onTap,
       child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: AppColors.warning.withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: const Icon(
-              Icons.warning_amber_rounded,
-              color: AppColors.warning,
-              size: 20,
-            ),
-          ),
+        children: <Widget>[
+          const Icon(PlantIcons.warning, size: 26),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+              children: <Widget>[
                 Text(
                   loc.urgentBannerTitle(urgentCount),
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: text,
-                  ),
+                  style: text.titleMedium?.copyWith(color: tone.fg),
                 ),
                 Text(
                   loc.urgentBannerSubtitle,
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: text,
-                  ),
+                  style: text.bodySmall?.copyWith(color: tone.fg),
                 ),
               ],
             ),
           ),
-          Icon(Icons.arrow_forward_ios_rounded, color: text, size: 20),
+          const SizedBox(width: 8),
+          const Icon(PlantIcons.next, size: 20),
         ],
       ),
     );

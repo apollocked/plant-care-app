@@ -1,13 +1,10 @@
-import 'dart:ui';
 import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/theme/app_colors.dart';
-import 'plant_icon_circle.dart';
-import 'notif_dialog_content.dart';
-import 'feature_pills_row.dart';
-import 'allow_button.dart';
-import 'later_button.dart';
+import 'package:plant_care_app/core/theme/plant_icons.dart';
+import 'package:plant_care_app/presentation/widgets/countdown.dart';
 
 class NotificationPermissionHandler {
   static Future<bool> showPermissionDialog(BuildContext context) async {
@@ -41,71 +38,128 @@ class NotificationPermissionHandler {
   }
 }
 
+/// Explains reminders before the system asks for permission.
 class _PermissionDialog extends StatelessWidget {
   const _PermissionDialog();
 
   @override
   Widget build(BuildContext context) {
-    final ColorScheme scheme = Theme.of(context).colorScheme;
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color bg = isDark ? AppColors.darkSurface : Colors.white;
-    final Color textColor = isDark ? Colors.white : AppColors.lightText;
-    final Color subtextColor = isDark
-        ? Colors.white.withValues(alpha: 0.6)
-        : AppColors.lightSubtext;
-
+    final loc = AppLocalizations.of(context)!;
+    final ThemeData theme = Theme.of(context);
+    final Brightness b = theme.brightness;
     return Dialog(
-      backgroundColor: Colors.transparent,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 28, vertical: 40),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(28),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(
-            sigmaX: isDark ? 24 : 0,
-            sigmaY: isDark ? 24 : 0,
-          ),
-          child: Container(
-            decoration: BoxDecoration(
-              color: bg,
-              borderRadius: BorderRadius.circular(28),
-              border: Border.all(
-                color: isDark
-                    ? Colors.white.withValues(alpha: 0.1)
-                    : scheme.primary.withValues(alpha: 0.12),
-                width: 1.2,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+      // Scrolls when the phone is sideways or the text is large.
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Container(
+              width: 96,
+              height: 96,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: AppColors.foodTone.bg,
+                borderRadius: BorderRadius.circular(28),
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: isDark ? 0.35 : 0.1),
-                  blurRadius: 40,
-                  offset: const Offset(0, 16),
+              child: ColorFiltered(
+                colorFilter: ColorFilter.mode(
+                  AppColors.foodTone.fg,
+                  BlendMode.srcIn,
+                ),
+                child: const _RingingBell(),
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(loc.notifDialogTitle, style: theme.textTheme.headlineMedium),
+            const SizedBox(height: 10),
+            Text(
+              loc.notifDialogBody,
+              style: theme.textTheme.bodyLarge?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+                height: 1.5,
+              ),
+            ),
+            const SizedBox(height: 16),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: <Widget>[
+                Pill(
+                  icon: PlantIcons.water,
+                  label: loc.pillWater,
+                  tone: AppColors.waterTone,
+                ),
+                Pill(
+                  icon: PlantIcons.feed,
+                  label: loc.pillFeed,
+                  tone: AppColors.foodTone,
+                ),
+                Pill(
+                  icon: PlantIcons.sun,
+                  label: loc.pillLight,
+                  tone: AppColors.okTone(b),
                 ),
               ],
             ),
-            // Scrolls when the phone is sideways or the text is large.
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(28, 36, 28, 28),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  PlantIconCircle(scheme: scheme),
-                  const SizedBox(height: 24),
-                  NotifDialogContent(
-                    textColor: textColor,
-                    subtextColor: subtextColor,
-                  ),
-                  const SizedBox(height: 16),
-                  FeaturePillsRow(isDark: isDark),
-                  const SizedBox(height: 28),
-                  AllowButton(scheme: scheme),
-                  const SizedBox(height: 10),
-                  LaterButton(subtextColor: subtextColor, isDark: isDark),
-                ],
+            const SizedBox(height: 24),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                onPressed: () => Navigator.of(context).pop(true),
+                icon: const Icon(PlantIcons.bell, size: 20),
+                label: Text(
+                  loc.allowNotifications,
+                  textAlign: TextAlign.center,
+                ),
               ),
             ),
-          ),
+            const SizedBox(height: 6),
+            SizedBox(
+              width: double.infinity,
+              child: TextButton(
+                onPressed: () => Navigator.of(context).pop(false),
+                child: Text(loc.maybeLater),
+              ),
+            ),
+          ],
         ),
       ),
+    );
+  }
+}
+
+/// The bell animation, rung three times and then still.
+class _RingingBell extends StatefulWidget {
+  const _RingingBell();
+
+  @override
+  State<_RingingBell> createState() => _RingingBellState();
+}
+
+class _RingingBellState extends State<_RingingBell>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this);
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bool still = MediaQuery.disableAnimationsOf(context);
+    return Lottie.asset(
+      'assets/animations/icon_bell.json',
+      controller: _c,
+      onLoaded: (LottieComposition composition) {
+        _c.duration = composition.duration;
+        if (!still) _c.repeat(count: 3);
+      },
+      errorBuilder: (_, _, _) => const Icon(PlantIcons.bell, size: 56),
     );
   }
 }

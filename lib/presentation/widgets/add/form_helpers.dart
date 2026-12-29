@@ -2,34 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/data/model/care.dart';
 
+/// The heading of one part of the add-plant form.
 class FormSectionHeader extends StatelessWidget {
-  const FormSectionHeader({
-    super.key,
-    required this.icon,
-    required this.label,
-    required this.onSurface,
-  });
-
-  final String icon;
+  const FormSectionHeader({super.key, required this.label});
   final String label;
-  final Color onSurface;
 
   @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Text(icon, style: const TextStyle(fontSize: 16)),
-        const SizedBox(width: 8),
-        Text(
-          label.toUpperCase(),
-          style: Theme.of(context).textTheme.labelMedium?.copyWith(
-            fontWeight: FontWeight.w800,
-            letterSpacing: 1.2,
-          ),
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) =>
+      Text(label, style: Theme.of(context).textTheme.titleLarge);
 }
 
 /// For care intervals. [weeks] says the number typed is in weeks.

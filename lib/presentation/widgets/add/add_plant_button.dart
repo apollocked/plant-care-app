@@ -2,17 +2,16 @@
 
 import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:flutter/material.dart';
+import 'package:plant_care_app/core/theme/plant_icons.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
-import 'package:plant_care_app/core/theme/app_colors.dart';
 import 'package:plant_care_app/logic/add_plant_viewmodel.dart';
 import 'package:plant_care_app/logic/plant_viewmodel.dart';
 import 'package:plant_care_app/presentation/widgets/permission/notfication_handler.dart';
 import 'package:provider/provider.dart';
 
 class AddPlantButton extends StatefulWidget {
-  const AddPlantButton({super.key, required this.vm, required this.scheme});
+  const AddPlantButton({super.key, required this.vm});
   final AddPlantViewModel vm;
-  final ColorScheme scheme;
 
   @override
   State<AddPlantButton> createState() => _AddPlantButtonState();
@@ -69,69 +68,17 @@ class _AddPlantButtonState extends State<AddPlantButton> {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    return Semantics(
-      button: true,
-      enabled: !_isSaving,
-      child: Material(
-        type: MaterialType.transparency,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: _isSaving ? null : () => _savePlant(context),
-          child: Container(
-            width: double.infinity,
-            height: 54,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              gradient: LinearGradient(
-                colors: [
-                  widget.scheme.primary,
-                  Color.lerp(
-                    widget.scheme.primary,
-                    AppColors.tealAccent,
-                    0.45,
-                  )!,
-                ],
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: widget.scheme.primary.withValues(alpha: 0.4),
-                  blurRadius: 18,
-                  offset: const Offset(0, 7),
-                ),
-              ],
-            ),
-            child: Center(
-              child: _isSaving
-                  ? const SizedBox(
-                      width: 22,
-                      height: 22,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2.5,
-                        color: Colors.white,
-                      ),
-                    )
-                  : Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Icon(
-                          Icons.local_florist_outlined,
-                          color: Colors.white,
-                          size: 20,
-                        ),
-                        const SizedBox(width: 10),
-                        Text(
-                          loc.savePlant,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 16,
-                          ),
-                        ),
-                      ],
-                    ),
-            ),
-          ),
-        ),
+    return SizedBox(
+      width: double.infinity,
+      child: ElevatedButton.icon(
+        onPressed: _isSaving ? null : () => _savePlant(context),
+        icon: _isSaving
+            ? const SizedBox.square(
+                dimension: 20,
+                child: CircularProgressIndicator(strokeWidth: 2.5),
+              )
+            : const Icon(PlantIcons.addPlant, size: 22),
+        label: Text(loc.savePlant),
       ),
     );
   }

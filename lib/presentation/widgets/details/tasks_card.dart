@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:plant_care_app/core/theme/plant_icons.dart';
 import 'package:flutter/services.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/l10n/care_labels.dart';
@@ -53,17 +54,15 @@ class TasksCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     return GlassContainer(
-      borderRadius: 18,
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text(
             loc.careTasks,
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
           ),
           const SizedBox(height: 8),
           for (final String type in CareType.optional.keys)
@@ -92,7 +91,7 @@ class TasksCard extends StatelessWidget {
               onDone: () => _done(context, t.id),
               trailing: IconButton(
                 tooltip: loc.remove,
-                icon: const Icon(Icons.delete_outline_rounded, size: 20),
+                icon: const Icon(PlantIcons.delete, size: 20),
                 onPressed: () {
                   plant.tasks.remove(t);
                   vm.updatePlant(plant);
@@ -102,7 +101,7 @@ class TasksCard extends StatelessWidget {
           Center(
             child: TextButton.icon(
               onPressed: () => _edit(context, null),
-              icon: const Icon(Icons.add_rounded, size: 20),
+              icon: const Icon(PlantIcons.add, size: 20),
               label: Text(loc.taskAdd),
             ),
           ),
@@ -165,7 +164,7 @@ class _TaskRow extends StatelessWidget {
             if (active != null)
               IconButton(
                 tooltip: loc.done,
-                icon: const Icon(Icons.check_circle_outline_rounded, size: 22),
+                icon: const Icon(PlantIcons.checkCircle, size: 22),
                 color: Theme.of(context).colorScheme.primary,
                 onPressed: onDone,
               ),

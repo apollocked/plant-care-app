@@ -35,10 +35,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get plantNotFound => 'Planta não encontrada';
 
   @override
-  String get tabCareInfo => '🌿 Info de Cuidados';
+  String get tabCareInfo => 'Info de Cuidados';
 
   @override
-  String get tabSchedule => '📋 Agenda';
+  String get tabSchedule => 'Agenda';
 
   @override
   String get removePlant => 'Remover Planta';
@@ -80,14 +80,14 @@ class AppLocalizationsPt extends AppLocalizations {
       other: 'plantas precisam',
       one: 'planta precisa',
     );
-    return '🔔 $count $_temp0 de atenção';
+    return '$count $_temp0 de atenção';
   }
 
   @override
-  String get heroBannerAllGood => '✅ Todas as plantas estão felizes';
+  String get heroBannerAllGood => 'Todas as plantas estão felizes';
 
   @override
-  String get heroBannerHeading => 'Seu Santuário\nVerde 🌿';
+  String get heroBannerHeading => 'Seu Santuário\nVerde';
 
   @override
   String urgentBannerTitle(int count) {
@@ -172,7 +172,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Adicione sua primeira planta e comece a acompanhar seus cuidados com lembretes nos dias certos.';
 
   @override
-  String get noPlantsHint => '🌱 Toque em \"Adicionar Planta\" para começar';
+  String get noPlantsHint => 'Toque em \"Adicionar Planta\" para começar';
 
   @override
   String get addPlant => 'Adicionar Planta';
@@ -277,10 +277,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get careCardFeeding => 'Adubo';
 
   @override
-  String get careCardWatered => 'Regada ✓';
+  String get careCardWatered => 'Regada';
 
   @override
-  String get careCardFed => 'Alimentada ✓';
+  String get careCardFed => 'Alimentada';
 
   @override
   String get careCardWaterNow => 'Regar Agora!';
@@ -333,7 +333,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get careTipsHeading => '💡 Dicas de Cuidados';
+  String get careTipsHeading => 'Dicas de Cuidados';
 
   @override
   String get tipSunlight => 'Garanta luz indireta adequada todos os dias.';
@@ -369,13 +369,13 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get scheduleCardIntervals => '🔁 Intervalos de Cuidados';
+  String get scheduleCardIntervals => 'Intervalos de Cuidados';
 
   @override
-  String get scheduleCardReminders => '⏰ Horários de Lembrete';
+  String get scheduleCardReminders => 'Horários de Lembrete';
 
   @override
-  String get scheduleCardUpcoming => '📅 Próximas Datas';
+  String get scheduleCardUpcoming => 'Próximas Datas';
 
   @override
   String get scheduleWatering => 'Rega';
@@ -410,19 +410,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get overdue => 'Atrasado!';
 
   @override
-  String get healthThriving2 => 'Prosperando 🌟';
+  String get healthThriving2 => 'Prosperando';
 
   @override
   String get healthNeedsCare2 => 'Precisa de Cuidados';
 
   @override
-  String get healthUrgent2 => 'Urgente! 🚨';
+  String get healthUrgent2 => 'Urgente!';
 
   @override
-  String get remindersOn => '🔔 Lembretes ativados';
+  String get remindersOn => 'Lembretes ativados';
 
   @override
-  String get remindersOff => '🔕 Desativados';
+  String get remindersOff => 'Desativados';
 
   @override
   String get actionWatered => 'Regada!';
@@ -432,12 +432,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String snackWatered(String name) {
-    return '💧 $name foi regada!';
+    return '$name foi regada!';
   }
 
   @override
   String snackFed(String name) {
-    return '🌿 $name foi alimentada!';
+    return '$name foi alimentada!';
   }
 
   @override
@@ -452,12 +452,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String snackRemindersOn(String name) {
-    return '🔔 Lembretes ATIVADOS para $name';
+    return 'Lembretes ATIVADOS para $name';
   }
 
   @override
   String snackRemindersOff(String name) {
-    return '🔕 Lembretes DESATIVADOS para $name';
+    return 'Lembretes DESATIVADOS para $name';
   }
 
   @override
@@ -479,7 +479,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get saveChanges => 'Salvar Alterações';
 
   @override
-  String get notifDialogTitle => 'Fique por dentro\ndos cuidados! 🌿';
+  String get notifDialogTitle => 'Fique por dentro\ndos cuidados!';
 
   @override
   String get notifDialogBody =>
@@ -552,42 +552,42 @@ class AppLocalizationsPt extends AppLocalizations {
   String get notifActionMarkDone => 'Marcar Concluído';
 
   @override
-  String get tourSettingsTitle => 'Configurações ⚙️';
+  String get tourSettingsTitle => 'Configurações';
 
   @override
   String get tourSettingsDesc =>
       'Toque aqui para abrir Configurações e personalizar tema, idioma e mais.';
 
   @override
-  String get tourBannerTitle => 'Seu Santuário Verde 🌿';
+  String get tourBannerTitle => 'Seu Santuário Verde';
 
   @override
   String get tourBannerDesc =>
       'Uma visão geral rápida do estado atual do seu jardim.';
 
   @override
-  String get tourStatsTitle => 'Estatísticas ao Vivo 📊';
+  String get tourStatsTitle => 'Estatísticas ao Vivo';
 
   @override
   String get tourStatsDesc =>
       'Acompanhe seu total de plantas, quantidade saudável e próximas necessidades de rega e adubo.';
 
   @override
-  String get tourSectionTitle => 'Minhas Plantas 🪴';
+  String get tourSectionTitle => 'Minhas Plantas';
 
   @override
   String get tourSectionDesc =>
       'Navegue pela lista completa de todas as suas plantas registradas aqui.';
 
   @override
-  String get tourEmptyTitle => 'Jardim Vazio 🌱';
+  String get tourEmptyTitle => 'Jardim Vazio';
 
   @override
   String get tourEmptyDesc =>
       'Nenhuma planta ainda! Adicione sua primeira planta para começar sua agenda de cuidados.';
 
   @override
-  String get tourFabTitle => 'Adicionar uma Planta ✨';
+  String get tourFabTitle => 'Adicionar uma Planta';
 
   @override
   String get tourFabDesc =>
@@ -706,7 +706,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String careLogged(String label) {
-    return '✅ $label';
+    return '$label';
   }
 
   @override
@@ -721,10 +721,10 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get tabHistory => '📅 Histórico';
+  String get tabHistory => 'Histórico';
 
   @override
-  String get tabPhotos => '📷 Fotos';
+  String get tabPhotos => 'Fotos';
 
   @override
   String get historyWatered => 'Regas';
@@ -820,7 +820,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get petsSafe => 'Segura para gatos e cães';
 
   @override
-  String get careTasks => '🧺 Mais tarefas de cuidado';
+  String get careTasks => 'Mais tarefas de cuidado';
 
   @override
   String get taskMist => 'Borrifar as folhas';
@@ -1014,7 +1014,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get backupReplace => 'Substituir';
 
   @override
-  String get backupRestored => 'Seu jardim está de volta 🌿';
+  String get backupRestored => 'Seu jardim está de volta';
 
   @override
   String get backupInvalid =>
@@ -1043,4 +1043,32 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get close => 'Fechar';
+
+  @override
+  String get tabOther => 'Outros';
+
+  @override
+  String get tileDueToday => 'É para hoje';
+
+  @override
+  String tileDaysLeft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'dias restantes',
+      one: 'dia restante',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tileDaysLate(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'dias de atraso',
+      one: 'dia de atraso',
+    );
+    return '$_temp0';
+  }
 }

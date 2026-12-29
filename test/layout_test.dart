@@ -53,12 +53,15 @@ void main() {
 
   setUpAll(() async {
     // The real font: the default test font is far wider and overflows.
-    await (FontLoader('bahij')..addFont(
-          File(
-            'assets/fonts/bahij.ttf',
-          ).readAsBytes().then(ByteData.sublistView),
-        ))
-        .load();
+    final FontLoader font = FontLoader('Estedad');
+    for (final int weight in <int>[400, 500, 700, 900]) {
+      font.addFont(
+        File(
+          'assets/fonts/Estedad-$weight.ttf',
+        ).readAsBytes().then(ByteData.sublistView),
+      );
+    }
+    await font.load();
     dir = await Directory.systemTemp.createTemp('plant_care_layout');
     await storage.init(directory: dir);
     storage.setSeenHomeTour();

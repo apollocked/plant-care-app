@@ -1,66 +1,43 @@
 import 'package:flutter/material.dart';
+import 'package:plant_care_app/core/theme/app_colors.dart';
+import 'package:plant_care_app/core/theme/plant_icons.dart';
+import 'package:plant_care_app/presentation/widgets/care/care_visuals.dart';
+import 'package:plant_care_app/presentation/widgets/countdown.dart';
 
+/// A reminder time; tapping it opens the clock.
 class TimeTile extends StatelessWidget {
   const TimeTile({
     super.key,
+    required this.type,
     required this.label,
     required this.time,
     required this.onTap,
-    required this.icon,
-    required this.color,
-    required this.onSurface,
   });
 
+  final String type;
   final String label;
   final TimeOfDay time;
   final VoidCallback onTap;
-  final IconData icon;
-  final Color color;
-  final Color onSurface;
 
   @override
   Widget build(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    return InkWell(
+    final TextTheme text = Theme.of(context).textTheme;
+    return Tile(
+      tone: AppColors.fieldTone(Theme.of(context).brightness),
+      radius: 18,
+      padding: const EdgeInsets.all(10),
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 48),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: onSurface.withValues(alpha: 0.1)),
-          color: isDark
-              ? Colors.white.withValues(alpha: 0.03)
-              : Colors.black.withValues(alpha: 0.02),
-        ),
-        child: Row(
-          children: [
-            Icon(icon, size: 18, color: color),
-            const SizedBox(width: 12),
-            Expanded(
-                child: Text(
-                  label,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-              Text(
-                time.format(context),
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: color,
-                ),
-              ),
-            const SizedBox(width: 4),
-            Icon(
-              Icons.edit_calendar_rounded,
-              size: 14,
-              color: onSurface.withValues(alpha: 0.3),
-            ),
-          ],
-        ),
+      child: Row(
+        children: <Widget>[
+          CareIconBox(type: type),
+          const SizedBox(width: 12),
+          Expanded(child: Text(label, style: text.bodyMedium)),
+          const SizedBox(width: 8),
+          Text(time.format(context), style: text.titleMedium),
+          const SizedBox(width: 8),
+          const Icon(PlantIcons.clock, size: 18),
+          const SizedBox(width: 4),
+        ],
       ),
     );
   }

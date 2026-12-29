@@ -4,11 +4,12 @@ import 'package:plant_care_app/presentation/widgets/home/settings_icon.dart';
 import 'package:plant_care_app/presentation/widgets/home/theme_lang_controls.dart';
 import 'package:plant_care_app/presentation/widgets/onboarding/build_showcase.dart';
 
+/// The app's name in heavy type, with settings beside it. On the welcome
+/// screens [onToggleTheme] swaps settings for the theme and language buttons.
 class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   const HomeAppBar({
     super.key,
     required this.isDark,
-    required this.onSurface,
     this.onToggleTheme,
     this.showcaseKey,
     this.showcaseTitle,
@@ -17,7 +18,6 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   });
 
   final bool isDark;
-  final Color onSurface;
   final VoidCallback? onToggleTheme;
   final VoidCallback? onSettingsTap;
   final GlobalKey? showcaseKey;
@@ -25,64 +25,36 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? showcaseDesc;
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  Size get preferredSize => const Size.fromHeight(64);
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-
+    final Widget settings = SettingsIcon(onTap: onSettingsTap);
     return AppBar(
-      backgroundColor: Colors.transparent,
-      elevation: 0,
-      title: Row(
-        children: [
-          Image.asset('assets/icons/plant_icon.png', width: 32, height: 32),
-          const SizedBox(width: 10),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                loc.plantCare,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              Text(
-                loc.appSubtitle,
-                style: Theme.of(context).textTheme.labelSmall,
-              ),
-            ],
-          ),
-        ],
+      toolbarHeight: 64,
+      titleSpacing: 20,
+      title: Text(
+        loc.plantCare,
+        style: Theme.of(context).textTheme.headlineMedium,
       ),
-      actions: [
+      actions: <Widget>[
         if (onToggleTheme != null)
-          ThemeLangControls(
-            isDark: isDark,
-            onSurface: onSurface,
-            onToggleTheme: onToggleTheme!,
-          )
-        else ...[
+          ThemeLangControls(isDark: isDark, onToggleTheme: onToggleTheme!)
+        else
           Padding(
-            padding: const EdgeInsetsDirectional.only(end: 8),
-            child: showcaseKey != null
-                ? buildShowcase(
+            padding: const EdgeInsetsDirectional.only(end: 12),
+            child: showcaseKey == null
+                ? settings
+                : buildShowcase(
                     key: showcaseKey!,
                     title: showcaseTitle ?? '',
                     description: showcaseDesc ?? '',
                     isDark: isDark,
-                    targetBorderRadius: BorderRadius.circular(32),
-                    child: SettingsIcon(
-                      isDark: isDark,
-                      onSurface: onSurface,
-                      onTap: onSettingsTap,
-                    ),
-                  )
-                : SettingsIcon(
-                    isDark: isDark,
-                    onSurface: onSurface,
-                    onTap: onSettingsTap,
+                    targetBorderRadius: BorderRadius.circular(14),
+                    child: settings,
                   ),
           ),
-        ],
       ],
     );
   }

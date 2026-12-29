@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:plant_care_app/core/theme/app_colors.dart';
+import 'package:plant_care_app/presentation/widgets/countdown.dart';
+import 'package:plant_care_app/core/theme/plant_icons.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/l10n/care_labels.dart';
 import 'package:plant_care_app/data/model/care.dart';
@@ -6,7 +9,6 @@ import 'package:plant_care_app/logic/care_plan.dart';
 import 'package:plant_care_app/logic/plant_viewmodel.dart';
 import 'package:plant_care_app/presentation/widgets/care/care_visuals.dart';
 import 'package:plant_care_app/presentation/widgets/settings/glass_container.dart';
-import 'package:plant_care_app/presentation/widgets/settings/gradient_scaffold.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -71,76 +73,88 @@ class _HolidayPageState extends State<HolidayPage> {
     );
 
     return Scaffold(
-      appBar: AppBar(title: Text(loc.holidaySheet, style: text.titleLarge)),
-      body: GradientScaffold(
-        child: SafeArea(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-            children: <Widget>[
-              GlassContainer(
-                child: Material(
-                  type: MaterialType.transparency,
-                  child: ListTile(
-                    leading: const Icon(Icons.date_range_outlined),
-                    title: Text(loc.holidayDates),
-                    subtitle: Text(dates),
-                    trailing: const Icon(Icons.edit_outlined, size: 20),
-                    onTap: _pickDates,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              Text(
-                visits.isEmpty
-                    ? loc.holidayNone
-                    : loc.holidayVisits(visits.length),
-                style: text.titleMedium,
-              ),
-              Text(loc.holidayAssume, style: text.bodySmall),
-              for (final MapEntry<DateTime, List<CareItem>> v in visits.entries)
-                Padding(
-                  padding: const EdgeInsets.only(top: 10),
-                  child: GlassContainer(
-                    borderRadius: 16,
-                    padding: const EdgeInsets.all(14),
+      appBar: AppBar(title: Text(loc.holidaySheet)),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+          children: <Widget>[
+            BigHeader(
+              number: '${visits.length}',
+              caption: visits.isEmpty
+                  ? loc.holidayNone
+                  : loc.holidayVisits(visits.length),
+              detail: loc.holidayAssume,
+            ),
+            const SizedBox(height: 14),
+            Tile(
+              tone: AppColors.fieldTone(Theme.of(context).brightness),
+              radius: 18,
+              padding: const EdgeInsets.all(14),
+              onTap: _pickDates,
+              child: Row(
+                children: <Widget>[
+                  const Icon(PlantIcons.calendar, size: 26),
+                  const SizedBox(width: 14),
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        Text(
-                          format.formatMediumDate(v.key),
-                          style: text.titleSmall,
-                        ),
-                        for (final CareItem i in v.value)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 8),
-                            child: Row(
-                              children: <Widget>[
-                                Icon(
-                                  careIcon(i.type),
-                                  size: 18,
-                                  color: careColor(i.type),
-                                ),
-                                const SizedBox(width: 10),
-                                Expanded(child: Text(careLabel(loc, i))),
-                              ],
-                            ),
-                          ),
+                        Text(loc.holidayDates, style: text.bodyMedium),
+                        Text(dates, style: text.titleMedium),
                       ],
                     ),
                   ),
-                ),
-              if (visits.isNotEmpty) ...<Widget>[
-                const SizedBox(height: 20),
-                Builder(
-                  builder: (BuildContext button) => ElevatedButton.icon(
-                    onPressed: () => _share(button, dates, visits),
-                    icon: const Icon(Icons.share_outlined, size: 20),
-                    label: Text(loc.holidayShare),
+                  const SizedBox(width: 8),
+                  const Icon(PlantIcons.edit, size: 20),
+                ],
+              ),
+            ),
+            for (final MapEntry<DateTime, List<CareItem>> v in visits.entries)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: GlassContainer(
+                  borderRadius: 18,
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        format.formatMediumDate(v.key),
+                        style: text.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      for (final CareItem i in v.value)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Row(
+                            children: <Widget>[
+                              CareIconBox(type: i.type),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  careLabel(loc, i),
+                                  style: text.bodyLarge,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
                   ),
                 ),
-              ],
+              ),
+            if (visits.isNotEmpty) ...<Widget>[
+              const SizedBox(height: 20),
+              Builder(
+                builder: (BuildContext button) => ElevatedButton.icon(
+                  onPressed: () => _share(button, dates, visits),
+                  icon: const Icon(PlantIcons.share, size: 20),
+                  label: Text(loc.holidayShare),
+                ),
+              ),
             ],
-          ),
+          ],
         ),
       ),
     );

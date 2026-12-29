@@ -1,9 +1,6 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
-import 'package:plant_care_app/core/theme/app_colors.dart';
-import 'package:plant_care_app/presentation/widgets/settings/glass_container.dart';
+import 'package:plant_care_app/data/model/care.dart';
 import 'form_helpers.dart';
 import 'time_tile.dart';
 
@@ -16,7 +13,6 @@ class ReminderSection extends StatelessWidget {
     required this.onToggleReminders,
     required this.onPickWaterTime,
     required this.onPickFeedTime,
-    required this.onSurface,
   });
 
   final bool remindersEnabled;
@@ -25,67 +21,46 @@ class ReminderSection extends StatelessWidget {
   final ValueChanged<bool> onToggleReminders;
   final VoidCallback onPickWaterTime;
   final VoidCallback onPickFeedTime;
-  final Color onSurface;
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final ColorScheme scheme = Theme.of(context).colorScheme;
-    return GlassContainer(
-      borderRadius: 20,
-      padding: const EdgeInsets.all(18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              FormSectionHeader(
-                icon: '🔔',
-                label: loc.sectionReminders,
-                onSurface: onSurface,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Row(
+          children: <Widget>[
+            Expanded(child: FormSectionHeader(label: loc.sectionReminders)),
+            Semantics(
+              label: loc.sectionReminders,
+              child: Switch(
+                value: remindersEnabled,
+                onChanged: onToggleReminders,
               ),
-              Semantics(
-                label: loc.sectionReminders,
-                child: Switch.adaptive(
-                  value: remindersEnabled,
-                  onChanged: onToggleReminders,
-                  activeColor: scheme.primary,
-                ),
-              ),
-            ],
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        if (remindersEnabled) ...<Widget>[
+          TimeTile(
+            type: CareType.water,
+            label: loc.labelWateringReminder,
+            time: waterTime,
+            onTap: onPickWaterTime,
           ),
-          if (remindersEnabled) ...[
-            const SizedBox(height: 12),
-            TimeTile(
-              label: loc.labelWateringReminder,
-              time: waterTime,
-              onTap: onPickWaterTime,
-              icon: Icons.water_drop_rounded,
-              color: AppColors.formWaterIcon,
-              onSurface: onSurface,
-            ),
-            const SizedBox(height: 8),
-            TimeTile(
-              label: loc.labelFeedingReminder,
-              time: feedTime,
-              onTap: onPickFeedTime,
-              icon: Icons.grass_rounded,
-              color: AppColors.reminderFeed,
-              onSurface: onSurface,
-            ),
-          ] else
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Text(
-                  loc.remindersDisabled,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    fontStyle: FontStyle.italic,
-                  ),
-                ),
-            ),
-        ],
-      ),
+          const SizedBox(height: 8),
+          TimeTile(
+            type: CareType.feed,
+            label: loc.labelFeedingReminder,
+            time: feedTime,
+            onTap: onPickFeedTime,
+          ),
+        ] else
+          Text(
+            loc.remindersDisabled,
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+      ],
     );
   }
 }

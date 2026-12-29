@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:plant_care_app/core/theme/plant_icons.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/data/services/backup_service.dart';
 import 'package:plant_care_app/logic/plant_viewmodel.dart';
@@ -111,16 +112,15 @@ class _BackupSectionState extends State<BackupSection> {
       children: <Widget>[
         SettingsSectionHeader(
           label: loc.backup,
-          icon: Icons.save_outlined,
+          icon: PlantIcons.backup,
           scheme: widget.scheme,
         ),
         const SizedBox(height: 10),
         GlassContainer(
-          borderRadius: 16,
           child: Material(
             type: MaterialType.transparency,
             clipBehavior: Clip.antiAlias,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(22),
             child: Column(
               children: <Widget>[
                 Padding(
@@ -132,7 +132,7 @@ class _BackupSectionState extends State<BackupSection> {
                 ),
                 ListTile(
                   enabled: !_busy && vm.plants.isNotEmpty,
-                  leading: const Icon(Icons.upload_file_outlined, size: 22),
+                  leading: const Icon(PlantIcons.fileUp, size: 22),
                   title: Text(loc.backupSave),
                   subtitle: Text(
                     last == null
@@ -148,7 +148,7 @@ class _BackupSectionState extends State<BackupSection> {
                 const Divider(height: 1, indent: 56, endIndent: 16),
                 ListTile(
                   enabled: !_busy,
-                  leading: const Icon(Icons.restore_rounded, size: 22),
+                  leading: const Icon(PlantIcons.restore, size: 22),
                   title: Text(loc.backupRestore),
                   onTap: () => _run(_restore),
                 ),

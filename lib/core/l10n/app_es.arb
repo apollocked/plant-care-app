@@ -15,8 +15,8 @@
   "welcome": "Bienvenido",
   "plantDetails": "Detalles de la Planta",
   "plantNotFound": "Planta no encontrada",
-  "tabCareInfo": "🌿 Info de Cuidado",
-  "tabSchedule": "📋 Horario",
+  "tabCareInfo": "Info de Cuidado",
+  "tabSchedule": "Horario",
   "removePlant": "Eliminar Planta",
   "removePlantConfirm": "¿Eliminar \"{name}\" de tu jardín?",
   "@removePlantConfirm": {
@@ -34,7 +34,7 @@
   "next": "Siguiente",
   "myPlants": "Mis Plantas",
   "plantCare": "PlantCare",
-  "heroBannerUrgent": "🔔 {count} {count, plural, one{planta necesita} other{plantas necesitan}} atención",
+  "heroBannerUrgent": "{count} {count, plural, one{planta necesita} other{plantas necesitan}} atención",
   "@heroBannerUrgent": {
     "placeholders": {
       "count": {
@@ -42,8 +42,8 @@
       }
     }
   },
-  "heroBannerAllGood": "✅ Todas las plantas están felices",
-  "heroBannerHeading": "Tu Santuario\nVerde 🌿",
+  "heroBannerAllGood": "Todas las plantas están felices",
+  "heroBannerHeading": "Tu Santuario\nVerde",
   "urgentBannerTitle": "{count, plural, one{{count} planta necesita cuidado} other{{count} plantas necesitan cuidado}}",
   "@urgentBannerTitle": {
     "placeholders": {
@@ -113,7 +113,7 @@
   "statFeedDetailFollow": "Sigue las instrucciones por planta",
   "noPlantsYet": "Sin Plantas Aún",
   "noPlantsDesc": "Añade tu primera planta y empieza a seguir su cuidado con recordatorios los días que toca.",
-  "noPlantsHint": "🌱 Toca \"Añadir Planta\" para empezar",
+  "noPlantsHint": "Toca \"Añadir Planta\" para empezar",
   "addPlant": "Añadir Planta",
   "unknownSpecies": "Especie desconocida",
   "healthThriving": "Prosperando",
@@ -147,8 +147,8 @@
   "remindersDisabled": "Los recordatorios están desactivados para esta planta.",
   "careCardWatering": "Riego",
   "careCardFeeding": "Abono",
-  "careCardWatered": "Regada ✓",
-  "careCardFed": "Alimentada ✓",
+  "careCardWatered": "Regada",
+  "careCardFed": "Alimentada",
   "careCardWaterNow": "¡Regar Ahora!",
   "careCardFeedNow": "¡Alimentar Ahora!",
   "lastWatered": "Último riego {time}",
@@ -208,7 +208,7 @@
       }
     }
   },
-  "careTipsHeading": "💡 Consejos de Cuidado",
+  "careTipsHeading": "Consejos de Cuidado",
   "tipSunlight": "Asegura luz indirecta adecuada todos los días.",
   "tipTemperature": "Mantén la temperatura estable — evita corrientes frías y calor directo.",
   "tipPests": "Revisa plagas regularmente y limpia las hojas para mejor fotosíntesis.",
@@ -228,9 +228,9 @@
       }
     }
   },
-  "scheduleCardIntervals": "🔁 Intervalos de Cuidado",
-  "scheduleCardReminders": "⏰ Horarios de Recordatorio",
-  "scheduleCardUpcoming": "📅 Próximas Fechas",
+  "scheduleCardIntervals": "Intervalos de Cuidado",
+  "scheduleCardReminders": "Horarios de Recordatorio",
+  "scheduleCardUpcoming": "Próximas Fechas",
   "scheduleWatering": "Riego",
   "scheduleFeeding": "Abono",
   "scheduleWaterReminder": "Recordatorio de Riego",
@@ -246,14 +246,14 @@
     }
   },
   "overdue": "¡Atrasado!",
-  "healthThriving2": "Prosperando 🌟",
+  "healthThriving2": "Prosperando",
   "healthNeedsCare2": "Necesita Cuidado",
-  "healthUrgent2": "¡Urgente! 🚨",
-  "remindersOn": "🔔 Recordatorios activados",
-  "remindersOff": "🔕 Desactivados",
+  "healthUrgent2": "¡Urgente!",
+  "remindersOn": "Recordatorios activados",
+  "remindersOff": "Desactivados",
   "actionWatered": "¡Regada!",
   "actionFed": "¡Alimentada!",
-  "snackWatered": "💧 ¡{name} ha sido regada!",
+  "snackWatered": "¡{name} ha sido regada!",
   "@snackWatered": {
     "placeholders": {
       "name": {
@@ -261,7 +261,7 @@
       }
     }
   },
-  "snackFed": "🌿 ¡{name} ha sido alimentada!",
+  "snackFed": "¡{name} ha sido alimentada!",
   "@snackFed": {
     "placeholders": {
       "name": {
@@ -272,7 +272,7 @@
   "pushReminders": "Recordatorios Push",
   "notificationsActive": "Los recordatorios llegan solo los días que toca cuidado",
   "tapToEnableNotifications": "Toca para activar notificaciones",
-  "snackRemindersOn": "🔔 Recordatorios ACTIVADOS para {name}",
+  "snackRemindersOn": "Recordatorios ACTIVADOS para {name}",
   "@snackRemindersOn": {
     "placeholders": {
       "name": {
@@ -280,7 +280,7 @@
       }
     }
   },
-  "snackRemindersOff": "🔕 Recordatorios DESACTIVADOS para {name}",
+  "snackRemindersOff": "Recordatorios DESACTIVADOS para {name}",
   "@snackRemindersOff": {
     "placeholders": {
       "name": {
@@ -294,7 +294,7 @@
   "labelWateringTime": "Hora de Riego",
   "labelFeedingTime": "Hora de Abono",
   "saveChanges": "Guardar Cambios",
-  "notifDialogTitle": "¡Mantente al día con\ntus plantas! 🌿",
+  "notifDialogTitle": "¡Mantente al día con\ntus plantas!",
   "notifDialogBody": "Activa las notificaciones para recordarte cuándo regar o abonar tus plantas.",
   "allowNotifications": "Permitir Notificaciones",
   "maybeLater": "Quizás Después",
@@ -342,17 +342,17 @@
     }
   },
   "notifActionMarkDone": "Marcar Hecho",
-  "tourSettingsTitle": "Configuración ⚙️",
+  "tourSettingsTitle": "Configuración",
   "tourSettingsDesc": "Toca aquí para abrir Configuración y personalizar tema, idioma y más.",
-  "tourBannerTitle": "Tu Santuario Verde 🌿",
+  "tourBannerTitle": "Tu Santuario Verde",
   "tourBannerDesc": "Una visión general rápida del estado actual de tu jardín.",
-  "tourStatsTitle": "Estadísticas en Vivo 📊",
+  "tourStatsTitle": "Estadísticas en Vivo",
   "tourStatsDesc": "Sigue tu total de plantas, cantidad saludable y próximas necesidades de riego y abono.",
-  "tourSectionTitle": "Mis Plantas 🪴",
+  "tourSectionTitle": "Mis Plantas",
   "tourSectionDesc": "Navega la lista completa de todas tus plantas registradas aquí.",
-  "tourEmptyTitle": "Jardín Vacío 🌱",
+  "tourEmptyTitle": "Jardín Vacío",
   "tourEmptyDesc": "¡Sin plantas aún! Añade tu primera planta para comenzar tu horario de cuidado.",
-  "tourFabTitle": "Añadir una Planta ✨",
+  "tourFabTitle": "Añadir una Planta",
   "tourFabDesc": "Toca aquí para registrar una nueva planta y configurar sus recordatorios.",
   "settings": "Configuración",
   "privacyPolicy": "Política de Privacidad",
@@ -388,10 +388,10 @@
   "todayComingUp": "Próximamente",
   "todayAllDone": "Todo listo por hoy",
   "done": "Hecho",
-  "careLogged": "✅ {label}",
+  "careLogged": "{label}",
   "notifCareTitle": "{count, plural, one{Una planta necesita} other{{count} plantas necesitan}} cuidados hoy",
-  "tabHistory": "📅 Historial",
-  "tabPhotos": "📷 Fotos",
+  "tabHistory": "Historial",
+  "tabPhotos": "Fotos",
   "historyWatered": "Riegos",
   "historyFed": "Abonos",
   "historyLate": "Tarde",
@@ -418,7 +418,7 @@
   "lightSun": "Luz brillante con algo de sol",
   "petsToxic": "Tóxica para gatos y perros",
   "petsSafe": "Segura para gatos y perros",
-  "careTasks": "🧺 Más tareas de cuidado",
+  "careTasks": "Más tareas de cuidado",
   "taskMist": "Rociar las hojas",
   "taskRotate": "Girar la maceta",
   "taskWipe": "Limpiar las hojas",
@@ -469,7 +469,7 @@
   "backupConfirmTitle": "¿Reemplazar tu jardín?",
   "backupConfirmBody": "La copia del {date} tiene {count} {count, plural, one{planta} other{plantas}}. Reemplaza todas las plantas, el historial y las fotos que hay ahora en la app.",
   "backupReplace": "Reemplazar",
-  "backupRestored": "Tu jardín está de vuelta 🌿",
+  "backupRestored": "Tu jardín está de vuelta",
   "backupInvalid": "Este archivo no es una copia de PlantCare o está dañado. No se cambió nada.",
   "backupFailed": "La copia no terminó. Inténtalo de nuevo.",
   "validatorTooLong": "Máximo 3650 días",
@@ -477,5 +477,9 @@
   "widgetCreateFailed": "No se pudo añadir el widget. Añádelo desde la lista de widgets de tu pantalla de inicio.",
   "settingsFooter": "2026 - Apollo © - Todos los derechos reservados\nHecho con ❤️ en Kurdistán",
   "wasDue": "Venció",
-  "close": "Cerrar"
+  "close": "Cerrar",
+  "tabOther": "Otros",
+  "tileDueToday": "Toca hoy",
+  "tileDaysLeft": "{n, plural, one{día restante} other{días restantes}}",
+  "tileDaysLate": "{n, plural, one{día de retraso} other{días de retraso}}"
 }

@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:plant_care_app/core/theme/app_colors.dart';
 
 class StatCardData {
-  final String value;
-  final String label;
-  final IconData icon;
-  final Color color;
-  final String description;
-  final List<String> details;
-
   const StatCardData({
     required this.value,
     required this.label,
     required this.icon,
-    required this.color,
+    required this.tone,
     required this.description,
     required this.details,
   });
+
+  final String value;
+  final String label;
+  final IconData icon;
+  final Tone tone;
+  final String description;
+  final List<String> details;
 }

@@ -1,63 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/theme/app_colors.dart';
+import 'package:plant_care_app/core/theme/plant_icons.dart';
 import 'package:plant_care_app/presentation/pages/add_plant_page.dart';
 
+/// The square black button that adds a plant.
 class AddPlantFAB extends StatelessWidget {
-  const AddPlantFAB({super.key, required this.animation, required this.scheme});
-
+  const AddPlantFAB({super.key, required this.animation});
   final Animation<double> animation;
-  final ColorScheme scheme;
 
   @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
+    final Tone tone = AppColors.inkTone(Theme.of(context).brightness);
     return ScaleTransition(
-      scale: CurvedAnimation(parent: animation, curve: Curves.elasticOut),
-      child: Semantics(
-        button: true,
+      scale: CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
+      child: Tooltip(
+        message: AppLocalizations.of(context)!.addPlant,
         child: Material(
-          type: MaterialType.transparency,
+          color: tone.bg,
+          borderRadius: BorderRadius.circular(20),
+          clipBehavior: Clip.antiAlias,
           child: InkWell(
-            borderRadius: BorderRadius.circular(28),
             onTap: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => const AddPlantPage()),
+              MaterialPageRoute<void>(builder: (_) => const AddPlantPage()),
             ),
-            child: Container(
-              height: 56,
-              padding: const EdgeInsets.symmetric(horizontal: 22),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(28),
-                gradient: LinearGradient(
-                  colors: [
-                    scheme.primary,
-                    Color.lerp(scheme.primary, AppColors.tealAccent, 0.5)!,
-                  ],
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: scheme.primary.withValues(alpha: 0.45),
-                    blurRadius: 20,
-                    offset: const Offset(0, 8),
-                  ),
-                ],
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.add_rounded, color: Colors.white, size: 22),
-                  const SizedBox(width: 8),
-                  Text(
-                    loc.addPlant,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 15,
-                    ),
-                  ),
-                ],
-              ),
+            child: SizedBox.square(
+              dimension: 64,
+              child: Icon(PlantIcons.addPlant, size: 30, color: tone.fg),
             ),
           ),
         ),

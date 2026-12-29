@@ -16,17 +16,11 @@ class SettingsSwitchTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ColorScheme scheme = Theme.of(context).colorScheme;
     return SwitchListTile(
-      secondary: Icon(icon, color: scheme.primary, size: 22),
+      secondary: Icon(icon, size: 22),
       title: Text(title),
       value: value,
       onChanged: onChanged,
-      activeThumbColor: scheme.primary,
-      inactiveThumbColor: Theme.of(context).disabledColor,
-      inactiveTrackColor: Theme.of(
-        context,
-      ).disabledColor.withValues(alpha: 0.3),
     );
   }
 }

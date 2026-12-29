@@ -53,59 +53,33 @@ class _PlantDetailsPageState extends State<PlantDetailsPage>
     }
 
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final ColorScheme scheme = Theme.of(context).colorScheme;
-    final Color onSurface = scheme.onSurface;
 
     return Scaffold(
-      extendBodyBehindAppBar: true,
       appBar: PlantDetailsAppBar(
-        plant: plant,
-        vm: vm,
-        isDark: isDark,
-        onSurface: onSurface,
         onDelete: () => _showDeleteDialog(context, plant, vm),
       ),
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            stops: const <double>[0.0, 0.4, 1.0],
-            colors: [
-              scheme.primary.withValues(alpha: isDark ? 0.25 : 0.18),
-              scheme.primary.withValues(alpha: isDark ? 0.08 : 0.05),
-              Theme.of(context).scaffoldBackgroundColor,
-            ],
-          ),
-        ),
-        child: SafeArea(
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                child: PlantHeroCard(plant: plant),
-              ),
-              const SizedBox(height: 16),
-              DetailsTabBar(
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+              child: PlantHeroCard(plant: plant),
+            ),
+            const SizedBox(height: 8),
+            DetailsTabBar(controller: _tabController),
+            const SizedBox(height: 14),
+            Expanded(
+              child: TabBarView(
                 controller: _tabController,
-                scheme: scheme,
-                isDark: isDark,
-                onSurface: onSurface,
+                children: [
+                  CareInfoTab(plant: plant),
+                  ScheduleTab(plant: plant, vm: vm),
+                  HistoryTab(plant: plant),
+                  PhotosTab(plant: plant, vm: vm),
+                ],
               ),
-              const SizedBox(height: 12),
-              Expanded(
-                child: TabBarView(
-                  controller: _tabController,
-                  children: [
-                    CareInfoTab(plant: plant),
-                    ScheduleTab(plant: plant, vm: vm),
-                    HistoryTab(plant: plant),
-                    PhotosTab(plant: plant, vm: vm),
-                  ],
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
       bottomNavigationBar: DetailsActionBar(plant: plant, isDark: isDark),

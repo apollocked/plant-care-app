@@ -1,155 +1,72 @@
 import 'package:flutter/material.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/theme/app_colors.dart';
+import 'package:plant_care_app/core/theme/plant_icons.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
 import 'package:plant_care_app/presentation/widgets/care/plant_avatar.dart';
-import 'package:plant_care_app/presentation/widgets/settings/glass_container.dart';
+import 'package:plant_care_app/presentation/widgets/countdown.dart';
 
+/// The plant page's heading: the name in the largest type, the species, how
+/// the plant is doing, and its picture.
 class PlantHeroCard extends StatelessWidget {
   const PlantHeroCard({super.key, required this.plant});
-
   final PlantModel plant;
-
-  double _healthScore() {
-    if (!plant.needsWaterNow && !plant.needsFoodNow) return 1.0;
-    if (plant.needsWaterNow && plant.needsFoodNow) return 0.2;
-    return 0.6;
-  }
-
-  Color _healthColor() {
-    final double s = _healthScore();
-    if (s >= 0.9) return AppColors.healthHigh;
-    if (s >= 0.5) return AppColors.healthMid;
-    return AppColors.healthLow;
-  }
-
-  String _healthLabel(AppLocalizations loc) {
-    final double s = _healthScore();
-    if (s >= 0.9) return loc.healthThriving2;
-    if (s >= 0.5) return loc.healthNeedsCare2;
-    return loc.healthUrgent2;
-  }
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final ColorScheme scheme = Theme.of(context).colorScheme;
-
-    return GlassContainer(
-      borderRadius: 22,
-      padding: const EdgeInsets.all(18),
-      child: Row(
-        children: [
-          _HealthRing(
-            plant: plant,
-            healthScore: _healthScore(),
-            healthColor: _healthColor(),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  plant.name,
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
+    final ThemeData theme = Theme.of(context);
+    final Brightness b = theme.brightness;
+    final int waiting =
+        (plant.needsWaterNow ? 1 : 0) + (plant.needsFoodNow ? 1 : 0);
+    final (String health, Tone healthTone) = switch (waiting) {
+      0 => (loc.healthThriving2, AppColors.okTone(b)),
+      1 => (loc.healthNeedsCare2, AppColors.foodTone),
+      _ => (loc.healthUrgent2, AppColors.alertTone(b)),
+    };
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                plant.name,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.headlineLarge,
+              ),
+              const SizedBox(height: 2),
+              Text(
+                plant.species?.isNotEmpty == true
+                    ? plant.species!
+                    : loc.unknownSpecies,
+                style: theme.textTheme.bodyMedium,
+              ),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: <Widget>[
+                  Pill(label: health, tone: healthTone),
+                  Pill(
+                    label: plant.remindersEnabled
+                        ? loc.remindersOn
+                        : loc.remindersOff,
+                    icon: plant.remindersEnabled
+                        ? PlantIcons.bell
+                        : PlantIcons.bellOff,
+                    tone: AppColors.fieldTone(b),
                   ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  plant.species?.isNotEmpty == true
-                      ? plant.species!
-                      : loc.unknownSpecies,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontSize: 13,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 6,
-                  children: [
-                    StatusPill(label: _healthLabel(loc), color: _healthColor()),
-                    StatusPill(
-                      label: plant.remindersEnabled
-                          ? loc.remindersOn
-                          : loc.remindersOff,
-                      color: scheme.primary,
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _HealthRing extends StatelessWidget {
-  const _HealthRing({
-    required this.plant,
-    required this.healthScore,
-    required this.healthColor,
-  });
-
-  final PlantModel plant;
-  final double healthScore;
-  final Color healthColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        SizedBox(
-          width: 72,
-          height: 72,
-          child: CircularProgressIndicator(
-            value: healthScore,
-            strokeWidth: 4,
-            backgroundColor: healthColor.withValues(alpha: 0.15),
-            valueColor: AlwaysStoppedAnimation<Color>(healthColor),
+                ],
+              ),
+            ],
           ),
         ),
-        Container(
-          width: 56,
-          height: 56,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: healthColor.withValues(alpha: 0.1),
-          ),
-          child: PlantAvatar(plant: plant, size: 56, iconPadding: 10),
-        ),
+        const SizedBox(width: 14),
+        PlantAvatar(plant: plant, size: 84),
       ],
-    );
-  }
-}
-
-class StatusPill extends StatelessWidget {
-  const StatusPill({super.key, required this.label, required this.color});
-
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withValues(alpha: 0.3)),
-      ),
-        child: Text(
-          label,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-            fontWeight: FontWeight.w600,
-            color: color,
-          ),
-        ),
     );
   }
 }

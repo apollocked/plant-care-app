@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:plant_care_app/core/theme/plant_icons.dart';
+import 'package:plant_care_app/core/theme/app_colors.dart';
+import 'package:plant_care_app/presentation/widgets/countdown.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
 import 'package:plant_care_app/data/plant_library.dart';
 import 'package:plant_care_app/logic/care_plan.dart';
 import 'package:plant_care_app/logic/plant_viewmodel.dart';
 import 'package:plant_care_app/presentation/widgets/settings/glass_container.dart';
-import 'package:plant_care_app/presentation/widgets/settings/gradient_scaffold.dart';
 import 'package:provider/provider.dart';
 
 class DoctorPage extends StatefulWidget {
@@ -31,111 +33,160 @@ class _DoctorPageState extends State<DoctorPage> {
         ? null
         : vm.getPlantById(_plantId!);
     // water: whether watering too often could explain the symptom.
-    final List<({String name, String cause, String fix, bool water})> symptoms =
-        <({String name, String cause, String fix, bool water})>[
+    final List<
+      ({IconData icon, String name, String cause, String fix, bool water})
+    >
+    symptoms =
+        <({IconData icon, String name, String cause, String fix, bool water})>[
           (
+            icon: PlantIcons.signYellow,
             name: loc.doctorYellow,
             cause: loc.doctorYellowCause,
             fix: loc.doctorYellowFix,
             water: true,
           ),
           (
+            icon: PlantIcons.signBrown,
             name: loc.doctorBrown,
             cause: loc.doctorBrownCause,
             fix: loc.doctorBrownFix,
             water: false,
           ),
           (
+            icon: PlantIcons.signDroop,
             name: loc.doctorDroop,
             cause: loc.doctorDroopCause,
             fix: loc.doctorDroopFix,
             water: true,
           ),
           (
+            icon: PlantIcons.signFlies,
             name: loc.doctorFlies,
             cause: loc.doctorFliesCause,
             fix: loc.doctorFliesFix,
             water: true,
           ),
           (
+            icon: PlantIcons.signLeggy,
             name: loc.doctorLeggy,
             cause: loc.doctorLeggyCause,
             fix: loc.doctorLeggyFix,
             water: false,
           ),
           (
+            icon: PlantIcons.signPests,
             name: loc.doctorPests,
             cause: loc.doctorPestsCause,
             fix: loc.doctorPestsFix,
             water: false,
           ),
         ];
-    final ({String name, String cause, String fix, bool water})? found =
-        _symptom == null ? null : symptoms[_symptom!];
+    final ({IconData icon, String name, String cause, String fix, bool water})?
+    found = _symptom == null ? null : symptoms[_symptom!];
+
+    final Brightness b = Theme.of(context).brightness;
+
+    Widget symptom(int i) => Expanded(
+      child: Semantics(
+        button: true,
+        selected: i == _symptom,
+        child: Tile(
+          tone: i == _symptom ? AppColors.inkTone(b) : AppColors.fieldTone(b),
+          radius: 18,
+          padding: const EdgeInsets.all(14),
+          onTap: () => setState(() => _symptom = i == _symptom ? null : i),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Icon(symptoms[i].icon, size: 30),
+              const SizedBox(height: 10),
+              Text(
+                symptoms[i].name,
+                style: text.titleSmall?.copyWith(
+                  color:
+                      (i == _symptom
+                              ? AppColors.inkTone(b)
+                              : AppColors.fieldTone(b))
+                          .fg,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
 
     return Scaffold(
-      appBar: AppBar(title: Text(loc.plantDoctor, style: text.titleLarge)),
-      body: GradientScaffold(
-        child: SafeArea(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-            children: <Widget>[
-              if (vm.plants.isNotEmpty) ...<Widget>[
-                Text(loc.doctorPickPlant, style: text.titleMedium),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 4,
-                  children: <Widget>[
-                    for (final PlantModel p in vm.plants)
-                      ChoiceChip(
-                        label: Text(p.name),
-                        selected: p.id == _plantId,
-                        onSelected: (bool on) =>
-                            setState(() => _plantId = on ? p.id : null),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-              ],
-              Text(loc.doctorWhatSee, style: text.titleMedium),
+      appBar: AppBar(title: Text(loc.plantDoctor)),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          children: <Widget>[
+            if (vm.plants.isNotEmpty) ...<Widget>[
+              Text(loc.doctorPickPlant, style: text.titleLarge),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
                 runSpacing: 4,
                 children: <Widget>[
-                  for (int i = 0; i < symptoms.length; i++)
+                  for (final PlantModel p in vm.plants)
                     ChoiceChip(
-                      label: Text(symptoms[i].name),
-                      selected: i == _symptom,
+                      label: Text(p.name),
+                      selected: p.id == _plantId,
                       onSelected: (bool on) =>
-                          setState(() => _symptom = on ? i : null),
+                          setState(() => _plantId = on ? p.id : null),
                     ),
                 ],
               ),
-              if (found != null) ...<Widget>[
-                const SizedBox(height: 20),
-                GlassContainer(
-                  padding: const EdgeInsets.all(18),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+              const SizedBox(height: 24),
+            ],
+            Text(loc.doctorWhatSee, style: text.titleLarge),
+            const SizedBox(height: 10),
+            for (int i = 0; i < symptoms.length; i += 2)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
-                      Text(found.cause, style: text.titleMedium),
-                      const SizedBox(height: 8),
-                      Text(
-                        found.fix,
-                        style: text.bodyMedium?.copyWith(height: 1.5),
-                      ),
+                      symptom(i),
+                      const SizedBox(width: 8),
+                      symptom(i + 1),
                     ],
                   ),
                 ),
-                if (found.water && plant != null)
-                  _WateringHint(plant: plant, vm: vm),
-                const SizedBox(height: 16),
-                Text(loc.doctorDisclaimer, style: text.bodySmall),
-              ],
+              ),
+            if (found != null) ...<Widget>[
+              const SizedBox(height: 12),
+              Tile(
+                tone: AppColors.foodTone,
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      found.cause,
+                      style: text.titleLarge?.copyWith(
+                        color: AppColors.foodTone.fg,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      found.fix,
+                      style: text.bodyMedium?.copyWith(
+                        height: 1.5,
+                        color: AppColors.foodTone.fg,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (found.water && plant != null)
+                _WateringHint(plant: plant, vm: vm),
+              const SizedBox(height: 16),
+              Text(loc.doctorDisclaimer, style: text.bodySmall),
             ],
-          ),
+          ],
         ),
       ),
     );
@@ -163,7 +214,10 @@ class _WateringHint extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text(loc.doctorHistoryTitle, style: text.titleMedium),
+            Text(
+              loc.doctorHistoryTitle,
+              style: text.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+            ),
             const SizedBox(height: 8),
             Text(
               loc.doctorOverwatered(count, overwaterWindow, suggested),
@@ -172,12 +226,6 @@ class _WateringHint extends StatelessWidget {
             if (plant.waterIntervalDays < suggested) ...<Widget>[
               const SizedBox(height: 12),
               ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 18,
-                    vertical: 14,
-                  ),
-                ),
                 onPressed: () {
                   plant.waterIntervalDays = suggested;
                   vm.updatePlant(plant);

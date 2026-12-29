@@ -20,11 +20,7 @@ class DeletePlantDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     return AlertDialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      title: Text(
-        loc.removePlant,
-        style: Theme.of(context).textTheme.titleLarge,
-      ),
+      title: Text(loc.removePlant),
       content: Text(loc.removePlantConfirm(plant.name)),
       actions: [
         TextButton(
@@ -35,9 +31,6 @@ class DeletePlantDialog extends StatelessWidget {
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.error,
             foregroundColor: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
-            ),
           ),
           onPressed: () => _performDelete(context),
           child: Text(loc.remove),

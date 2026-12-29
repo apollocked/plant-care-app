@@ -35,10 +35,10 @@ class AppLocalizationsKu extends AppLocalizations {
   String get plantNotFound => 'ڕووەک نەدۆزرایەوە';
 
   @override
-  String get tabCareInfo => '🌿 زانیاری چاودێری';
+  String get tabCareInfo => 'زانیاری چاودێری';
 
   @override
-  String get tabSchedule => '📋 خشتە';
+  String get tabSchedule => 'خشتە';
 
   @override
   String get removePlant => 'سڕینەوەی ڕووەک';
@@ -74,14 +74,14 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String heroBannerUrgent(int count) {
-    return '🔔 $count ڕووەک پێویستی بە سەرنجە';
+    return '$count ڕووەک پێویستی بە سەرنجە';
   }
 
   @override
-  String get heroBannerAllGood => '✅ هەموو ڕووەکەکان تەندروستن';
+  String get heroBannerAllGood => 'هەموو ڕووەکەکان تەندروستن';
 
   @override
-  String get heroBannerHeading => 'پەناگە سەوزەکەت 🌿';
+  String get heroBannerHeading => 'پەناگە سەوزەکەت';
 
   @override
   String urgentBannerTitle(int count) {
@@ -160,7 +160,7 @@ class AppLocalizationsKu extends AppLocalizations {
       'یەکەم ڕووەکت زیاد بکە و بەدواداچوون بۆ خشتەی چاودێرییەکەی بکە لەگەڵ بیرخستنەوە لەو ڕۆژانەی چاودێری پێویستە.';
 
   @override
-  String get noPlantsHint => '🌱 کرتە لە \"زیادکردنی ڕووەک\" بکە بۆ دەستپێکردن';
+  String get noPlantsHint => 'کرتە لە \"زیادکردنی ڕووەک\" بکە بۆ دەستپێکردن';
 
   @override
   String get addPlant => 'زیادکردنی ڕووەک';
@@ -264,10 +264,10 @@ class AppLocalizationsKu extends AppLocalizations {
   String get careCardFeeding => 'خۆراکدان';
 
   @override
-  String get careCardWatered => 'ئاودرا ✓';
+  String get careCardWatered => 'ئاودرا';
 
   @override
-  String get careCardFed => 'خۆراکی پێدرا ✓';
+  String get careCardFed => 'خۆراکی پێدرا';
 
   @override
   String get careCardWaterNow => 'ئێستا ئاوی بدە!';
@@ -320,7 +320,7 @@ class AppLocalizationsKu extends AppLocalizations {
   }
 
   @override
-  String get careTipsHeading => '💡 ئامۆژگارییەکانی چاودێری';
+  String get careTipsHeading => 'ئامۆژگارییەکانی چاودێری';
 
   @override
   String get tipSunlight =>
@@ -345,13 +345,13 @@ class AppLocalizationsKu extends AppLocalizations {
   }
 
   @override
-  String get scheduleCardIntervals => '🔁 ماوەکانی چاودێری';
+  String get scheduleCardIntervals => 'ماوەکانی چاودێری';
 
   @override
-  String get scheduleCardReminders => '⏰ کاتەکانی بیرخستنەوە';
+  String get scheduleCardReminders => 'کاتەکانی بیرخستنەوە';
 
   @override
-  String get scheduleCardUpcoming => '📅 بەروارەکانی داهاتوو';
+  String get scheduleCardUpcoming => 'بەروارەکانی داهاتوو';
 
   @override
   String get scheduleWatering => 'ئاودان';
@@ -380,19 +380,19 @@ class AppLocalizationsKu extends AppLocalizations {
   String get overdue => 'دواکەوتووە!';
 
   @override
-  String get healthThriving2 => 'گەشاوە 🌟';
+  String get healthThriving2 => 'گەشاوە';
 
   @override
   String get healthNeedsCare2 => 'پێویستی بە چاودێرییە';
 
   @override
-  String get healthUrgent2 => 'بەپەلە! 🚨';
+  String get healthUrgent2 => 'بەپەلە!';
 
   @override
-  String get remindersOn => '🔔 بیرخستنەوەکان چالاکن';
+  String get remindersOn => 'بیرخستنەوەکان چالاکن';
 
   @override
-  String get remindersOff => '🔕 ناچالاکن';
+  String get remindersOff => 'ناچالاکن';
 
   @override
   String get actionWatered => 'ئاودرا!';
@@ -402,12 +402,12 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String snackWatered(String name) {
-    return '💧 $name ئاودراوە!';
+    return '$name ئاودراوە!';
   }
 
   @override
   String snackFed(String name) {
-    return '🌿 $name خۆراکی پێدراوە!';
+    return '$name خۆراکی پێدراوە!';
   }
 
   @override
@@ -423,12 +423,12 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String snackRemindersOn(String name) {
-    return '🔔 بیرخستنەوەکان بۆ $name چالاک کران';
+    return 'بیرخستنەوەکان بۆ $name چالاک کران';
   }
 
   @override
   String snackRemindersOff(String name) {
-    return '🔕 بیرخستنەوەکان بۆ $name ناچالاک کران';
+    return 'بیرخستنەوەکان بۆ $name ناچالاک کران';
   }
 
   @override
@@ -450,7 +450,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get saveChanges => 'هەڵگرتنی گۆڕانکارییەکان';
 
   @override
-  String get notifDialogTitle => 'ئاگاداری ڕووەکەکانت بە! 🌿';
+  String get notifDialogTitle => 'ئاگاداری ڕووەکەکانت بە!';
 
   @override
   String get notifDialogBody =>
@@ -523,41 +523,41 @@ class AppLocalizationsKu extends AppLocalizations {
   String get notifActionMarkDone => 'تەواو';
 
   @override
-  String get tourSettingsTitle => 'ڕێکخستنەکان ⚙️';
+  String get tourSettingsTitle => 'ڕێکخستنەکان';
 
   @override
   String get tourSettingsDesc =>
       'لێرەدا کرتە بکە بۆ کردنەوەی ڕێکخستنەکان و گۆڕینی ڕووکار و زمان.';
 
   @override
-  String get tourBannerTitle => 'پەناگە سەوزەکەت 🌿';
+  String get tourBannerTitle => 'پەناگە سەوزەکەت';
 
   @override
   String get tourBannerDesc => 'لێرەدا کورتەیەک لە دۆخی گشتی باخچەکەت دەبینیت.';
 
   @override
-  String get tourStatsTitle => 'ئامارە زیندوەکان 📊';
+  String get tourStatsTitle => 'ئامارە زیندوەکان';
 
   @override
   String get tourStatsDesc =>
       'چاودێری کۆی گشتی ڕووەکەکان، ئاودان، و پێدانی کود بکە بە شێوەیەکی خێرا.';
 
   @override
-  String get tourSectionTitle => 'ڕووەکەکانم 🪴';
+  String get tourSectionTitle => 'ڕووەکەکانم';
 
   @override
   String get tourSectionDesc =>
       'لێرەوە دەتوانیت سەیری لیستی تەواوی ڕووەکە تۆمارکراوەکانت بکەیت.';
 
   @override
-  String get tourEmptyTitle => 'باخچەکەت خاڵییە 🌱';
+  String get tourEmptyTitle => 'باخچەکەت خاڵییە';
 
   @override
   String get tourEmptyDesc =>
       'ئێستا هیچ ڕووەکێک لێرە نییە. یەکەم ڕووەکت زیادبکە بۆ دەستپێکردنی خشتەی چاودێری.';
 
   @override
-  String get tourFabTitle => 'زیادکردنی ڕووەک ✨';
+  String get tourFabTitle => 'زیادکردنی ڕووەک';
 
   @override
   String get tourFabDesc =>
@@ -677,7 +677,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String careLogged(String label) {
-    return '✅ $label';
+    return '$label';
   }
 
   @override
@@ -692,10 +692,10 @@ class AppLocalizationsKu extends AppLocalizations {
   }
 
   @override
-  String get tabHistory => '📅 مێژوو';
+  String get tabHistory => 'مێژوو';
 
   @override
-  String get tabPhotos => '📷 وێنەکان';
+  String get tabPhotos => 'وێنەکان';
 
   @override
   String get historyWatered => 'ئاودان';
@@ -785,7 +785,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get petsSafe => 'سەلامەتە بۆ پشیلە و سەگ';
 
   @override
-  String get careTasks => '🧺 کاری چاودێری زیاتر';
+  String get careTasks => 'کاری چاودێری زیاتر';
 
   @override
   String get taskMist => 'ئاوپرژاندنی گەڵاکان';
@@ -961,7 +961,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get backupReplace => 'بیگۆڕە';
 
   @override
-  String get backupRestored => 'باخچەکەت گەڕایەوە 🌿';
+  String get backupRestored => 'باخچەکەت گەڕایەوە';
 
   @override
   String get backupInvalid =>
@@ -991,4 +991,30 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get close => 'داخستن';
+
+  @override
+  String get tabOther => 'ئەوانی تر';
+
+  @override
+  String get tileDueToday => 'ئەمڕۆ کاتیەتی';
+
+  @override
+  String tileDaysLeft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'ڕۆژ ماوە',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tileDaysLate(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'ڕۆژ دواکەوتووە',
+    );
+    return '$_temp0';
+  }
 }

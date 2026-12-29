@@ -3,13 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/logic/theme_viewmodel.dart';
 import 'package:plant_care_app/presentation/widgets/home/home_header.dart';
-import 'package:plant_care_app/presentation/widgets/onboarding/info_onboarding_widget.dart';
-import 'package:plant_care_app/presentation/widgets/onboarding/start_onboarding_widget.dart';
-import 'package:plant_care_app/presentation/widgets/onboarding/wellcome_onboarding_widget.dart';
 import 'package:plant_care_app/presentation/widgets/onboarding/onboarding_bottom_controls.dart';
-import 'package:plant_care_app/presentation/widgets/onboarding/onboarding_get_started_button.dart';
-import 'package:plant_care_app/presentation/widgets/onboarding/gradint_onboarding.dart';
-
+import 'package:plant_care_app/presentation/widgets/onboarding/onboarding_step.dart';
 import 'package:provider/provider.dart';
 
 class OnboardingPage extends StatefulWidget {
@@ -20,16 +15,10 @@ class OnboardingPage extends StatefulWidget {
 }
 
 class _OnboardingPageState extends State<OnboardingPage> {
+  static const int _pages = 3;
   late PageController _controller;
   int _page = 0;
-  bool get isLastPage => _page == pages.length - 1;
   Timer? _timer;
-
-  final List<Widget> pages = [
-    const WelcomeWidget(),
-    const InfoOnboardingWidget(),
-    const StartOnboardingWidget(),
-  ];
 
   @override
   void initState() {
@@ -42,11 +31,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
     _timer = Timer.periodic(const Duration(seconds: 8), (timer) {
       if (_controller.hasClients) {
         int nextPage = _controller.page!.round() + 1;
-        if (nextPage < pages.length) {
+        if (nextPage < _pages) {
           _controller.animateToPage(
             nextPage,
-            duration: const Duration(milliseconds: 1250),
-            curve: Curves.easeOutBack,
+            duration: const Duration(milliseconds: 700),
+            curve: Curves.easeInOutCubic,
           );
         } else {
           _timer?.cancel();
@@ -65,73 +54,53 @@ class _OnboardingPageState extends State<OnboardingPage> {
   @override
   Widget build(BuildContext context) {
     final ThemeViewModel themeVm = context.watch<ThemeViewModel>();
-    final bool isDark = themeVm.isDarkMode;
-    final theme = Theme.of(context);
     final loc = AppLocalizations.of(context)!;
+    final List<Widget> pages = <Widget>[
+      OnboardingStep(
+        animation: 'onboarding_welcome',
+        eyebrow: loc.welcome,
+        title: loc.onboardingWelcomeTitle,
+        body: loc.onboardingWelcomeBody,
+      ),
+      OnboardingStep(
+        animation: 'onboarding_reminders',
+        title: loc.onboardingInfoTitle1,
+        body: loc.onboardingInfoBody1,
+      ),
+      OnboardingStep(
+        animation: 'onboarding_private',
+        title: loc.onboardingInfoTitle2,
+        body: loc.onboardingInfoBody2,
+        closing: loc.onboardingStartCta,
+      ),
+    ];
 
     return Scaffold(
-      extendBodyBehindAppBar: true,
       appBar: HomeAppBar(
-        isDark: isDark,
+        isDark: themeVm.isDarkMode,
         onToggleTheme: themeVm.toggleTheme,
-        onSurface: theme.colorScheme.onSurface,
       ),
       // People read at their own pace: once they touch the screen, the pages
       // stop turning by themselves.
       body: Listener(
         onPointerDown: (_) => _timer?.cancel(),
-        child: Stack(
-          children: [
-            onBoaerdingGradient(context, theme),
-            onboardingDecorativeCircle(theme),
-            // On the other pages this heading would sit on top of the picture.
-            // It is hidden, not removed: taking a child out of the Stack makes
-            // Flutter rebuild the PageView below from its first page.
-            Positioned(
-              top: 135,
-              left: 0,
-              right: 0,
-              child: Visibility(
-                visible: _page == 0,
-                child: TweenAnimationBuilder<double>(
-                  tween: Tween<double>(begin: 0.0, end: 1.0),
-                  duration: const Duration(milliseconds: 4000),
-                  curve: Curves.easeOutCubic,
-                  builder: (context, value, child) {
-                    return Opacity(
-                      opacity: value,
-                      child: Transform.translate(
-                        offset: Offset(0, 190 * (1 - value)),
-                        child: child,
-                      ),
-                    );
-                  },
-                  child: Text(
-                    loc.welcome,
-                    style: theme.textTheme.displaySmall?.copyWith(
-                      fontWeight: FontWeight.w900,
-                      color: theme.colorScheme.primary,
-                      letterSpacing: -1,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
+        child: SafeArea(
+          child: Column(
+            children: <Widget>[
+              Expanded(
+                child: PageView.builder(
+                  itemCount: _pages,
+                  itemBuilder: (_, int i) => pages[i],
+                  controller: _controller,
+                  onPageChanged: (int i) => setState(() => _page = i),
                 ),
               ),
-            ),
-            const SizedBox(height: 15),
-            PageView.builder(
-              itemCount: pages.length,
-              itemBuilder: (_, i) => pages[i],
-              controller: _controller,
-              onPageChanged: (i) => setState(() => _page = i),
-            ),
-            if (isLastPage) OnboardingGetStartedButton(theme: theme),
-            OnboardingBottomControls(
-              isLastPage: isLastPage,
-              controller: _controller,
-              theme: theme,
-            ),
-          ],
+              OnboardingBottomControls(
+                isLastPage: _page == _pages - 1,
+                controller: _controller,
+              ),
+            ],
+          ),
         ),
       ),
     );

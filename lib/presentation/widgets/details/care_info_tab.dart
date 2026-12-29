@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/l10n/care_labels.dart';
-import 'package:plant_care_app/core/theme/app_colors.dart';
-import 'package:plant_care_app/data/model/plant_model.dart';
+import 'package:plant_care_app/core/theme/plant_icons.dart';
 import 'package:plant_care_app/data/plant_library.dart';
+import 'package:plant_care_app/data/model/plant_model.dart';
 import 'package:plant_care_app/presentation/pages/doctor_page.dart';
 import 'package:plant_care_app/presentation/widgets/care/species_facts.dart';
 import 'package:plant_care_app/presentation/widgets/details/care_status_card.dart';
@@ -11,7 +11,6 @@ import 'package:plant_care_app/presentation/widgets/settings/glass_container.dar
 
 class CareInfoTab extends StatelessWidget {
   const CareInfoTab({super.key, required this.plant});
-
   final PlantModel plant;
 
   String _timeAgo(DateTime dt, AppLocalizations loc) {
@@ -35,122 +34,105 @@ class CareInfoTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final Color onSurface = Theme.of(context).colorScheme.onSurface;
-
+    final TextTheme text = Theme.of(context).textTheme;
     final PlantSpecies? species = speciesById(plant.libraryId);
-
-    final List<Map<String, String>> tips = <Map<String, String>>[
-      {'icon': '💧', 'text': loc.tipWaterInterval(plant.waterIntervalDays)},
-      {'icon': '🌿', 'text': loc.tipFeedInterval(plant.feedIntervalDays)},
-      {'icon': '☀️', 'text': loc.tipSunlight},
-      {'icon': '🌡️', 'text': loc.tipTemperature},
-      {'icon': '🪴', 'text': loc.tipPests},
+    final List<(IconData, String)> tips = <(IconData, String)>[
+      (PlantIcons.water, loc.tipWaterInterval(plant.waterIntervalDays)),
+      (PlantIcons.feed, loc.tipFeedInterval(plant.feedIntervalDays)),
+      (PlantIcons.sun, loc.tipSunlight),
+      (PlantIcons.thermometer, loc.tipTemperature),
+      (PlantIcons.bug, loc.tipPests),
     ];
 
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          CareStatusCard(
-            icon: Icons.water_drop_outlined,
-            color: AppColors.water,
-            title: loc.careCardWatering,
-            okLabel: loc.careCardWatered,
-            urgentLabel: loc.careCardWaterNow,
-            isUrgent: plant.needsWaterNow,
-            lastActionLabel: loc.lastWatered(
-              _timeAgo(plant.lastWateredAt, loc),
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Expanded(
+                  child: CareStatusCard(
+                    item: plant.waterItem,
+                    title: loc.careCardWatering,
+                    lastActionLabel: loc.lastWatered(
+                      _timeAgo(plant.lastWateredAt, loc),
+                    ),
+                    nextDueLabel: _dueLabel(
+                      context,
+                      loc.scheduleNextWatering,
+                      plant.nextWaterDue,
+                      plant.needsWaterNow,
+                    ),
+                    intervalLabel: intervalLabel(loc, plant.waterIntervalDays),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: CareStatusCard(
+                    item: plant.feedItem,
+                    title: loc.careCardFeeding,
+                    lastActionLabel: loc.lastFed(
+                      _timeAgo(plant.lastFedAt, loc),
+                    ),
+                    nextDueLabel: _dueLabel(
+                      context,
+                      loc.scheduleNextFeeding,
+                      plant.nextFoodDue,
+                      plant.needsFoodNow,
+                    ),
+                    intervalLabel: intervalLabel(loc, plant.feedIntervalDays),
+                  ),
+                ),
+              ],
             ),
-            lastActionAt: plant.lastWateredAt,
-            nextDueAt: plant.nextWaterDue,
-            nextDueLabel: _dueLabel(
-              context,
-              loc.scheduleNextWatering,
-              plant.nextWaterDue,
-              plant.needsWaterNow,
-            ),
-            intervalLabel: plant.waterIntervalDays % 7 == 0
-                ? loc.everyNWeeks(plant.waterIntervalDays ~/ 7)
-                : loc.everyNDays(plant.waterIntervalDays),
-            onSurface: onSurface,
           ),
-          const SizedBox(height: 12),
-          CareStatusCard(
-            icon: Icons.grass_outlined,
-            color: AppColors.warning,
-            title: loc.careCardFeeding,
-            okLabel: loc.careCardFed,
-            urgentLabel: loc.careCardFeedNow,
-            isUrgent: plant.needsFoodNow,
-            lastActionLabel: loc.lastFed(_timeAgo(plant.lastFedAt, loc)),
-            lastActionAt: plant.lastFedAt,
-            nextDueAt: plant.nextFoodDue,
-            nextDueLabel: _dueLabel(
-              context,
-              loc.scheduleNextFeeding,
-              plant.nextFoodDue,
-              plant.needsFoodNow,
-            ),
-            intervalLabel: plant.feedIntervalDays % 7 == 0
-                ? loc.everyNWeeks(plant.feedIntervalDays ~/ 7)
-                : loc.everyNDays(plant.feedIntervalDays),
-            onSurface: onSurface,
-          ),
-          const SizedBox(height: 12),
-          if (species != null) ...[
+          const SizedBox(height: 10),
+          if (species != null) ...<Widget>[
             GlassContainer(
-              borderRadius: 18,
               padding: const EdgeInsets.all(16),
               child: SpeciesFacts(species: species),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
           ],
           OutlinedButton.icon(
-            style: OutlinedButton.styleFrom(
-              minimumSize: const Size.fromHeight(48),
-            ),
             onPressed: () => Navigator.push(
               context,
               MaterialPageRoute<void>(
                 builder: (_) => DoctorPage(plantId: plant.id),
               ),
             ),
-            icon: const Icon(Icons.medical_services_outlined, size: 18),
+            icon: const Icon(PlantIcons.doctor, size: 20),
             label: Text(loc.plantDoctor),
           ),
-          const SizedBox(height: 20),
-          Text(
-            loc.careTipsHeading,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
+          const SizedBox(height: 24),
+          Text(loc.careTipsHeading, style: text.titleLarge),
           const SizedBox(height: 10),
-          ...tips.map(
-            (Map<String, String> t) => Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: GlassContainer(
-                borderRadius: 14,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 12,
-                ),
-                child: Row(
-                  children: [
-                    Text(t['icon']!, style: const TextStyle(fontSize: 16)),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        t['text']!,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          fontSize: 13,
-                          height: 1.4,
+          GlassContainer(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            child: Column(
+              children: <Widget>[
+                for (final (IconData icon, String tip) in tips)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Icon(icon, size: 20),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            tip,
+                            style: text.bodyMedium?.copyWith(height: 1.4),
+                          ),
                         ),
-                      ),
+                      ],
                     ),
-                  ],
-                ),
-              ),
+                  ),
+              ],
             ),
           ),
         ],

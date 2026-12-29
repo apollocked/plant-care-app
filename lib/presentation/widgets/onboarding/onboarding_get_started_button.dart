@@ -4,12 +4,10 @@ import 'package:plant_care_app/data/services/storage_service.dart';
 import 'package:plant_care_app/presentation/pages/home_page.dart';
 
 class OnboardingGetStartedButton extends StatelessWidget {
-  const OnboardingGetStartedButton({super.key, required this.theme});
-  final ThemeData theme;
+  const OnboardingGetStartedButton({super.key});
 
   void _completeOnboarding(BuildContext context) async {
     await StorageService().setNotFirstTime();
-
     if (context.mounted) {
       Navigator.pushAndRemoveUntil(
         context,
@@ -23,21 +21,12 @@ class OnboardingGetStartedButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
-    return Align(
+    return SizedBox(
       key: const Key('button'),
-      alignment: const Alignment(0, 0.6),
-      child: Container(
-        height: 45,
-        width: MediaQuery.of(context).size.width / 2,
-        decoration: BoxDecoration(
-          color: theme.colorScheme.primary,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: ElevatedButton(
-          onPressed: () => _completeOnboarding(context),
-          child: Center(child: Text(loc.getStarted)),
-        ),
+      width: double.infinity,
+      child: ElevatedButton(
+        onPressed: () => _completeOnboarding(context),
+        child: Text(AppLocalizations.of(context)!.getStarted),
       ),
     );
   }

@@ -14,104 +14,57 @@ class AddPlantPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final ColorScheme scheme = Theme.of(context).colorScheme;
-    final Color onSurface = scheme.onSurface;
-
     return ChangeNotifierProvider(
       create: (_) => AddPlantViewModel(),
       child: Scaffold(
-        extendBodyBehindAppBar: true,
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          iconTheme: IconThemeData(color: onSurface),
-          title: Row(
-            children: [
-              Image.asset('assets/icons/plant_icon.png', width: 28, height: 28),
-              const SizedBox(width: 10),
-              Text(
-                loc.addNewPlant,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-            ],
-          ),
-        ),
-        body: _BuilderContent(
-          isDark: isDark,
-          scheme: scheme,
-          onSurface: onSurface,
-        ),
+        appBar: AppBar(title: Text(loc.addNewPlant)),
+        body: const _BuilderContent(),
       ),
     );
   }
 }
 
 class _BuilderContent extends StatelessWidget {
-  const _BuilderContent({
-    required this.isDark,
-    required this.scheme,
-    required this.onSurface,
-  });
-  final bool isDark;
-  final ColorScheme scheme;
-  final Color onSurface;
+  const _BuilderContent();
 
   @override
   Widget build(BuildContext context) {
     return Consumer<AddPlantViewModel>(
-      builder: (ctx, vm, _) => Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            stops: const <double>[0.0, 0.4, 1.0],
-            colors: [
-              scheme.primary.withValues(alpha: isDark ? 0.25 : 0.1),
-              scheme.primary.withValues(alpha: isDark ? 0.08 : 0.03),
-              Theme.of(context).scaffoldBackgroundColor,
-            ],
-          ),
-        ),
-        child: SafeArea(
-          child: Form(
-            key: vm.formKey,
-            child: SingleChildScrollView(
-              physics: const BouncingScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
-              child: Column(
-                children: [
-                  LibrarySection(vm: vm),
-                  const SizedBox(height: 16),
-                  PlantIdentitySection(
-                    nameCtrl: vm.nameCtrl,
-                    speciesCtrl: vm.speciesCtrl,
-                    onSurface: onSurface,
-                  ),
-                  const SizedBox(height: 16),
-                  CareScheduleSection(
-                    waterDaysCtrl: vm.waterDaysCtrl,
-                    feedDaysCtrl: vm.feedDaysCtrl,
-                    onSurface: onSurface,
-                    waterUnitIsWeeks: vm.waterUnitIsWeeks,
-                    feedUnitIsWeeks: vm.feedUnitIsWeeks,
-                    onWaterUnitChanged: vm.setWaterUnit,
-                    onFeedUnitChanged: vm.setFeedUnit,
-                  ),
-                  const SizedBox(height: 16),
-                  ReminderSection(
-                    remindersEnabled: vm.remindersEnabled,
-                    waterTime: vm.waterTime,
-                    feedTime: vm.feedTime,
-                    onToggleReminders: vm.toggleReminders,
-                    onPickWaterTime: () => _pickTime(context, vm, true),
-                    onPickFeedTime: () => _pickTime(context, vm, false),
-                    onSurface: onSurface,
-                  ),
-                  const SizedBox(height: 28),
-                  AddPlantButton(vm: vm, scheme: scheme),
-                ],
-              ),
+      builder: (ctx, vm, _) => SafeArea(
+        child: Form(
+          key: vm.formKey,
+          child: SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+            child: Column(
+              children: [
+                LibrarySection(vm: vm),
+                const SizedBox(height: 24),
+                PlantIdentitySection(
+                  nameCtrl: vm.nameCtrl,
+                  speciesCtrl: vm.speciesCtrl,
+                ),
+                const SizedBox(height: 28),
+                CareScheduleSection(
+                  waterDaysCtrl: vm.waterDaysCtrl,
+                  feedDaysCtrl: vm.feedDaysCtrl,
+                  waterUnitIsWeeks: vm.waterUnitIsWeeks,
+                  feedUnitIsWeeks: vm.feedUnitIsWeeks,
+                  onWaterUnitChanged: vm.setWaterUnit,
+                  onFeedUnitChanged: vm.setFeedUnit,
+                ),
+                const SizedBox(height: 28),
+                ReminderSection(
+                  remindersEnabled: vm.remindersEnabled,
+                  waterTime: vm.waterTime,
+                  feedTime: vm.feedTime,
+                  onToggleReminders: vm.toggleReminders,
+                  onPickWaterTime: () => _pickTime(context, vm, true),
+                  onPickFeedTime: () => _pickTime(context, vm, false),
+                ),
+                const SizedBox(height: 28),
+                AddPlantButton(vm: vm),
+              ],
             ),
           ),
         ),

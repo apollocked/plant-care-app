@@ -76,9 +76,19 @@ flutter:
     - assets/animations/
 
   fonts:
-    - family: bahij
+    - family: Estedad
       fonts:
-        - asset: assets/fonts/bahij.ttf
+        - asset: assets/fonts/Estedad-400.ttf
+          weight: 400
+        - asset: assets/fonts/Estedad-500.ttf
+          weight: 500
+        - asset: assets/fonts/Estedad-700.ttf
+          weight: 700
+        - asset: assets/fonts/Estedad-900.ttf
+          weight: 900
+    - family: PlantIconsLine
+      fonts:
+        - asset: assets/fonts/PlantIconsLine.ttf
 
 dependency_overrides:
   path_provider_android: "2.2.23"

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:plant_care_app/core/theme/plant_icons.dart';
 import 'package:flutter/services.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
@@ -62,56 +63,62 @@ class _EditScheduleDialogState extends State<EditScheduleDialog> {
         key: _formKey,
         child: SingleChildScrollView(
           child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _buildIntervalField(
-              loc.labelWateringInterval,
-              _waterIntervalCtrl,
-              _waterInWeeks,
-            ),
-            _buildUnitToggle(_waterInWeeks, (v) => setState(() {
-              if (_waterInWeeks == v) return;
-              final int cur = int.tryParse(_waterIntervalCtrl.text) ?? 0;
-              if (v) {
-                _waterIntervalCtrl.text = (cur > 0 && cur % 7 == 0)
-                    ? (cur ~/ 7).toString()
-                    : '';
-              } else {
-                _waterIntervalCtrl.text = (cur * 7).toString();
-              }
-              _waterInWeeks = v;
-            })),
-            const SizedBox(height: 12),
-            _buildIntervalField(
-              loc.labelFeedingInterval,
-              _feedIntervalCtrl,
-              _feedInWeeks,
-            ),
-            _buildUnitToggle(_feedInWeeks, (v) => setState(() {
-              if (_feedInWeeks == v) return;
-              final int cur = int.tryParse(_feedIntervalCtrl.text) ?? 0;
-              if (v) {
-                _feedIntervalCtrl.text = (cur > 0 && cur % 7 == 0)
-                    ? (cur ~/ 7).toString()
-                    : '';
-              } else {
-                _feedIntervalCtrl.text = (cur * 7).toString();
-              }
-              _feedInWeeks = v;
-            })),
-            const Divider(height: 32),
-            _buildTimeTile(
-              loc.labelWateringTime,
-              _waterTime,
-              (t) => setState(() => _waterTime = t),
-            ),
-            const SizedBox(height: 8),
-            _buildTimeTile(
-              loc.labelFeedingTime,
-              _feedTime,
-              (t) => setState(() => _feedTime = t),
-            ),
-          ],
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _buildIntervalField(
+                loc.labelWateringInterval,
+                _waterIntervalCtrl,
+                _waterInWeeks,
+              ),
+              _buildUnitToggle(
+                _waterInWeeks,
+                (v) => setState(() {
+                  if (_waterInWeeks == v) return;
+                  final int cur = int.tryParse(_waterIntervalCtrl.text) ?? 0;
+                  if (v) {
+                    _waterIntervalCtrl.text = (cur > 0 && cur % 7 == 0)
+                        ? (cur ~/ 7).toString()
+                        : '';
+                  } else {
+                    _waterIntervalCtrl.text = (cur * 7).toString();
+                  }
+                  _waterInWeeks = v;
+                }),
+              ),
+              const SizedBox(height: 12),
+              _buildIntervalField(
+                loc.labelFeedingInterval,
+                _feedIntervalCtrl,
+                _feedInWeeks,
+              ),
+              _buildUnitToggle(
+                _feedInWeeks,
+                (v) => setState(() {
+                  if (_feedInWeeks == v) return;
+                  final int cur = int.tryParse(_feedIntervalCtrl.text) ?? 0;
+                  if (v) {
+                    _feedIntervalCtrl.text = (cur > 0 && cur % 7 == 0)
+                        ? (cur ~/ 7).toString()
+                        : '';
+                  } else {
+                    _feedIntervalCtrl.text = (cur * 7).toString();
+                  }
+                  _feedInWeeks = v;
+                }),
+              ),
+              const Divider(height: 32),
+              _buildTimeTile(
+                loc.labelWateringTime,
+                _waterTime,
+                (t) => setState(() => _waterTime = t),
+              ),
+              const SizedBox(height: 8),
+              _buildTimeTile(
+                loc.labelFeedingTime,
+                _feedTime,
+                (t) => setState(() => _feedTime = t),
+              ),
+            ],
           ),
         ),
       ),
@@ -173,7 +180,7 @@ class _EditScheduleDialogState extends State<EditScheduleDialog> {
     return ListTile(
       title: Text(label),
       subtitle: Text(time.format(context)),
-      trailing: const Icon(Icons.access_time),
+      trailing: const Icon(PlantIcons.clock),
       onTap: () async {
         final TimeOfDay? picked = await showTimePicker(
           context: context,

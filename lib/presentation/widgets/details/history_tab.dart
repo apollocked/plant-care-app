@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:plant_care_app/presentation/widgets/countdown.dart';
+import 'package:plant_care_app/core/theme/plant_icons.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/l10n/care_labels.dart';
 import 'package:plant_care_app/core/theme/app_colors.dart';
@@ -55,8 +57,32 @@ class _HistoryTabState extends State<HistoryTab> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                _Stat(
+                  count((CareEntry e) => e.type == CareType.water),
+                  loc.historyWatered,
+                  AppColors.waterTone,
+                ),
+                const SizedBox(width: 8),
+                _Stat(
+                  count((CareEntry e) => e.type == CareType.feed),
+                  loc.historyFed,
+                  AppColors.foodTone,
+                ),
+                const SizedBox(width: 8),
+                _Stat(
+                  count((CareEntry e) => e.daysLate > 0),
+                  loc.historyLate,
+                  AppColors.alertTone(Theme.of(context).brightness),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
           GlassContainer(
-            borderRadius: 18,
             padding: const EdgeInsets.all(12),
             child: Column(
               children: <Widget>[
@@ -65,7 +91,7 @@ class _HistoryTabState extends State<HistoryTab> {
                     IconButton(
                       tooltip: dates.previousMonthTooltip,
                       onPressed: () => _showMonth(-1),
-                      icon: const Icon(Icons.chevron_left_rounded),
+                      icon: const Icon(PlantIcons.back),
                     ),
                     Expanded(
                       child: Text(
@@ -77,7 +103,7 @@ class _HistoryTabState extends State<HistoryTab> {
                     IconButton(
                       tooltip: dates.nextMonthTooltip,
                       onPressed: () => _showMonth(1),
-                      icon: const Icon(Icons.chevron_right_rounded),
+                      icon: const Icon(PlantIcons.next),
                     ),
                   ],
                 ),
@@ -91,10 +117,9 @@ class _HistoryTabState extends State<HistoryTab> {
               ],
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           GlassContainer(
-            borderRadius: 18,
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -125,22 +150,6 @@ class _HistoryTabState extends State<HistoryTab> {
                   ),
               ],
             ),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: <Widget>[
-              _Stat(
-                count((CareEntry e) => e.type == CareType.water),
-                loc.historyWatered,
-              ),
-              const SizedBox(width: 10),
-              _Stat(
-                count((CareEntry e) => e.type == CareType.feed),
-                loc.historyFed,
-              ),
-              const SizedBox(width: 10),
-              _Stat(count((CareEntry e) => e.daysLate > 0), loc.historyLate),
-            ],
           ),
         ],
       ),
@@ -219,14 +228,13 @@ class _MonthGrid extends StatelessWidget {
       label: MaterialLocalizations.of(context).formatFullDate(day),
       excludeSemantics: true,
       child: InkWell(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(12),
         onTap: () => onSelect(day),
         child: Container(
           height: 46,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            color: isSelected ? scheme.primary.withValues(alpha: 0.15) : null,
-            border: isSelected ? Border.all(color: scheme.primary) : null,
+            borderRadius: BorderRadius.circular(12),
+            color: isSelected ? scheme.primary : null,
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -234,8 +242,9 @@ class _MonthGrid extends StatelessWidget {
               Text(
                 MaterialLocalizations.of(context).formatDecimal(number),
                 style: TextStyle(
-                  fontWeight: isToday ? FontWeight.w800 : FontWeight.w400,
-                  color: isToday ? scheme.primary : scheme.onSurface,
+                  fontWeight: isToday ? FontWeight.w900 : FontWeight.w500,
+                  color: isSelected ? scheme.onPrimary : scheme.onSurface,
+                  decoration: isToday ? TextDecoration.underline : null,
                 ),
               ),
               const SizedBox(height: 3),
@@ -285,30 +294,33 @@ class _DayRow extends StatelessWidget {
         Expanded(
           child: Text(label, style: Theme.of(context).textTheme.bodyMedium),
         ),
-        if (done)
-          const Icon(Icons.check_rounded, size: 18, color: AppColors.success),
+        if (done) const Icon(PlantIcons.check, size: 20),
       ],
     ),
   );
 }
 
 class _Stat extends StatelessWidget {
-  const _Stat(this.value, this.label);
+  const _Stat(this.value, this.label, this.tone);
   final int value;
   final String label;
+  final Tone tone;
 
   @override
   Widget build(BuildContext context) => Expanded(
-    child: GlassContainer(
-      borderRadius: 16,
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
+    child: Tile(
+      tone: tone,
+      radius: 18,
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text('$value', style: Theme.of(context).textTheme.titleLarge),
+          BigNumber('$value', size: 48),
           Text(
             label,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.labelSmall,
+            style: Theme.of(
+              context,
+            ).textTheme.labelLarge?.copyWith(color: tone.fg),
           ),
         ],
       ),

@@ -1,24 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
+import 'package:plant_care_app/data/model/care.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
+import 'package:plant_care_app/data/services/storage_service.dart';
+import 'package:plant_care_app/logic/plant_viewmodel.dart';
+import 'package:plant_care_app/logic/theme_viewmodel.dart';
 import 'package:plant_care_app/presentation/pages/plant_details_page.dart';
+import 'package:plant_care_app/presentation/pages/settings_page.dart';
 import 'package:plant_care_app/presentation/widgets/home/add_plant_fab.dart';
 import 'package:plant_care_app/presentation/widgets/home/empty_state.dart';
-import 'package:plant_care_app/presentation/widgets/home/hero_banner.dart';
-import 'package:plant_care_app/presentation/widgets/care/care_visuals.dart';
 import 'package:plant_care_app/presentation/widgets/home/home_header.dart';
 import 'package:plant_care_app/presentation/widgets/home/home_shortcuts.dart';
 import 'package:plant_care_app/presentation/widgets/home/plant_card.dart';
 import 'package:plant_care_app/presentation/widgets/home/stats_row.dart';
 import 'package:plant_care_app/presentation/widgets/home/urgent_banner.dart';
-import 'package:plant_care_app/presentation/widgets/home/section_header.dart';
-import 'package:plant_care_app/logic/plant_viewmodel.dart';
-import 'package:plant_care_app/logic/theme_viewmodel.dart';
-import 'package:plant_care_app/data/services/storage_service.dart';
-import 'package:plant_care_app/presentation/pages/settings_page.dart';
 import 'package:plant_care_app/presentation/widgets/onboarding/build_showcase.dart';
 import 'package:provider/provider.dart';
 import 'package:showcaseview/showcaseview.dart';
+
+/// Which countdown the tiles show.
+enum _Kind { water, feed, other }
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key, required this.storageService});
@@ -33,10 +34,9 @@ class _HomePageState extends State<HomePage>
   late AnimationController _fabAnim;
   late final ShowcaseView _showcaseView;
   late ScrollController _scrollController;
-  bool _highlightUrgent = false;
+  _Kind _kind = _Kind.water;
 
   final GlobalKey _settingsKey = GlobalKey();
-  final GlobalKey _bannerKey = GlobalKey();
   final GlobalKey _statsKey = GlobalKey();
   final GlobalKey _sectionHeaderKey = GlobalKey();
   // The tour keys above do not sit on a widget of their own.
@@ -70,6 +70,7 @@ class _HomePageState extends State<HomePage>
 
   void _startTourOrRequestPermission() {
     if (!mounted) return;
+
     if (!widget.storageService.hasSeenHomeTour()) {
       _startShowcaseTour();
       widget.storageService.setSeenHomeTour();
@@ -79,10 +80,8 @@ class _HomePageState extends State<HomePage>
   void _startShowcaseTour() {
     if (!mounted) return;
     final PlantViewModel plantVm = context.read<PlantViewModel>();
-
     _showcaseView.startShowCase([
       _settingsKey,
-      _bannerKey,
       _statsKey,
       _sectionHeaderKey,
       if (plantVm.plants.isEmpty) _emptyStateKey else _urgentPlantKey,
@@ -90,10 +89,14 @@ class _HomePageState extends State<HomePage>
     ]);
   }
 
-  void _scrollToUrgentPlants() {
+  /// Shows the tab that has work waiting and scrolls its tiles into view.
+  void _scrollToUrgentPlants(List<PlantModel> plants) {
     if (!mounted) return;
-    setState(() => _highlightUrgent = true);
-    // Plants that need care are at the top of the list, under its heading.
+    setState(
+      () => _kind = plants.any((PlantModel p) => p.needsWaterNow)
+          ? _Kind.water
+          : _Kind.feed,
+    );
     final BuildContext? heading = _listHeadingKey.currentContext;
     if (heading != null) {
       Scrollable.ensureVisible(
@@ -102,189 +105,228 @@ class _HomePageState extends State<HomePage>
         curve: Curves.easeInOut,
       );
     }
-    Future.delayed(const Duration(seconds: 3), () {
-      if (mounted) {
-        setState(() => _highlightUrgent = false);
-      }
-    });
+  }
+
+  /// The job a plant's tile counts down to on the current tab.
+  CareItem? _item(PlantModel p) => switch (_kind) {
+    _Kind.water => p.waterItem,
+    _Kind.feed => p.feedItem,
+    // The extra task that is due soonest, if the plant has any.
+    _Kind.other =>
+      (p.careItems.skip(2).toList()
+            ..sort((CareItem a, CareItem b) => a.due.compareTo(b.due)))
+          .firstOrNull,
+  };
+
+  List<Widget> _tiles(List<PlantModel> plants) {
+    final DateTime now = DateTime.now();
+    // Soonest first; plants with nothing to count go last.
+    final List<({PlantModel plant, CareItem? item})> entries =
+        <({PlantModel plant, CareItem? item})>[
+          for (final PlantModel p in plants) (plant: p, item: _item(p)),
+        ]..sort((a, b) {
+          if (a.item == null || b.item == null) {
+            return (a.item == null ? 1 : 0) - (b.item == null ? 1 : 0);
+          }
+          return a.item!.due.compareTo(b.item!.due);
+        });
+
+    Widget card(int i, {bool wide = false}) => PlantCard(
+      plant: entries[i].plant,
+      item: entries[i].item,
+      wide: wide,
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => PlantDetailsPage(plantId: entries[i].plant.id),
+        ),
+      ),
+    );
+
+    final bool lead = entries.first.item?.isDueOn(now) ?? false;
+    return <Widget>[
+      if (lead) card(0, wide: true),
+      for (int i = lead ? 1 : 0; i < entries.length; i += 2)
+        Padding(
+          padding: EdgeInsets.only(top: i == 0 ? 0 : 10),
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Expanded(child: card(i)),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: i + 1 < entries.length
+                      ? card(i + 1)
+                      : const SizedBox.shrink(),
+                ),
+              ],
+            ),
+          ),
+        ),
+    ];
   }
 
   @override
   Widget build(BuildContext context) {
     final PlantViewModel plantVm = context.watch<PlantViewModel>();
-    final ThemeViewModel themeVm = context.watch<ThemeViewModel>();
-    final bool isDark = themeVm.isDarkMode;
-    final ColorScheme scheme = Theme.of(context).colorScheme;
+    final bool isDark = context.watch<ThemeViewModel>().isDarkMode;
     final loc = AppLocalizations.of(context)!;
-    final int plantCount = plantVm.plants.length;
-    bool needsCare(PlantModel p) => p.needsWaterNow || p.needsFoodNow;
-    // Plants that need care come first; otherwise the order they were added.
-    final List<PlantModel> plants = <PlantModel>[
-      ...plantVm.plants.where(needsCare),
-      ...plantVm.plants.where((PlantModel p) => !needsCare(p)),
-    ];
-    final int urgent = plants.where(needsCare).length;
+    final List<PlantModel> plants = plantVm.plants;
+    final int urgent = plants
+        .where((PlantModel p) => p.needsWaterNow || p.needsFoodNow)
+        .length;
+
     return Scaffold(
-      extendBodyBehindAppBar: true,
       appBar: HomeAppBar(
         isDark: isDark,
-        onSurface: scheme.onSurface,
         showcaseKey: _settingsKey,
         showcaseTitle: loc.tourSettingsTitle,
         showcaseDesc: loc.tourSettingsDesc,
         onSettingsTap: () => Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => const SettingsPage()),
+          MaterialPageRoute<void>(builder: (_) => const SettingsPage()),
         ),
       ),
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            stops: const [0.0, 0.45, 1.0],
-            colors: [
-              scheme.primary.withValues(alpha: isDark ? 0.25 : 0.18),
-              scheme.primary.withValues(alpha: isDark ? 0.08 : 0.05),
-              Theme.of(context).scaffoldBackgroundColor,
-            ],
-          ),
-        ),
-        child: SafeArea(
-          child: CustomScrollView(
-            controller: _scrollController,
-            physics: const BouncingScrollPhysics(),
-            slivers: [
+      body: SafeArea(
+        child: CustomScrollView(
+          controller: _scrollController,
+          physics: const BouncingScrollPhysics(),
+          slivers: <Widget>[
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: buildShowcase(
+                  key: _statsKey,
+                  title: loc.tourStatsTitle,
+                  description: loc.tourStatsDesc,
+                  isDark: isDark,
+                  targetBorderRadius: BorderRadius.circular(18),
+                  child: StatsRow(plantVm: plantVm),
+                ),
+              ),
+            ),
+            if (plants.isNotEmpty)
+              const SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: HomeShortcuts(),
+                ),
+              ),
+            if (urgent > 0)
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                  child: buildShowcase(
-                    key: _bannerKey,
-                    title: loc.tourBannerTitle,
-                    description: loc.tourBannerDesc,
-                    isDark: isDark,
-                    targetBorderRadius: BorderRadius.circular(24),
-                    child: HeroBanner(
-                      urgentCount: urgent,
-                      plantCount: plantCount,
-                    ),
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: UrgentBanner(
+                    urgentCount: urgent,
+                    onTap: () => _scrollToUrgentPlants(plants),
                   ),
                 ),
               ),
-
-              SliverToBoxAdapter(
+            SliverToBoxAdapter(
+              child: buildShowcase(
+                key: _sectionHeaderKey,
+                title: loc.tourSectionTitle,
+                description: loc.tourSectionDesc,
+                isDark: isDark,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
-                  child: buildShowcase(
-                    key: _statsKey,
-                    title: loc.tourStatsTitle,
-                    description: loc.tourStatsDesc,
-                    isDark: isDark,
-                    targetBorderRadius: BorderRadius.circular(16),
-                    child: StatsRow(plantVm: plantVm),
-                  ),
+                  key: _listHeadingKey,
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 6),
+                  child: plants.isEmpty
+                      ? Text(
+                          loc.myPlants,
+                          style: Theme.of(context).textTheme.headlineMedium,
+                        )
+                      : _KindTabs(
+                          kind: _kind,
+                          onChanged: (_Kind k) => setState(() => _kind = k),
+                        ),
                 ),
               ),
-
-              if (plantCount > 0)
-                const SliverToBoxAdapter(
-                  child: Padding(
-                    padding: EdgeInsets.fromLTRB(16, 10, 16, 0),
-                    child: HomeShortcuts(),
-                  ),
-                ),
-
-              if (urgent > 0)
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
-                    child: InkWell(
-                      child: UrgentBanner(urgentCount: urgent),
-                      onTap: () => _scrollToUrgentPlants(),
-                    ),
-                  ),
-                ),
-
+            ),
+            if (plants.isEmpty)
               SliverToBoxAdapter(
                 child: buildShowcase(
-                  key: _sectionHeaderKey,
-                  title: loc.tourSectionTitle,
-                  description: loc.tourSectionDesc,
+                  key: _emptyStateKey,
+                  title: loc.tourEmptyTitle,
+                  description: loc.tourEmptyDesc,
                   isDark: isDark,
-                  child: SectionHeader(
-                    key: _listHeadingKey,
-                    count: plantVm.plants.length,
-                    onSurface: scheme.onSurface,
-                    scheme: scheme,
-                  ),
+                  child: const EmptyPlantState(),
+                ),
+              )
+            else
+              SliverPadding(
+                // The bottom keeps the last tile clear of the add button.
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 110),
+                sliver: SliverList.list(
+                  key: _urgentPlantKey,
+                  children: _tiles(plants),
                 ),
               ),
-
-              if (plantVm.plants.isEmpty)
-                SliverFillRemaining(
-                  hasScrollBody: false,
-                  child: buildShowcase(
-                    key: _emptyStateKey,
-                    title: loc.tourEmptyTitle,
-                    description: loc.tourEmptyDesc,
-                    isDark: isDark,
-                    child: const EmptyPlantState(),
-                  ),
-                )
-              else
-                SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
-                  sliver: SliverList.separated(
-                    key: _urgentPlantKey,
-                    itemCount: plants.length,
-                    itemBuilder: (BuildContext ctx, int i) {
-                      final PlantModel p = plants[i];
-                      final bool isUrgent = needsCare(p);
-                      final bool shouldHighlight = _highlightUrgent && isUrgent;
-
-                      return AnimatedContainer(
-                        duration: const Duration(milliseconds: 300),
-                        decoration: shouldHighlight
-                            ? BoxDecoration(
-                                borderRadius: BorderRadius.circular(12),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: scheme.error.withValues(alpha: 0.4),
-                                    blurRadius: 12,
-                                    spreadRadius: 2,
-                                  ),
-                                ],
-                              )
-                            : null,
-                        child: PlantCard(
-                          plant: p,
-                          onTap: () => Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => PlantDetailsPage(plantId: p.id),
-                            ),
-                          ),
-                          onWaterTap: () => logCare(context, p.waterItem),
-                          onFeedTap: () => logCare(context, p.feedItem),
-                        ),
-                      );
-                    },
-                    separatorBuilder: (_, _) => const SizedBox(height: 12),
-                  ),
-                ),
-            ],
-          ),
+          ],
         ),
       ),
-
       floatingActionButton: buildShowcase(
         key: _fabKey,
         title: loc.tourFabTitle,
         description: loc.tourFabDesc,
         isDark: isDark,
-        targetBorderRadius: BorderRadius.circular(28),
-        child: AddPlantFAB(animation: _fabAnim, scheme: scheme),
+        targetBorderRadius: BorderRadius.circular(20),
+        child: AddPlantFAB(animation: _fabAnim),
       ),
+    );
+  }
+}
+
+/// Watering, Feeding and Other as large words; the chosen one is underlined.
+class _KindTabs extends StatelessWidget {
+  const _KindTabs({required this.kind, required this.onChanged});
+  final _Kind kind;
+  final ValueChanged<_Kind> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    final ThemeData theme = Theme.of(context);
+    final Map<_Kind, String> labels = <_Kind, String>{
+      _Kind.water: loc.scheduleWatering,
+      _Kind.feed: loc.scheduleFeeding,
+      _Kind.other: loc.tabOther,
+    };
+    return Wrap(
+      spacing: 18,
+      children: <Widget>[
+        for (final MapEntry<_Kind, String> e in labels.entries)
+          Semantics(
+            button: true,
+            selected: e.key == kind,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(8),
+              onTap: () => onChanged(e.key),
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                decoration: BoxDecoration(
+                  border: Border(
+                    bottom: BorderSide(
+                      width: 4,
+                      color: e.key == kind
+                          ? theme.colorScheme.onSurface
+                          : Colors.transparent,
+                    ),
+                  ),
+                ),
+                child: Text(
+                  e.value,
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    color: e.key == kind
+                        ? theme.colorScheme.onSurface
+                        : theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

@@ -16,7 +16,45 @@ class WidgetManager {
   static const String _widgetKey = 'widget_image_path';
   static const String _scheduleKey = 'widget_schedule';
 
-  static Future<bool> updateHomeScreenWidget(List<PlantModel> plants) async {
+  /// Draws the pictures; tests replace it.
+  @visibleForTesting
+  static Future<bool> Function(
+    List<PlantModel> plants,
+    bool Function() isNewest,
+  )
+  draw = _draw;
+
+  static Future<bool>? _running;
+  static List<PlantModel> _plants = const <PlantModel>[];
+  static int _run = 0;
+
+  /// One run at a time, and the newest plants are drawn last: runs that
+  /// overlap would mix their pictures under the same keys. Every caller gets
+  /// the result of that last run.
+  static Future<bool> updateHomeScreenWidget(List<PlantModel> plants) {
+    _plants = plants;
+    _run++;
+    return _running ??= _drawNewest();
+  }
+
+  static Future<bool> _drawNewest() async {
+    try {
+      bool ok;
+      int run;
+      do {
+        run = _run;
+        ok = await draw(_plants, () => run == _run);
+      } while (run != _run);
+      return ok;
+    } finally {
+      _running = null;
+    }
+  }
+
+  static Future<bool> _draw(
+    List<PlantModel> plants,
+    bool Function() isNewest,
+  ) async {
     try {
       debugPrint('🎨 Widget: Starting widget creation...');
       final context = navigatorKey.currentContext;
@@ -40,6 +78,7 @@ class WidgetManager {
       // side shows the newest one whose day has started.
       final List<String> schedule = <String>[];
       for (final day in widgetDays(plants, DateTime.now())) {
+        if (!isNewest()) return false; // a newer run draws everything again
         final String key = schedule.isEmpty
             ? _widgetKey
             : '${_widgetKey}_${schedule.length}';

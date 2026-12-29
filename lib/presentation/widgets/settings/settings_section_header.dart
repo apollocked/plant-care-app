@@ -17,18 +17,11 @@ class SettingsSectionHeader extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
       child: Row(
-        children: [
-          Icon(icon, size: 16, color: scheme.primary),
-          const SizedBox(width: 8),
+        children: <Widget>[
+          Icon(icon, size: 22, color: scheme.onSurface),
+          const SizedBox(width: 10),
           Flexible(
-            child: Text(
-              label.toUpperCase(),
-              style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1,
-                color: scheme.primary,
-              ),
-            ),
+            child: Text(label, style: Theme.of(context).textTheme.titleLarge),
           ),
         ],
       ),

@@ -155,13 +155,13 @@ abstract class AppLocalizations {
   /// No description provided for @tabCareInfo.
   ///
   /// In en, this message translates to:
-  /// **'🌿 Care Info'**
+  /// **'Care Info'**
   String get tabCareInfo;
 
   /// No description provided for @tabSchedule.
   ///
   /// In en, this message translates to:
-  /// **'📋 Schedule'**
+  /// **'Schedule'**
   String get tabSchedule;
 
   /// No description provided for @removePlant.
@@ -227,19 +227,19 @@ abstract class AppLocalizations {
   /// No description provided for @heroBannerUrgent.
   ///
   /// In en, this message translates to:
-  /// **'🔔 {count} {count, plural, one{plant needs} other{plants need}} attention'**
+  /// **'{count} {count, plural, one{plant needs} other{plants need}} attention'**
   String heroBannerUrgent(int count);
 
   /// No description provided for @heroBannerAllGood.
   ///
   /// In en, this message translates to:
-  /// **'✅ All plants are happy'**
+  /// **'All plants are happy'**
   String get heroBannerAllGood;
 
   /// No description provided for @heroBannerHeading.
   ///
   /// In en, this message translates to:
-  /// **'Your Green\nSanctuary 🌿'**
+  /// **'Your Green\nSanctuary'**
   String get heroBannerHeading;
 
   /// No description provided for @urgentBannerTitle.
@@ -365,7 +365,7 @@ abstract class AppLocalizations {
   /// No description provided for @noPlantsHint.
   ///
   /// In en, this message translates to:
-  /// **'🌱 Tap \"Add Plant\" to get started'**
+  /// **'Tap \"Add Plant\" to get started'**
   String get noPlantsHint;
 
   /// No description provided for @addPlant.
@@ -569,13 +569,13 @@ abstract class AppLocalizations {
   /// No description provided for @careCardWatered.
   ///
   /// In en, this message translates to:
-  /// **'Watered ✓'**
+  /// **'Watered'**
   String get careCardWatered;
 
   /// No description provided for @careCardFed.
   ///
   /// In en, this message translates to:
-  /// **'Fed ✓'**
+  /// **'Fed'**
   String get careCardFed;
 
   /// No description provided for @careCardWaterNow.
@@ -641,7 +641,7 @@ abstract class AppLocalizations {
   /// No description provided for @careTipsHeading.
   ///
   /// In en, this message translates to:
-  /// **'💡 Care Tips'**
+  /// **'Care Tips'**
   String get careTipsHeading;
 
   /// No description provided for @tipSunlight.
@@ -677,19 +677,19 @@ abstract class AppLocalizations {
   /// No description provided for @scheduleCardIntervals.
   ///
   /// In en, this message translates to:
-  /// **'🔁 Care Intervals'**
+  /// **'Care Intervals'**
   String get scheduleCardIntervals;
 
   /// No description provided for @scheduleCardReminders.
   ///
   /// In en, this message translates to:
-  /// **'⏰ Reminder Times'**
+  /// **'Reminder Times'**
   String get scheduleCardReminders;
 
   /// No description provided for @scheduleCardUpcoming.
   ///
   /// In en, this message translates to:
-  /// **'📅 Upcoming Dates'**
+  /// **'Upcoming Dates'**
   String get scheduleCardUpcoming;
 
   /// No description provided for @scheduleWatering.
@@ -743,7 +743,7 @@ abstract class AppLocalizations {
   /// No description provided for @healthThriving2.
   ///
   /// In en, this message translates to:
-  /// **'Thriving 🌟'**
+  /// **'Thriving'**
   String get healthThriving2;
 
   /// No description provided for @healthNeedsCare2.
@@ -755,19 +755,19 @@ abstract class AppLocalizations {
   /// No description provided for @healthUrgent2.
   ///
   /// In en, this message translates to:
-  /// **'Urgent! 🚨'**
+  /// **'Urgent!'**
   String get healthUrgent2;
 
   /// No description provided for @remindersOn.
   ///
   /// In en, this message translates to:
-  /// **'🔔 Reminders on'**
+  /// **'Reminders on'**
   String get remindersOn;
 
   /// No description provided for @remindersOff.
   ///
   /// In en, this message translates to:
-  /// **'🔕 Off'**
+  /// **'Off'**
   String get remindersOff;
 
   /// No description provided for @actionWatered.
@@ -785,13 +785,13 @@ abstract class AppLocalizations {
   /// No description provided for @snackWatered.
   ///
   /// In en, this message translates to:
-  /// **'💧 {name} has been watered!'**
+  /// **'{name} has been watered!'**
   String snackWatered(String name);
 
   /// No description provided for @snackFed.
   ///
   /// In en, this message translates to:
-  /// **'🌿 {name} has been fed!'**
+  /// **'{name} has been fed!'**
   String snackFed(String name);
 
   /// No description provided for @pushReminders.
@@ -815,13 +815,13 @@ abstract class AppLocalizations {
   /// No description provided for @snackRemindersOn.
   ///
   /// In en, this message translates to:
-  /// **'🔔 Reminders turned ON for {name}'**
+  /// **'Reminders turned ON for {name}'**
   String snackRemindersOn(String name);
 
   /// No description provided for @snackRemindersOff.
   ///
   /// In en, this message translates to:
-  /// **'🔕 Reminders turned OFF for {name}'**
+  /// **'Reminders turned OFF for {name}'**
   String snackRemindersOff(String name);
 
   /// No description provided for @editCareSchedule.
@@ -863,7 +863,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifDialogTitle.
   ///
   /// In en, this message translates to:
-  /// **'Stay on top of\nyour plant care! 🌿'**
+  /// **'Stay on top of\nyour plant care!'**
   String get notifDialogTitle;
 
   /// No description provided for @notifDialogBody.
@@ -983,7 +983,7 @@ abstract class AppLocalizations {
   /// No description provided for @tourSettingsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Settings ⚙️'**
+  /// **'Settings'**
   String get tourSettingsTitle;
 
   /// No description provided for @tourSettingsDesc.
@@ -995,7 +995,7 @@ abstract class AppLocalizations {
   /// No description provided for @tourBannerTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your Green Sanctuary 🌿'**
+  /// **'Your Green Sanctuary'**
   String get tourBannerTitle;
 
   /// No description provided for @tourBannerDesc.
@@ -1007,7 +1007,7 @@ abstract class AppLocalizations {
   /// No description provided for @tourStatsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Live Statistics 📊'**
+  /// **'Live Statistics'**
   String get tourStatsTitle;
 
   /// No description provided for @tourStatsDesc.
@@ -1019,7 +1019,7 @@ abstract class AppLocalizations {
   /// No description provided for @tourSectionTitle.
   ///
   /// In en, this message translates to:
-  /// **'My Plants 🪴'**
+  /// **'My Plants'**
   String get tourSectionTitle;
 
   /// No description provided for @tourSectionDesc.
@@ -1031,7 +1031,7 @@ abstract class AppLocalizations {
   /// No description provided for @tourEmptyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Empty Garden 🌱'**
+  /// **'Empty Garden'**
   String get tourEmptyTitle;
 
   /// No description provided for @tourEmptyDesc.
@@ -1043,7 +1043,7 @@ abstract class AppLocalizations {
   /// No description provided for @tourFabTitle.
   ///
   /// In en, this message translates to:
-  /// **'Add a Plant ✨'**
+  /// **'Add a Plant'**
   String get tourFabTitle;
 
   /// No description provided for @tourFabDesc.
@@ -1259,7 +1259,7 @@ abstract class AppLocalizations {
   /// No description provided for @careLogged.
   ///
   /// In en, this message translates to:
-  /// **'✅ {label}'**
+  /// **'{label}'**
   String careLogged(String label);
 
   /// No description provided for @notifCareTitle.
@@ -1271,13 +1271,13 @@ abstract class AppLocalizations {
   /// No description provided for @tabHistory.
   ///
   /// In en, this message translates to:
-  /// **'📅 History'**
+  /// **'History'**
   String get tabHistory;
 
   /// No description provided for @tabPhotos.
   ///
   /// In en, this message translates to:
-  /// **'📷 Photos'**
+  /// **'Photos'**
   String get tabPhotos;
 
   /// No description provided for @historyWatered.
@@ -1439,7 +1439,7 @@ abstract class AppLocalizations {
   /// No description provided for @careTasks.
   ///
   /// In en, this message translates to:
-  /// **'🧺 More care tasks'**
+  /// **'More care tasks'**
   String get careTasks;
 
   /// No description provided for @taskMist.
@@ -1745,7 +1745,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupRestored.
   ///
   /// In en, this message translates to:
-  /// **'Your garden is back 🌿'**
+  /// **'Your garden is back'**
   String get backupRestored;
 
   /// No description provided for @backupInvalid.
@@ -1795,6 +1795,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get close;
+
+  /// No description provided for @tabOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get tabOther;
+
+  /// No description provided for @tileDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get tileDueToday;
+
+  /// No description provided for @tileDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{day left} other{days left}}'**
+  String tileDaysLeft(int n);
+
+  /// No description provided for @tileDaysLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{day late} other{days late}}'**
+  String tileDaysLate(int n);
 }
 
 class _AppLocalizationsDelegate

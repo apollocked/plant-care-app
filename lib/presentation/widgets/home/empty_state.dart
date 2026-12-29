@@ -1,87 +1,65 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
+import 'package:plant_care_app/core/theme/plant_icons.dart';
+import 'package:plant_care_app/presentation/widgets/countdown.dart';
 
+/// The home screen before the first plant: a sprout that grows once, and what
+/// to do next.
 class EmptyPlantState extends StatelessWidget {
   const EmptyPlantState({super.key});
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final ColorScheme scheme = Theme.of(context).colorScheme;
-
-    return Center(
-      child: Padding(
-        // The bottom keeps the hint clear of the floating Add Plant button.
-        padding: const EdgeInsets.fromLTRB(32, 24, 32, 100),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Container(
-              width: 120,
-              height: 120,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    scheme.primary.withValues(alpha: 0.35),
-                    scheme.primary.withValues(alpha: 0.12),
-                  ],
-                ),
-                border: Border.all(
-                  color: scheme.primary.withValues(alpha: 0.2),
-                  width: 1.5,
-                ),
+    final ThemeData theme = Theme.of(context);
+    return Padding(
+      // The bottom keeps the hint clear of the floating add button.
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 110),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          SizedBox.square(
+            dimension: 120,
+            child: ColorFiltered(
+              colorFilter: ColorFilter.mode(
+                theme.colorScheme.secondary,
+                BlendMode.srcIn,
               ),
-              padding: const EdgeInsets.all(12),
-              child: Image.asset(
-                'assets/images/empty.png',
-                fit: BoxFit.fill,
-                cacheWidth: 280,
-                cacheHeight: 280,
+              child: Lottie.asset(
+                'assets/animations/icon_grow.json',
+                repeat: false,
+                animate: !MediaQuery.disableAnimationsOf(context),
+                errorBuilder: (_, _, _) =>
+                    const Icon(PlantIcons.sprout, size: 96),
               ),
             ),
-            const SizedBox(height: 12),
-            Text(
-              loc.noPlantsYet,
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
+          ),
+          const SizedBox(height: 8),
+          BigNumber('0', size: 104, color: theme.colorScheme.onSurface),
+          Text(loc.noPlantsYet, style: theme.textTheme.headlineSmall),
+          const SizedBox(height: 8),
+          Text(
+            loc.noPlantsDesc,
+            style: theme.textTheme.bodyLarge?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+              height: 1.5,
             ),
-            const SizedBox(height: 8),
-            Text(
-              loc.noPlantsDesc,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                height: 1.5,
-              ),
-            ),
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                gradient: LinearGradient(
-                  colors: [
-                    scheme.primary.withValues(alpha: 0.15),
-                    scheme.primary.withValues(alpha: 0.05),
-                  ],
-                ),
-                border: Border.all(
-                  color: scheme.primary.withValues(alpha: 0.3),
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: <Widget>[
+              const Icon(PlantIcons.addPlant, size: 20),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  loc.noPlantsHint,
+                  style: theme.textTheme.titleSmall,
                 ),
               ),
-              child: Text(
-                loc.noPlantsHint,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: scheme.primary,
-                  fontWeight: FontWeight.w500,
-                  fontSize: 13,
-                ),
-              ),
-            ),
-          ],
-        ),
+            ],
+          ),
+        ],
       ),
     );
   }

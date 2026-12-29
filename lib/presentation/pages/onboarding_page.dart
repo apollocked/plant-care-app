@@ -5,6 +5,7 @@ import 'package:plant_care_app/logic/theme_viewmodel.dart';
 import 'package:plant_care_app/presentation/widgets/home/home_header.dart';
 import 'package:plant_care_app/presentation/widgets/onboarding/onboarding_bottom_controls.dart';
 import 'package:plant_care_app/presentation/widgets/onboarding/onboarding_step.dart';
+import 'package:plant_care_app/presentation/widgets/onboarding/tile_board.dart';
 import 'package:provider/provider.dart';
 
 class OnboardingPage extends StatefulWidget {
@@ -18,6 +19,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
   static const int _pages = 3;
   late PageController _controller;
   int _page = 0;
+  bool _leaving = false;
   Timer? _timer;
 
   @override
@@ -57,18 +59,15 @@ class _OnboardingPageState extends State<OnboardingPage> {
     final loc = AppLocalizations.of(context)!;
     final List<Widget> pages = <Widget>[
       OnboardingStep(
-        animation: 'onboarding_welcome',
         eyebrow: loc.welcome,
         title: loc.onboardingWelcomeTitle,
         body: loc.onboardingWelcomeBody,
       ),
       OnboardingStep(
-        animation: 'onboarding_reminders',
         title: loc.onboardingInfoTitle1,
         body: loc.onboardingInfoBody1,
       ),
       OnboardingStep(
-        animation: 'onboarding_private',
         title: loc.onboardingInfoTitle2,
         body: loc.onboardingInfoBody2,
         closing: loc.onboardingStartCta,
@@ -88,16 +87,54 @@ class _OnboardingPageState extends State<OnboardingPage> {
           child: Column(
             children: <Widget>[
               Expanded(
-                child: PageView.builder(
-                  itemCount: _pages,
-                  itemBuilder: (_, int i) => pages[i],
-                  controller: _controller,
-                  onPageChanged: (int i) => setState(() => _page = i),
+                child: LayoutBuilder(
+                  builder: (_, BoxConstraints box) {
+                    // Beside the words when the phone is held sideways.
+                    final bool side = box.maxWidth > box.maxHeight;
+                    final double art = side
+                        ? box.maxWidth * .4
+                        : (box.maxHeight * .52).clamp(120, 340);
+                    // One picture for all pages. It lies over the pages and
+                    // lets touches through, so people can swipe on it too.
+                    return Stack(
+                      children: <Widget>[
+                        PageView.builder(
+                          itemCount: _pages,
+                          itemBuilder: (_, int i) => Padding(
+                            padding: EdgeInsetsDirectional.only(
+                              start: side ? art : 0,
+                              top: side ? 0 : art,
+                            ),
+                            child: pages[i],
+                          ),
+                          controller: _controller,
+                          onPageChanged: (int i) => setState(() => _page = i),
+                        ),
+                        PositionedDirectional(
+                          start: 0,
+                          end: side ? null : 0,
+                          top: 0,
+                          width: side ? art : null,
+                          height: side ? box.maxHeight : art,
+                          child: IgnorePointer(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 20,
+                                vertical: 4,
+                              ),
+                              child: TileBoard(scene: _leaving ? 3 : _page),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ),
               OnboardingBottomControls(
                 isLastPage: _page == _pages - 1,
                 controller: _controller,
+                onLeave: () => setState(() => _leaving = true),
               ),
             ],
           ),

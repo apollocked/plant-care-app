@@ -3,6 +3,7 @@ import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/theme/app_colors.dart';
 import 'package:plant_care_app/core/theme/plant_icons.dart';
 import 'package:plant_care_app/presentation/pages/add_plant_page.dart';
+import 'package:plant_care_app/presentation/widgets/motion/reveal_route.dart';
 
 /// The square black button that adds a plant.
 class AddPlantFAB extends StatelessWidget {
@@ -23,7 +24,12 @@ class AddPlantFAB extends StatelessWidget {
           child: InkWell(
             onTap: () => Navigator.push(
               context,
-              MaterialPageRoute<void>(builder: (_) => const AddPlantPage()),
+              revealRoute<void>(
+                context,
+                page: (_) => const AddPlantPage(),
+                color: tone.bg,
+                circle: true,
+              ),
             ),
             child: SizedBox.square(
               dimension: 64,

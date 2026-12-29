@@ -32,10 +32,19 @@ Whether you're a plant parent caring for a few favorites or managing a lush indo
 - **Action-Based Notifications** – Directly water or feed plants from notification actions
 - **Permission-Aware Setup** – Guided permission prompting for seamless notification setup
 
-### 📱 Home Screen Widget (Android)
+### 📱 Home Screen Widgets (Android)
 
-- **At-a-Glance Garden Summary** – Plant statistics and care status right on your home screen; tap it to open the app
-- **Multi-Language Support** – Widget displays in your preferred language
+Add them from the app's settings or from the launcher's widget list. They work offline and follow the app's language and theme.
+
+- **My plants** – How many plants need care today, and which
+- **Next up** – Days until the next care
+- **Today list** – Every task for today, with its time
+- **Done buttons** – Tick off care without opening the app
+- **One plant** – A plant you choose, with its photo and next care
+- **Week** – The care due in the next seven days
+- **Care streak** – How many days in a row care was on time
+- **Photo memory** – A photo at least a month old, a new one each day
+- **Shortcuts** – Add a plant, see today, or ask the plant doctor
 
 ### 🎨 Beautiful User Experience
 
@@ -62,7 +71,7 @@ Whether you're a plant parent caring for a few favorites or managing a lush indo
 - Provider for state management
 - Hive and hive_flutter for local storage
 - Awesome Notifications for local reminders
-- home_widget for the Android home screen widget
+- home_widget for the Android home screen widgets
 - image_picker, share_plus and file_picker for photos, sharing and backup files
 - flutter_localizations and generated ARB-based l10n
 - Lottie and smooth_page_indicator for onboarding
@@ -153,7 +162,7 @@ flutter build ios --release
 - **State Management**: Provider
 - **Local Storage**: Hive & hive_flutter
 - **Notifications**: Awesome Notifications
-- **Widgets**: home_widget (Android home screen widget)
+- **Widgets**: home_widget (Android home screen widgets)
 - **Localization**: flutter_localizations with ARB-based i18n
 - **UI/UX**:
   - Lottie for animations

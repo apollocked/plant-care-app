@@ -1,10 +1,10 @@
 import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/theme/app_colors.dart';
 import 'package:plant_care_app/core/theme/plant_icons.dart';
 import 'package:plant_care_app/presentation/widgets/countdown.dart';
+import 'package:plant_care_app/presentation/widgets/permission/ringing_plant.dart';
 
 class NotificationPermissionHandler {
   static Future<bool> showPermissionDialog(BuildContext context) async {
@@ -56,22 +56,7 @@ class _PermissionDialog extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Container(
-              width: 96,
-              height: 96,
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: AppColors.foodTone.bg,
-                borderRadius: BorderRadius.circular(28),
-              ),
-              child: ColorFiltered(
-                colorFilter: ColorFilter.mode(
-                  AppColors.foodTone.fg,
-                  BlendMode.srcIn,
-                ),
-                child: const _RingingBell(),
-              ),
-            ),
+            const RingingPlant(),
             const SizedBox(height: 20),
             Text(loc.notifDialogTitle, style: theme.textTheme.headlineMedium),
             const SizedBox(height: 10),
@@ -127,39 +112,6 @@ class _PermissionDialog extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-/// The bell animation, rung three times and then still.
-class _RingingBell extends StatefulWidget {
-  const _RingingBell();
-
-  @override
-  State<_RingingBell> createState() => _RingingBellState();
-}
-
-class _RingingBellState extends State<_RingingBell>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this);
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final bool still = MediaQuery.disableAnimationsOf(context);
-    return Lottie.asset(
-      'assets/animations/icon_bell.json',
-      controller: _c,
-      onLoaded: (LottieComposition composition) {
-        _c.duration = composition.duration;
-        if (!still) _c.repeat(count: 3);
-      },
-      errorBuilder: (_, _, _) => const Icon(PlantIcons.bell, size: 56),
     );
   }
 }

@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/l10n/care_labels.dart';
 import 'package:plant_care_app/core/theme/app_colors.dart';
 import 'package:plant_care_app/core/theme/plant_icons.dart';
 import 'package:plant_care_app/data/model/care.dart';
+import 'package:plant_care_app/data/model/plant_model.dart';
 import 'package:plant_care_app/logic/plant_viewmodel.dart';
+import 'package:plant_care_app/presentation/widgets/motion/all_done_party.dart';
+import 'package:plant_care_app/presentation/widgets/motion/care_scene.dart';
 import 'package:provider/provider.dart';
 
 IconData careIcon(String type) => switch (type) {
@@ -46,29 +48,47 @@ class CareIconBox extends StatelessWidget {
   }
 }
 
-/// Logs care, plays a short animation and offers to take it back.
-Future<void> logCare(BuildContext context, CareItem item) async {
+/// How long a tile or scene takes to show finished care.
+const Duration careSceneTime = Duration(milliseconds: 1700);
+
+/// Logs care, plays a short animation and offers to take it back. A tile that
+/// shows the care on itself passes [scene] false.
+Future<void> logCare(
+  BuildContext context,
+  CareItem item, {
+  bool scene = true,
+}) async {
   final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
   final AppLocalizations loc = AppLocalizations.of(context)!;
+  final PlantViewModel vm = context.read<PlantViewModel>();
   // People who turned animations off on their phone get none.
   final OverlayState? overlay = MediaQuery.disableAnimationsOf(context)
       ? null
       : Overlay.maybeOf(context, rootOverlay: true);
-  final Future<void> Function()? undo = await context
-      .read<PlantViewModel>()
-      .markCareDone(item.plantId, item.type);
+  final bool wasDue = item.isDueOn(DateTime.now());
+  final Future<void> Function()? undo = await vm.markCareDone(
+    item.plantId,
+    item.type,
+  );
   if (undo == null) return;
-  if (overlay != null && overlay.mounted) {
-    late final OverlayEntry entry;
-    entry = OverlayEntry(
-      builder: (_) => _CareBurst(
-        type: item.type,
-        onDone: () => entry
-          ..remove()
-          ..dispose(),
-      ),
+  bool allDone() => !vm.plants.any(
+    (PlantModel p) =>
+        p.careItems.any((CareItem i) => i.isDueOn(DateTime.now())),
+  );
+  final bool party = overlay != null && wasDue && allDone();
+  if (scene) {
+    _show(
+      overlay,
+      (VoidCallback done) => _CareBurst(type: item.type, onDone: done),
     );
-    overlay.insert(entry);
+  }
+  if (party) {
+    Future<void>.delayed(careSceneTime, () {
+      // Undo may have put the job back in the meantime.
+      if (allDone()) {
+        _show(overlay, (VoidCallback done) => AllDoneParty(onDone: done));
+      }
+    });
   }
   final String message = switch (item.type) {
     CareType.water => loc.snackWatered(item.plantName),
@@ -80,15 +100,28 @@ Future<void> logCare(BuildContext context, CareItem item) async {
     ..showSnackBar(
       SnackBar(
         content: Text(message),
-        duration: const Duration(seconds: 4),
+        duration: Duration(seconds: party ? 7 : 4),
         persist: false,
         action: SnackBarAction(label: loc.undo, onPressed: undo),
       ),
     );
 }
 
-/// The care type's icon animation on its own colour, in the middle of the
-/// screen for a second.
+/// Puts an animation above everything until it says it is done.
+void _show(OverlayState? overlay, Widget Function(VoidCallback done) build) {
+  if (overlay == null || !overlay.mounted) return;
+  late final OverlayEntry entry;
+  entry = OverlayEntry(
+    builder: (_) => build(
+      () => entry
+        ..remove()
+        ..dispose(),
+    ),
+  );
+  overlay.insert(entry);
+}
+
+/// The finished job as a small scene in the middle of the screen.
 class _CareBurst extends StatefulWidget {
   const _CareBurst({required this.type, required this.onDone});
   final String type;
@@ -102,7 +135,7 @@ class _CareBurstState extends State<_CareBurst>
     with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1300),
+    duration: careSceneTime,
   )..forward().whenComplete(widget.onDone);
 
   @override
@@ -113,51 +146,39 @@ class _CareBurstState extends State<_CareBurst>
 
   @override
   Widget build(BuildContext context) {
-    final Tone tone = careTone(widget.type);
-    final String file = switch (widget.type) {
-      CareType.water => 'icon_water',
-      CareType.feed => 'icon_feed',
-      _ => 'icon_done',
-    };
     return IgnorePointer(
       child: Center(
-        child: FadeTransition(
+        child: ScaleTransition(
           // In fast, hold, out fast.
-          opacity: TweenSequence<double>(<TweenSequenceItem<double>>[
+          scale: TweenSequence<double>(<TweenSequenceItem<double>>[
             TweenSequenceItem<double>(
-              tween: Tween<double>(begin: 0, end: 1),
-              weight: 12,
+              tween: Tween<double>(
+                begin: 0,
+                end: 1,
+              ).chain(CurveTween(curve: Curves.easeOutBack)),
+              weight: 16,
             ),
             TweenSequenceItem<double>(
               tween: ConstantTween<double>(1),
-              weight: 73,
+              weight: 74,
             ),
             TweenSequenceItem<double>(
-              tween: Tween<double>(begin: 1, end: 0),
-              weight: 15,
+              tween: Tween<double>(
+                begin: 1,
+                end: 0,
+              ).chain(CurveTween(curve: Curves.easeInBack)),
+              weight: 10,
             ),
           ]).animate(_c),
-          child: ScaleTransition(
-            scale: CurvedAnimation(
-              parent: _c,
-              curve: const Interval(0, 0.25, curve: Curves.easeOutBack),
-            ),
-            child: Container(
-              width: 148,
-              height: 148,
-              padding: const EdgeInsets.all(26),
-              decoration: BoxDecoration(
-                color: tone.bg,
-                borderRadius: BorderRadius.circular(40),
-              ),
-              child: ColorFiltered(
-                colorFilter: ColorFilter.mode(tone.fg, BlendMode.srcIn),
-                child: Lottie.asset(
-                  'assets/animations/$file.json',
-                  controller: _c,
-                  errorBuilder: (_, _, _) =>
-                      Icon(careIcon(widget.type), size: 72),
-                ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(48),
+            child: CustomPaint(
+              size: const Size.square(208),
+              painter: CareScenePainter(
+                progress: _c,
+                type: widget.type,
+                tone: careTone(widget.type),
+                ok: AppColors.okTone(Theme.of(context).brightness),
               ),
             ),
           ),

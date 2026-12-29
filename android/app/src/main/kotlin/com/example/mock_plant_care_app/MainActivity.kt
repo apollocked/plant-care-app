@@ -56,6 +56,7 @@ class MainActivity : FlutterActivity() {
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         channel = null
+        onWidgetAdded = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 
@@ -69,15 +70,42 @@ class MainActivity : FlutterActivity() {
         return try {
             val widget = CareWidget.all.first { it.first.simpleName == name }.first
             val manager = AppWidgetManager.getInstance(this)
-            manager.isRequestPinAppWidgetSupported &&
-                manager.requestPinAppWidget(ComponentName(this, widget), null, null)
+            onWidgetAdded = { id ->
+                if (widget == PlantWidget::class.java) {
+                    val choice = Intent(this, PlantChoiceActivity::class.java)
+                        .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
+                    startActivityForResult(choice, CHOICE)
+                } else {
+                    moveTaskToBack(true)
+                }
+            }
+            manager.isRequestPinAppWidgetSupported && manager.requestPinAppWidget(
+                ComponentName(this, widget),
+                null,
+                CareReceiver.added(this),
+            )
         } catch (e: Exception) {
             android.util.Log.e("WidgetInstall", "Error: ${e.message}")
             false
         }
     }
 
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == CHOICE) moveTaskToBack(true)
+    }
+
     companion object {
+        private const val CHOICE = 7301
+
+        /**
+         * Shows the home screen once a widget is on it. Not only to let the user
+         * see it: the Pixel launcher crashes and loses the new widgets when
+         * several wait for it and need more than one new page.
+         */
+        var onWidgetAdded: ((Int) -> Unit)? = null
+            private set
+
         /** Set while the app's own Flutter engine is running. */
         var channel: MethodChannel? = null
             private set

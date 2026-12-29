@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
+import 'package:plant_care_app/core/theme/app_colors.dart';
 import 'package:plant_care_app/data/model/care.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
 import 'package:plant_care_app/data/services/storage_service.dart';
@@ -7,6 +10,7 @@ import 'package:plant_care_app/logic/plant_viewmodel.dart';
 import 'package:plant_care_app/logic/theme_viewmodel.dart';
 import 'package:plant_care_app/presentation/pages/plant_details_page.dart';
 import 'package:plant_care_app/presentation/pages/settings_page.dart';
+import 'package:plant_care_app/presentation/widgets/care/care_visuals.dart';
 import 'package:plant_care_app/presentation/widgets/home/add_plant_fab.dart';
 import 'package:plant_care_app/presentation/widgets/home/empty_state.dart';
 import 'package:plant_care_app/presentation/widgets/home/home_header.dart';
@@ -14,6 +18,8 @@ import 'package:plant_care_app/presentation/widgets/home/home_shortcuts.dart';
 import 'package:plant_care_app/presentation/widgets/home/plant_card.dart';
 import 'package:plant_care_app/presentation/widgets/home/stats_row.dart';
 import 'package:plant_care_app/presentation/widgets/home/urgent_banner.dart';
+import 'package:plant_care_app/presentation/widgets/motion/list_motion.dart';
+import 'package:plant_care_app/presentation/widgets/motion/reveal_route.dart';
 import 'package:plant_care_app/presentation/widgets/onboarding/build_showcase.dart';
 import 'package:provider/provider.dart';
 import 'package:showcaseview/showcaseview.dart';
@@ -35,6 +41,16 @@ class _HomePageState extends State<HomePage>
   late final ShowcaseView _showcaseView;
   late ScrollController _scrollController;
   _Kind _kind = _Kind.water;
+  _Kind _lastKind = _Kind.water;
+
+  /// The tiles as they were last laid out. They keep this order while a tile
+  /// shows its care being logged, and only then move to their new places.
+  List<String> _order = <String>[];
+  Set<String> _due = <String>{};
+  bool _lead = false;
+  Timer? _hold;
+  final GlobalKey _tilesKey = GlobalKey();
+  final Map<String, GlobalKey> _tileKeys = <String, GlobalKey>{};
 
   final GlobalKey _settingsKey = GlobalKey();
   final GlobalKey _statsKey = GlobalKey();
@@ -62,6 +78,7 @@ class _HomePageState extends State<HomePage>
 
   @override
   void dispose() {
+    _hold?.cancel();
     _showcaseView.unregister();
     _fabAnim.dispose();
     _scrollController.dispose();
@@ -92,10 +109,8 @@ class _HomePageState extends State<HomePage>
   /// Shows the tab that has work waiting and scrolls its tiles into view.
   void _scrollToUrgentPlants(List<PlantModel> plants) {
     if (!mounted) return;
-    setState(
-      () => _kind = plants.any((PlantModel p) => p.needsWaterNow)
-          ? _Kind.water
-          : _Kind.feed,
+    _show(
+      plants.any((PlantModel p) => p.needsWaterNow) ? _Kind.water : _Kind.feed,
     );
     final BuildContext? heading = _listHeadingKey.currentContext;
     if (heading != null) {
@@ -105,6 +120,16 @@ class _HomePageState extends State<HomePage>
         curve: Curves.easeInOut,
       );
     }
+  }
+
+  void _show(_Kind kind) {
+    _hold?.cancel();
+    _hold = null;
+    _due = <String>{};
+    setState(() {
+      _lastKind = _kind;
+      _kind = kind;
+    });
   }
 
   /// The job a plant's tile counts down to on the current tab.
@@ -131,19 +156,62 @@ class _HomePageState extends State<HomePage>
           return a.item!.due.compareTo(b.item!.due);
         });
 
-    Widget card(int i, {bool wide = false}) => PlantCard(
-      plant: entries[i].plant,
-      item: entries[i].item,
-      wide: wide,
-      onTap: () => Navigator.push(
-        context,
-        MaterialPageRoute<void>(
-          builder: (_) => PlantDetailsPage(plantId: entries[i].plant.id),
-        ),
-      ),
-    );
+    final Set<String> due = <String>{
+      for (final e in entries)
+        if (e.item?.isDueOn(now) ?? false) e.plant.id,
+    };
+    final Set<String> ids = <String>{for (final e in entries) e.plant.id};
+    if (!MediaQuery.disableAnimationsOf(context) &&
+        _due.intersection(ids).difference(due).isNotEmpty) {
+      _hold?.cancel();
+      _hold = Timer(careSceneTime, () => setState(() => _hold = null));
+    }
+    if (_hold != null &&
+        _order.length == ids.length &&
+        ids.containsAll(_order)) {
+      entries.sort(
+        (a, b) =>
+            _order.indexOf(a.plant.id).compareTo(_order.indexOf(b.plant.id)),
+      );
+    } else {
+      _order = <String>[for (final e in entries) e.plant.id];
+      _lead = due.contains(_order.first);
+    }
+    _due = due;
+    _tileKeys.removeWhere((String id, _) => !ids.contains(id));
 
-    final bool lead = entries.first.item?.isDueOn(now) ?? false;
+    Widget card(int i, {bool wide = false}) {
+      final PlantModel plant = entries[i].plant;
+      final CareItem? item = entries[i].item;
+      return Glide(
+        key: _tileKeys.putIfAbsent(plant.id, GlobalKey.new),
+        area: _tilesKey,
+        child: SpringIn(
+          index: i,
+          child: Builder(
+            builder: (BuildContext tile) => PlantCard(
+              plant: plant,
+              item: item,
+              wide: wide,
+              onTap: () => Navigator.push(
+                context,
+                revealRoute<void>(
+                  tile,
+                  page: (_) => PlantDetailsPage(plantId: plant.id),
+                  color: item == null
+                      ? AppColors.fieldTone(Theme.of(context).brightness).bg
+                      : item.isDueOn(now)
+                      ? careTone(item.type).bg
+                      : AppColors.okTone(Theme.of(context).brightness).bg,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    final bool lead = _lead;
     return <Widget>[
       if (lead) card(0, wide: true),
       for (int i = lead ? 1 : 0; i < entries.length; i += 2)
@@ -239,7 +307,8 @@ class _HomePageState extends State<HomePage>
                         )
                       : _KindTabs(
                           kind: _kind,
-                          onChanged: (_Kind k) => setState(() => _kind = k),
+                          last: _lastKind,
+                          onChanged: _show,
                         ),
                 ),
               ),
@@ -258,9 +327,16 @@ class _HomePageState extends State<HomePage>
               SliverPadding(
                 // The bottom keeps the last tile clear of the add button.
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 110),
-                sliver: SliverList.list(
+                sliver: SliverToBoxAdapter(
                   key: _urgentPlantKey,
-                  children: _tiles(plants),
+                  // One box, so that tiles can slide from row to row.
+                  // shortcut: builds every tile at once, go back to a lazy
+                  // list if people keep hundreds of plants.
+                  child: Column(
+                    key: _tilesKey,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: _tiles(plants),
+                  ),
                 ),
               ),
           ],
@@ -280,9 +356,22 @@ class _HomePageState extends State<HomePage>
 
 /// Watering, Feeding and Other as large words; the chosen one is underlined.
 class _KindTabs extends StatelessWidget {
-  const _KindTabs({required this.kind, required this.onChanged});
+  const _KindTabs({
+    required this.kind,
+    required this.last,
+    required this.onChanged,
+  });
   final _Kind kind;
+
+  /// The tab that was chosen before, which the underline slides from.
+  final _Kind last;
   final ValueChanged<_Kind> onChanged;
+
+  /// The side of [tab]'s underline that faces the other tab in the move.
+  AlignmentDirectional _towards(_Kind tab) =>
+      (tab == kind ? last : kind).index > tab.index
+      ? AlignmentDirectional.bottomEnd
+      : AlignmentDirectional.bottomStart;
 
   @override
   Widget build(BuildContext context) {
@@ -303,26 +392,44 @@ class _KindTabs extends StatelessWidget {
             child: InkWell(
               borderRadius: BorderRadius.circular(8),
               onTap: () => onChanged(e.key),
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                decoration: BoxDecoration(
-                  border: Border(
-                    bottom: BorderSide(
-                      width: 4,
-                      color: e.key == kind
-                          ? theme.colorScheme.onSurface
-                          : Colors.transparent,
+              child: Stack(
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8, bottom: 12),
+                    child: Text(
+                      e.value,
+                      style: theme.textTheme.headlineSmall?.copyWith(
+                        color: e.key == kind
+                            ? theme.colorScheme.onSurface
+                            : theme.colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ),
-                ),
-                child: Text(
-                  e.value,
-                  style: theme.textTheme.headlineSmall?.copyWith(
-                    color: e.key == kind
-                        ? theme.colorScheme.onSurface
-                        : theme.colorScheme.onSurfaceVariant,
+                  // Leaves towards the new tab and arrives from the old one,
+                  // so it reads as one line that slides.
+                  Positioned.fill(
+                    child: Align(
+                      alignment: AlignmentDirectional.bottomStart,
+                      child: TweenAnimationBuilder<double>(
+                        tween: Tween<double>(end: e.key == kind ? 1 : 0),
+                        duration: MediaQuery.disableAnimationsOf(context)
+                            ? Duration.zero
+                            : const Duration(milliseconds: 320),
+                        curve: Curves.easeInOutCubic,
+                        builder: (_, double t, _) => Align(
+                          alignment: _towards(e.key),
+                          child: FractionallySizedBox(
+                            widthFactor: t,
+                            child: Container(
+                              height: 4,
+                              color: theme.colorScheme.onSurface,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
-                ),
+                ],
               ),
             ),
           ),

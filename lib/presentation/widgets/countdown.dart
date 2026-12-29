@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:plant_care_app/core/theme/app_colors.dart';
+import 'package:plant_care_app/presentation/widgets/motion/rolling_number.dart';
 
 /// The pieces every Countdown screen is built from: a heavy numeral, a flat
 /// coloured tile, and a page heading that leads with one number.
@@ -100,7 +101,7 @@ class BigHeader extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          BigNumber(number, size: 104, color: text.headlineSmall?.color),
+          RollingNumber(number, size: 104, color: text.headlineSmall?.color),
           Text(caption, style: text.headlineSmall),
           if (detail != null) ...<Widget>[
             const SizedBox(height: 4),

@@ -91,6 +91,8 @@ class CareData private constructor(context: Context, json: JSONObject, done: Str
         dark = when (json.optString("theme")) {
             "dark" -> true
             "light" -> false
+            // shortcut: when the phone turns dark, widgets follow at their next update;
+            // use night resources if that is ever too late.
             else -> context.resources.configuration.uiMode and
                 Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
         }

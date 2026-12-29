@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:plant_care_app/core/theme/app_colors.dart';
 import 'package:plant_care_app/presentation/widgets/countdown.dart';
+import 'package:plant_care_app/presentation/widgets/motion/rolling_number.dart';
 
 /// One count on the home screen: an icon, a heavy number and what it counts.
 class StatCard extends StatelessWidget {
@@ -31,7 +32,7 @@ class StatCard extends StatelessWidget {
         children: <Widget>[
           Icon(icon, size: 20),
           const SizedBox(height: 6),
-          BigNumber(value, size: 34),
+          RollingNumber(value, size: 34),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: AlignmentDirectional.centerStart,

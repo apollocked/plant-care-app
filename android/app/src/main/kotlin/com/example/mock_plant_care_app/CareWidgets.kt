@@ -11,6 +11,7 @@ import android.content.res.Configuration
 import android.net.Uri
 import android.os.Bundle
 import android.text.format.DateFormat
+import android.view.Gravity
 import android.view.View
 import android.widget.RemoteViews
 import es.antonborri.home_widget.HomeWidgetLaunchIntent
@@ -279,6 +280,7 @@ abstract class ListWidget(private val buttons: Boolean) : CareWidget() {
         if (buttons) {
             views.setViewVisibility(R.id.header, View.GONE)
         } else {
+            views.setInt(R.id.rows, "setGravity", Gravity.TOP)
             views.setTextViewText(R.id.name, text(R.string.w_today))
             views.setTextViewText(R.id.number, data.due.size.toString())
             views.tone(R.id.number, Tone.ALERT, listOf(R.id.number))

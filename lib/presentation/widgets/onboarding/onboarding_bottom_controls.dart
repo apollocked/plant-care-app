@@ -9,9 +9,11 @@ class OnboardingBottomControls extends StatelessWidget {
     super.key,
     required this.isLastPage,
     required this.controller,
+    required this.onLeave,
   });
   final bool isLastPage;
   final PageController controller;
+  final VoidCallback onLeave;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +40,7 @@ class OnboardingBottomControls extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           if (isLastPage)
-            const OnboardingGetStartedButton()
+            OnboardingGetStartedButton(onLeave: onLeave)
           else
             Row(
               children: <Widget>[

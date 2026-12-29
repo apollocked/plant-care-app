@@ -30,7 +30,7 @@ class _DoctorPageState extends State<DoctorPage> {
     final PlantModel? plant = _plantId == null
         ? null
         : vm.getPlantById(_plantId!);
-    // Watering history can explain only the first and third symptoms.
+    // water: whether watering too often could explain the symptom.
     final List<({String name, String cause, String fix, bool water})> symptoms =
         <({String name, String cause, String fix, bool water})>[
           (

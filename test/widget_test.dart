@@ -145,10 +145,12 @@ void main() {
     });
 
     test('all contains supported locales', () {
-      expect(L10n.all, hasLength(3));
+      expect(L10n.all, hasLength(5));
       expect(L10n.all, contains(const Locale('en')));
       expect(L10n.all, contains(const Locale('ar')));
       expect(L10n.all, contains(const Locale('ku')));
+      expect(L10n.all, contains(const Locale('es')));
+      expect(L10n.all, contains(const Locale('pt')));
     });
   });
 

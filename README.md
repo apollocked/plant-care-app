@@ -11,6 +11,12 @@ Whether you're a plant parent caring for a few favorites or managing a lush indo
 - **Plant Collection Dashboard** – Add and organize your plants with customizable details (name, species, watering intervals, feeding schedules)
 - **Individual Care Profiles** – Set custom reminder times and notification preferences for each plant
 - **Real-time Health Tracking** – Monitor plant status at a glance with live health indicators
+- **Plant Library** – Pick one of 20 common plants to fill in the schedule, light needs and pet safety
+- **More Care Tasks** – Misting, rotating, wiping, repotting and your own custom tasks
+- **Care History** – A calendar of every logged care action, including how late it was
+- **Growth Photos** – Compare old and new photos of a plant with a slider
+- **Plant Doctor** – Offline guidance for common problems, with a warning when the history shows overwatering
+- **Holiday Sheet** – A list of care for the days you are away, ready to share with a friend
 
 ### 📊 Intelligent Dashboard
 
@@ -22,7 +28,7 @@ Whether you're a plant parent caring for a few favorites or managing a lush indo
 
 ### 🔔 Smart Notifications
 
-- **Local Push Reminders** – Timely watering and feeding notifications (no cloud required)
+- **Local Push Reminders** – Sent only on days care is due, with everything due at the same time in one notification (no cloud required)
 - **Action-Based Notifications** – Directly water or feed plants from notification actions
 - **Permission-Aware Setup** – Guided permission prompting for seamless notification setup
 
@@ -45,6 +51,7 @@ Whether you're a plant parent caring for a few favorites or managing a lush indo
 
 ### 💾 Privacy-First & Offline
 
+- **Backup and Restore** – One file with plants, history and photos to move to a new phone
 - **Offline Persistence** – All plant data stored locally on your device with Hive
 - **No Cloud Required** – Your plant data never leaves your device
 - **Full Privacy Control** – See our comprehensive privacy policy in-app
@@ -56,6 +63,7 @@ Whether you're a plant parent caring for a few favorites or managing a lush indo
 - Hive and hive_flutter for local storage
 - Awesome Notifications for local reminders
 - home_widget for Android/iOS home screen widgets
+- image_picker, share_plus and file_picker for photos, sharing and backup files
 - flutter_localizations and generated ARB-based l10n
 - Lottie and smooth_page_indicator for onboarding
 - showcaseview for the guided app tour

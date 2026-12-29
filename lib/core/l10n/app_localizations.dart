@@ -803,7 +803,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationsActive.
   ///
   /// In en, this message translates to:
-  /// **'Daily notifications are active'**
+  /// **'Reminders come only on days care is due'**
   String get notificationsActive;
 
   /// No description provided for @tapToEnableNotifications.
@@ -1073,7 +1073,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyPolicyLastUpdated.
   ///
   /// In en, this message translates to:
-  /// **'Last updated: May 2026'**
+  /// **'Last updated: December 2026'**
   String get privacyPolicyLastUpdated;
 
   /// No description provided for @settingsAppearance.
@@ -1145,7 +1145,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacySection1Body.
   ///
   /// In en, this message translates to:
-  /// **'Plant Care does not collect, store, or transmit any personal data to external servers. All information you provide — including plant names, species, care schedules, and reminder preferences — is stored exclusively on your device using local storage (Hive).\n\nWe do not use analytics SDKs, crash reporting tools, or any third-party services that collect personally identifiable information.'**
+  /// **'Plant Care does not collect, store, or transmit any personal data to external servers. All information you provide — including plant names, species, care schedules, reminder preferences, care history and photos — is stored exclusively on your device using local storage (Hive).\n\nWe do not use analytics SDKs, crash reporting tools, or any third-party services that collect personally identifiable information.'**
   String get privacySection1Body;
 
   /// No description provided for @privacySection2Title.
@@ -1169,7 +1169,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacySection3Body.
   ///
   /// In en, this message translates to:
-  /// **'Your data is stored locally using Hive, a lightweight and encrypted local database. Since no data leaves your device, there is no risk of data breach from our side.\n\nIf you uninstall the app, all stored data is permanently deleted.'**
+  /// **'Your data is stored locally using Hive, a lightweight local database, and photos are kept in the app\'s private storage. We never receive your data. It leaves your device only if you share a backup file or a holiday sheet yourself. A backup file contains your plants and photos and is not encrypted, so share it only with places you trust. Because we hold none of your data, there is no risk of data breach from our side.\n\nIf you uninstall the app, all stored data is permanently deleted.'**
   String get privacySection3Body;
 
   /// No description provided for @privacySection4Title.
@@ -1181,7 +1181,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacySection4Body.
   ///
   /// In en, this message translates to:
-  /// **'This app does not integrate any third-party analytics, advertising, or tracking services. The app uses the following packages solely for local functionality:\n  • Hive — local database\n  • Awesome Notifications — local notification scheduling\n  • Provider — in-app state management\n\nNone of these packages transmit your data externally.'**
+  /// **'This app does not integrate any third-party analytics, advertising, or tracking services. The app uses the following packages solely for local functionality:\n  • Hive — local database\n  • Awesome Notifications — local notification scheduling\n  • Provider — in-app state management\n  • Image Picker — adding photos you choose or take\n  • Share Plus — sharing files and lists when you ask\n  • File Picker — opening a backup file you choose\n\nNone of these packages transmit your data externally.'**
   String get privacySection4Body;
 
   /// No description provided for @privacySection5Title.
@@ -1219,6 +1219,546 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'If you have any questions about this privacy policy, please contact us at:\nmahamadbarznji712@gmail.com'**
   String get privacySection7Body;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get tomorrow;
+
+  /// No description provided for @todayDueNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Due now'**
+  String get todayDueNow;
+
+  /// No description provided for @todayComingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get todayComingUp;
+
+  /// No description provided for @todayAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All done for today'**
+  String get todayAllDone;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @careLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'✅ {label}'**
+  String careLogged(String label);
+
+  /// No description provided for @notifCareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{A plant needs} other{{count} plants need}} care today'**
+  String notifCareTitle(int count);
+
+  /// No description provided for @tabHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'📅 History'**
+  String get tabHistory;
+
+  /// No description provided for @tabPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'📷 Photos'**
+  String get tabPhotos;
+
+  /// No description provided for @historyWatered.
+  ///
+  /// In en, this message translates to:
+  /// **'Watered'**
+  String get historyWatered;
+
+  /// No description provided for @historyFed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fed'**
+  String get historyFed;
+
+  /// No description provided for @historyLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get historyLate;
+
+  /// No description provided for @historyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No care logged on this day'**
+  String get historyNone;
+
+  /// No description provided for @historyDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due: {label}'**
+  String historyDue(String label);
+
+  /// No description provided for @historyDaysLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} {n, plural, one{day} other{days}} late'**
+  String historyDaysLate(int n);
+
+  /// No description provided for @historyStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Your history starts with the next care you log.'**
+  String get historyStart;
+
+  /// No description provided for @addPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get addPhoto;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get takePhoto;
+
+  /// No description provided for @chooseFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get chooseFromGallery;
+
+  /// No description provided for @photosEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch it grow'**
+  String get photosEmptyTitle;
+
+  /// No description provided for @photosEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo now and another in a few weeks, then slide to compare them.'**
+  String get photosEmptyBody;
+
+  /// No description provided for @photosCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare photos'**
+  String get photosCompare;
+
+  /// No description provided for @deletePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete photo'**
+  String get deletePhoto;
+
+  /// No description provided for @deletePhotoConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this photo? This cannot be undone.'**
+  String get deletePhotoConfirm;
+
+  /// No description provided for @photoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo could not be added. Check camera and photo access in your phone settings.'**
+  String get photoFailed;
+
+  /// No description provided for @chooseFromLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a common plant'**
+  String get chooseFromLibrary;
+
+  /// No description provided for @libraryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fills in the care schedule for you'**
+  String get libraryHint;
+
+  /// No description provided for @searchPlants.
+  ///
+  /// In en, this message translates to:
+  /// **'Search plants'**
+  String get searchPlants;
+
+  /// No description provided for @libraryNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No match. You can still type any name and set the schedule yourself.'**
+  String get libraryNoMatch;
+
+  /// No description provided for @lightLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low to bright light'**
+  String get lightLow;
+
+  /// No description provided for @lightMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium, indirect light'**
+  String get lightMedium;
+
+  /// No description provided for @lightBright.
+  ///
+  /// In en, this message translates to:
+  /// **'Bright, indirect light'**
+  String get lightBright;
+
+  /// No description provided for @lightSun.
+  ///
+  /// In en, this message translates to:
+  /// **'Bright light with some sun'**
+  String get lightSun;
+
+  /// No description provided for @petsToxic.
+  ///
+  /// In en, this message translates to:
+  /// **'Toxic to cats and dogs'**
+  String get petsToxic;
+
+  /// No description provided for @petsSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe for cats and dogs'**
+  String get petsSafe;
+
+  /// No description provided for @careTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'🧺 More care tasks'**
+  String get careTasks;
+
+  /// No description provided for @taskMist.
+  ///
+  /// In en, this message translates to:
+  /// **'Mist leaves'**
+  String get taskMist;
+
+  /// No description provided for @taskRotate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate the pot'**
+  String get taskRotate;
+
+  /// No description provided for @taskWipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Wipe leaves'**
+  String get taskWipe;
+
+  /// No description provided for @taskRepot.
+  ///
+  /// In en, this message translates to:
+  /// **'Repot'**
+  String get taskRepot;
+
+  /// No description provided for @taskAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your own task'**
+  String get taskAdd;
+
+  /// No description provided for @taskNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Task name'**
+  String get taskNameLabel;
+
+  /// No description provided for @taskEvery.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat every'**
+  String get taskEvery;
+
+  /// No description provided for @taskOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get taskOff;
+
+  /// No description provided for @scheduleEveryNMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {n} {n, plural, one{month} other{months}}'**
+  String scheduleEveryNMonths(int n);
+
+  /// No description provided for @plantDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant doctor'**
+  String get plantDoctor;
+
+  /// No description provided for @doctorPickPlant.
+  ///
+  /// In en, this message translates to:
+  /// **'Which plant?'**
+  String get doctorPickPlant;
+
+  /// No description provided for @doctorWhatSee.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you see?'**
+  String get doctorWhatSee;
+
+  /// No description provided for @doctorYellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow leaves'**
+  String get doctorYellow;
+
+  /// No description provided for @doctorYellowCause.
+  ///
+  /// In en, this message translates to:
+  /// **'Too much water is the usual cause'**
+  String get doctorYellowCause;
+
+  /// No description provided for @doctorYellowFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the top 3 cm of soil dry out before you water again, and make sure the pot can drain. One old lower leaf turning yellow is normal.'**
+  String get doctorYellowFix;
+
+  /// No description provided for @doctorBrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Brown tips'**
+  String get doctorBrown;
+
+  /// No description provided for @doctorBrownCause.
+  ///
+  /// In en, this message translates to:
+  /// **'Often dry air or a build-up of salts'**
+  String get doctorBrownCause;
+
+  /// No description provided for @doctorBrownFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it away from heaters and air conditioning. Pour plain water through the soil to rinse it, and feed a little less.'**
+  String get doctorBrownFix;
+
+  /// No description provided for @doctorDroop.
+  ///
+  /// In en, this message translates to:
+  /// **'Drooping'**
+  String get doctorDroop;
+
+  /// No description provided for @doctorDroopCause.
+  ///
+  /// In en, this message translates to:
+  /// **'Too dry or too wet'**
+  String get doctorDroopCause;
+
+  /// No description provided for @doctorDroopFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Feel the soil. If it is dry, water well. If it is soggy, let it dry and check for soft, brown roots.'**
+  String get doctorDroopFix;
+
+  /// No description provided for @doctorFlies.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiny flies'**
+  String get doctorFlies;
+
+  /// No description provided for @doctorFliesCause.
+  ///
+  /// In en, this message translates to:
+  /// **'Probably fungus gnats'**
+  String get doctorFliesCause;
+
+  /// No description provided for @doctorFliesFix.
+  ///
+  /// In en, this message translates to:
+  /// **'They breed in wet soil. Let the top of the soil dry fully, and use sticky traps for the adults.'**
+  String get doctorFliesFix;
+
+  /// No description provided for @doctorLeggy.
+  ///
+  /// In en, this message translates to:
+  /// **'Long, pale stems'**
+  String get doctorLeggy;
+
+  /// No description provided for @doctorLeggyCause.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough light'**
+  String get doctorLeggyCause;
+
+  /// No description provided for @doctorLeggyFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Move it closer to a window over a few days, and turn the pot every week or two.'**
+  String get doctorLeggyFix;
+
+  /// No description provided for @doctorPests.
+  ///
+  /// In en, this message translates to:
+  /// **'Webs or sticky spots'**
+  String get doctorPests;
+
+  /// No description provided for @doctorPestsCause.
+  ///
+  /// In en, this message translates to:
+  /// **'Likely spider mites, scale or mealybugs'**
+  String get doctorPestsCause;
+
+  /// No description provided for @doctorPestsFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it away from other plants. Wipe the leaves, then use insecticidal soap every week until the pests are gone.'**
+  String get doctorPestsFix;
+
+  /// No description provided for @doctorHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'From your care history'**
+  String get doctorHistoryTitle;
+
+  /// No description provided for @doctorOverwatered.
+  ///
+  /// In en, this message translates to:
+  /// **'Watered {count} times in the last {days} days. This plant usually needs water about every {suggested} days.'**
+  String doctorOverwatered(int count, int days, int suggested);
+
+  /// No description provided for @doctorChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change to every {n} days'**
+  String doctorChange(int n);
+
+  /// No description provided for @doctorDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'General guidance. Plants, homes and seasons differ.'**
+  String get doctorDisclaimer;
+
+  /// No description provided for @holidaySheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Holiday sheet'**
+  String get holidaySheet;
+
+  /// No description provided for @holidayDates.
+  ///
+  /// In en, this message translates to:
+  /// **'When are you away?'**
+  String get holidayDates;
+
+  /// No description provided for @holidayVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 visit} other{{n} visits}} needed'**
+  String holidayVisits(int n);
+
+  /// No description provided for @holidayNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No visits needed on these dates'**
+  String get holidayNone;
+
+  /// No description provided for @holidayAssume.
+  ///
+  /// In en, this message translates to:
+  /// **'If you finish all care that is due before you leave'**
+  String get holidayAssume;
+
+  /// No description provided for @holidayShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the sheet'**
+  String get holidayShare;
+
+  /// No description provided for @holidayMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'🌿 Plant care while I am away ({dates})'**
+  String holidayMessage(String dates);
+
+  /// No description provided for @backup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backup;
+
+  /// No description provided for @backupDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Save plants, history and photos to one file. Open it on a new phone to bring everything back.'**
+  String get backupDesc;
+
+  /// No description provided for @backupSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a backup'**
+  String get backupSave;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from a file'**
+  String get backupRestore;
+
+  /// No description provided for @backupLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup: {date}'**
+  String backupLast(String date);
+
+  /// No description provided for @backupNever.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup yet'**
+  String get backupNever;
+
+  /// No description provided for @backupConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace your garden?'**
+  String get backupConfirmTitle;
+
+  /// No description provided for @backupConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup from {date} has {count} {count, plural, one{plant} other{plants}}. It replaces all plants, history and photos in the app now.'**
+  String backupConfirmBody(String date, int count);
+
+  /// No description provided for @backupReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get backupReplace;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Your garden is back 🌿'**
+  String get backupRestored;
+
+  /// No description provided for @backupInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a PlantCare backup, or it is damaged. Nothing was changed.'**
+  String get backupInvalid;
+
+  /// No description provided for @backupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup did not finish. Please try again.'**
+  String get backupFailed;
 }
 
 class _AppLocalizationsDelegate

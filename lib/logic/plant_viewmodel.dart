@@ -1,6 +1,7 @@
-// ignore_for_file: use_build_context_synchronously
+import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:plant_care_app/data/model/care.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
 import 'package:plant_care_app/data/services/notification_service.dart';
 import 'package:plant_care_app/data/services/storage_service.dart';
@@ -11,123 +12,136 @@ class PlantViewModel extends ChangeNotifier {
   final StorageService _storageService;
   final NotificationService _notificationService;
   final List<PlantModel> _plants = <PlantModel>[];
+  Future<void> _synced = Future<void>.value();
 
   StorageService get storageService => _storageService;
   NotificationService get notificationService => _notificationService;
   List<PlantModel> get plants => List<PlantModel>.unmodifiable(_plants);
 
-  Future<void> loadPlants() async {
+  /// Completes when reminders and the home screen widget match the plants.
+  Future<void> get synced => _synced;
+
+  Future<void> loadPlants({bool dismissShown = true}) async {
     _plants
       ..clear()
       ..addAll(_storageService.getPlants());
-
-    await WidgetManager.updateHomeScreenWidget(_plants);
-    notifyListeners();
+    _changed(dismissShown: dismissShown);
   }
 
   PlantModel? getPlantById(String id) {
-    try {
-      return _plants.firstWhere((PlantModel p) => p.id == id);
-    } catch (_) {
-      return null;
+    for (final PlantModel p in _plants) {
+      if (p.id == id) return p;
     }
+    return null;
   }
 
-  Future<void> addPlant(PlantModel plant, BuildContext context) async {
-    _plants.add(plant);
+  Future<void> addPlant(PlantModel plant) async {
     await _storageService.savePlant(plant);
-    await _reschedulePlant(plant, context);
-
-    await WidgetManager.updateHomeScreenWidget(_plants);
-    notifyListeners();
+    _plants.add(plant);
+    _changed();
   }
 
-  Future<void> updatePlant(PlantModel plant, BuildContext context) async {
+  Future<void> updatePlant(PlantModel plant) async {
     final int index = _plants.indexWhere((PlantModel p) => p.id == plant.id);
     if (index == -1) {
       return;
     }
     _plants[index] = plant;
     await _storageService.savePlant(plant);
-    await _reschedulePlant(plant, context);
-
-    await WidgetManager.updateHomeScreenWidget(_plants);
-    notifyListeners();
+    _changed();
   }
 
   Future<void> deletePlant(String plantId) async {
-    _plants.removeWhere((PlantModel p) => p.id == plantId);
-    await _storageService.deletePlant(plantId);
-    await _notificationService.cancelPlantReminders(plantId);
-
-    await WidgetManager.updateHomeScreenWidget(_plants);
-    notifyListeners();
+    final PlantModel? removed = await deletePlantWithUndo(plantId);
+    if (removed != null) await confirmDeletePlant(removed);
   }
 
-  /// Removes the plant from the in-memory list and storage without cancelling
-  /// reminders. Returns the removed [PlantModel] so callers can undo.
+  /// Removes the plant but keeps its photo files, so callers can put the
+  /// returned plant back with [undoDeletePlant] or finish with
+  /// [confirmDeletePlant].
   Future<PlantModel?> deletePlantWithUndo(String plantId) async {
-    final int index = _plants.indexWhere((PlantModel p) => p.id == plantId);
-    if (index == -1) return null;
-    final PlantModel removed = _plants.removeAt(index);
-    await _storageService.removePlantData(plantId);
-    notifyListeners();
+    final PlantModel? removed = getPlantById(plantId);
+    if (removed == null) return null;
+    _plants.remove(removed);
+    await _storageService.deletePlant(plantId);
+    _changed();
     return removed;
   }
 
-  /// Re-inserts a plant that was previously removed via [deletePlantWithUndo].
-  Future<void> undoDeletePlant(
-    PlantModel plant,
-    BuildContext context,
-  ) async {
-    _plants.add(plant);
-    await _storageService.savePlant(plant);
-    await _reschedulePlant(plant, context);
-    await WidgetManager.updateHomeScreenWidget(_plants);
-    notifyListeners();
-  }
+  Future<void> undoDeletePlant(PlantModel plant) => addPlant(plant);
 
-  /// Cancels notifications for a plant that was deleted without undo.
-  Future<void> confirmDeletePlant(String plantId) async {
-    await _notificationService.cancelPlantReminders(plantId);
-  }
+  Future<void> confirmDeletePlant(PlantModel plant) =>
+      _storageService.deletePhotos(plant.photos);
 
-  Future<void> markPlantWatered(String plantId, BuildContext context) async {
+  /// Logs care done now. Returns a function that takes it back, or null if the
+  /// plant or task no longer exists.
+  Future<Future<void> Function()?> markCareDone(
+    String plantId,
+    String type, {
+    bool dismissShown = true,
+  }) async {
     final PlantModel? plant = getPlantById(plantId);
-    if (plant == null) {
-      return;
-    }
-    plant.lastWateredAt = DateTime.now();
-    await _storageService.savePlant(plant);
-    await _reschedulePlant(plant, context);
+    final CareItem? item = plant?.careItems
+        .where((CareItem i) => i.type == type)
+        .firstOrNull;
+    if (plant == null || item == null) return null;
 
-    await WidgetManager.updateHomeScreenWidget(_plants);
-    notifyListeners();
+    final DateTime now = DateTime.now();
+    CareEntry? entry;
+    // A second tap on the same day is the same care, not a new one.
+    if (!plant.log.any(
+      (CareEntry e) => e.type == type && isSameDay(e.at, now),
+    )) {
+      entry = CareEntry(
+        type: type,
+        at: now,
+        name: item.name,
+        daysLate: max(0, daysBetween(item.due, now)),
+      );
+      plant.log.add(entry);
+    }
+    plant.setLastDone(type, now);
+    await _storageService.savePlant(plant);
+    _changed(dismissShown: dismissShown);
+
+    return () async {
+      final PlantModel? current = getPlantById(plantId);
+      if (current == null) return;
+      current.log.remove(entry);
+      current.setLastDone(type, item.last);
+      await updatePlant(current);
+    };
   }
 
-  Future<void> markPlantFed(String plantId, BuildContext context) async {
+  Future<void> addPhoto(String plantId, String sourcePath) async {
+    final String file = await _storageService.importPhoto(sourcePath);
     final PlantModel? plant = getPlantById(plantId);
-    if (plant == null) {
-      return;
-    }
-    plant.lastFedAt = DateTime.now();
-    await _storageService.savePlant(plant);
-    await _reschedulePlant(plant, context);
+    if (plant == null) return;
+    plant.photos.add(PlantPhoto(file: file, takenAt: DateTime.now()));
+    await updatePlant(plant);
+  }
 
-    await WidgetManager.updateHomeScreenWidget(_plants);
+  Future<void> deletePhoto(String plantId, PlantPhoto photo) async {
+    final PlantModel? plant = getPlantById(plantId);
+    if (plant == null) return;
+    plant.photos.remove(photo);
+    await updatePlant(plant);
+    await _storageService.deletePhotos(<PlantPhoto>[photo]);
+  }
+
+  /// Shows the change, then brings reminders and the widget up to date.
+  void _changed({bool dismissShown = true}) {
     notifyListeners();
+    _synced = Future.wait(<Future<void>>[
+      _notificationService.reschedule(
+        _plants,
+        _storageService.getLanguage() ?? 'en',
+        dismissShown: dismissShown,
+      ),
+      WidgetManager.updateHomeScreenWidget(_plants),
+    ]);
   }
 
-  Future<void> _reschedulePlant(PlantModel plant, BuildContext context) async {
-    try {
-      await _notificationService.cancelPlantReminders(plant.id);
-      if (!plant.remindersEnabled) {
-        return;
-      }
-      await _notificationService.scheduleDailyWaterReminder(plant, context);
-      await _notificationService.scheduleDailyFeedReminder(plant, context);
-    } catch (e) {
-      debugPrint('Failed to reschedule plant reminders: $e');
-    }
-  }
+  /// Rewrites pending reminders, for example in a newly chosen language.
+  void refreshReminders() => _changed();
 }

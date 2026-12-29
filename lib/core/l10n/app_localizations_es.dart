@@ -443,7 +443,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pushReminders => 'Recordatorios Push';
 
   @override
-  String get notificationsActive => 'Notificaciones diarias activas';
+  String get notificationsActive =>
+      'Los recordatorios llegan solo los días que toca cuidado';
 
   @override
   String get tapToEnableNotifications => 'Toca para activar notificaciones';
@@ -601,7 +602,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get privacyPolicyTitle => 'Política de Privacidad';
 
   @override
-  String get privacyPolicyLastUpdated => 'Última actualización: mayo 2026';
+  String get privacyPolicyLastUpdated => 'Última actualización: diciembre 2026';
 
   @override
   String get settingsAppearance => 'Apariencia';
@@ -639,7 +640,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get privacySection1Body =>
-      'Plant Care no recopila, almacena ni transmite ningún dato personal a servidores externos. Toda la información que proporcionas —incluyendo nombres de plantas, especies, horarios de cuidado y preferencias de recordatorios— se almacena exclusivamente en tu dispositivo usando almacenamiento local (Hive).\n\nNo utilizamos SDKs de análisis, herramientas de reporte de fallos ni ningún servicio de terceros que recopile información personal identificable.';
+      'Plant Care no recopila, almacena ni transmite ningún dato personal a servidores externos. Toda la información que proporcionas —incluyendo nombres de plantas, especies, horarios de cuidado preferencias de recordatorios, historial de cuidados y fotos— se almacena exclusivamente en tu dispositivo usando almacenamiento local (Hive).\n\nNo utilizamos SDKs de análisis, herramientas de reporte de fallos ni ningún servicio de terceros que recopile información personal identificable.';
 
   @override
   String get privacySection2Title => '2. Notificaciones';
@@ -653,14 +654,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get privacySection3Body =>
-      'Tus datos se almacenan localmente usando Hive, una base de datos local ligera y encriptada. Como ningún dato sale de tu dispositivo, no hay riesgo de filtración de datos por nuestra parte.\n\nSi desinstalas la app, todos los datos almacenados se eliminan permanentemente.';
+      'Tus datos se almacenan localmente usando Hive, una base de datos local ligera, y las fotos se guardan en el almacenamiento privado de la app. Nunca recibimos tus datos. Solo salen de tu dispositivo si tú compartes un archivo de copia de seguridad o una hoja de vacaciones. El archivo de copia contiene tus plantas y fotos y no está cifrado, así que compártelo solo con lugares de confianza. Como no tenemos ninguno de tus datos, no hay riesgo de filtración de datos por nuestra parte.\n\nSi desinstalas la app, todos los datos almacenados se eliminan permanentemente.';
 
   @override
   String get privacySection4Title => '4. Servicios de Terceros';
 
   @override
   String get privacySection4Body =>
-      'Esta app no integra servicios de análisis, publicidad o seguimiento de terceros. La app utiliza los siguientes paquetes únicamente para funcionalidad local:\n  • Hive — base de datos local\n  • Awesome Notifications — programación local de notificaciones\n  • Provider — gestión de estado en la app\n\nNinguno de estos paquetes transmite tus datos externamente.';
+      'Esta app no integra servicios de análisis, publicidad o seguimiento de terceros. La app utiliza los siguientes paquetes únicamente para funcionalidad local:\n  • Hive — base de datos local\n  • Awesome Notifications — programación local de notificaciones\n  • Provider — gestión de estado en la app\n  • Image Picker — añadir las fotos que eliges o tomas\n  • Share Plus — compartir archivos y listas cuando lo pides\n  • File Picker — abrir el archivo de copia que eliges\n\nNinguno de estos paquetes transmite tus datos externamente.';
 
   @override
   String get privacySection5Title => '5. Privacidad de Menores';
@@ -682,4 +683,340 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get privacySection7Body =>
       'Si tienes alguna pregunta sobre esta política de privacidad, contáctanos en:\nmahamadbarznji712@gmail.com';
+
+  @override
+  String get today => 'Hoy';
+
+  @override
+  String get tomorrow => 'Mañana';
+
+  @override
+  String get todayDueNow => 'Pendiente ahora';
+
+  @override
+  String get todayComingUp => 'Próximamente';
+
+  @override
+  String get todayAllDone => 'Todo listo por hoy';
+
+  @override
+  String get done => 'Hecho';
+
+  @override
+  String careLogged(String label) {
+    return '✅ $label';
+  }
+
+  @override
+  String notifCareTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plantas necesitan',
+      one: 'Una planta necesita',
+    );
+    return '$_temp0 cuidados hoy';
+  }
+
+  @override
+  String get tabHistory => '📅 Historial';
+
+  @override
+  String get tabPhotos => '📷 Fotos';
+
+  @override
+  String get historyWatered => 'Riegos';
+
+  @override
+  String get historyFed => 'Abonos';
+
+  @override
+  String get historyLate => 'Tarde';
+
+  @override
+  String get historyNone => 'Sin cuidados registrados este día';
+
+  @override
+  String historyDue(String label) {
+    return 'Pendiente: $label';
+  }
+
+  @override
+  String historyDaysLate(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'días',
+      one: 'día',
+    );
+    return '$n $_temp0 tarde';
+  }
+
+  @override
+  String get historyStart =>
+      'Tu historial empieza con el próximo cuidado que registres.';
+
+  @override
+  String get addPhoto => 'Añadir una foto';
+
+  @override
+  String get takePhoto => 'Tomar una foto';
+
+  @override
+  String get chooseFromGallery => 'Elegir de la galería';
+
+  @override
+  String get photosEmptyTitle => 'Mira cómo crece';
+
+  @override
+  String get photosEmptyBody =>
+      'Añade una foto ahora y otra en unas semanas; luego desliza para compararlas.';
+
+  @override
+  String get photosCompare => 'Comparar fotos';
+
+  @override
+  String get deletePhoto => 'Eliminar foto';
+
+  @override
+  String get deletePhotoConfirm => '¿Eliminar esta foto? No se puede deshacer.';
+
+  @override
+  String get photoFailed =>
+      'No se pudo añadir la foto. Revisa el acceso a la cámara y las fotos en los ajustes del teléfono.';
+
+  @override
+  String get chooseFromLibrary => 'Elige una planta común';
+
+  @override
+  String get libraryHint => 'Completa el calendario de cuidados por ti';
+
+  @override
+  String get searchPlants => 'Buscar plantas';
+
+  @override
+  String get libraryNoMatch =>
+      'Sin resultados. Puedes escribir cualquier nombre y ajustar el calendario tú mismo.';
+
+  @override
+  String get lightLow => 'Luz baja a brillante';
+
+  @override
+  String get lightMedium => 'Luz media indirecta';
+
+  @override
+  String get lightBright => 'Luz brillante indirecta';
+
+  @override
+  String get lightSun => 'Luz brillante con algo de sol';
+
+  @override
+  String get petsToxic => 'Tóxica para gatos y perros';
+
+  @override
+  String get petsSafe => 'Segura para gatos y perros';
+
+  @override
+  String get careTasks => '🧺 Más tareas de cuidado';
+
+  @override
+  String get taskMist => 'Rociar las hojas';
+
+  @override
+  String get taskRotate => 'Girar la maceta';
+
+  @override
+  String get taskWipe => 'Limpiar las hojas';
+
+  @override
+  String get taskRepot => 'Trasplantar';
+
+  @override
+  String get taskAdd => 'Añade tu propia tarea';
+
+  @override
+  String get taskNameLabel => 'Nombre de la tarea';
+
+  @override
+  String get taskEvery => 'Repetir cada';
+
+  @override
+  String get taskOff => 'Desactivada';
+
+  @override
+  String scheduleEveryNMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'meses',
+      one: 'mes',
+    );
+    return 'Cada $n $_temp0';
+  }
+
+  @override
+  String get plantDoctor => 'Doctor de plantas';
+
+  @override
+  String get doctorPickPlant => '¿Qué planta?';
+
+  @override
+  String get doctorWhatSee => '¿Qué ves?';
+
+  @override
+  String get doctorYellow => 'Hojas amarillas';
+
+  @override
+  String get doctorYellowCause => 'El exceso de agua suele ser la causa';
+
+  @override
+  String get doctorYellowFix =>
+      'Deja secar los 3 cm superiores de tierra antes de volver a regar y comprueba que la maceta drene. Que amarillee una hoja vieja de abajo es normal.';
+
+  @override
+  String get doctorBrown => 'Puntas marrones';
+
+  @override
+  String get doctorBrownCause => 'A menudo aire seco o acumulación de sales';
+
+  @override
+  String get doctorBrownFix =>
+      'Aléjala de la calefacción y del aire acondicionado. Vierte agua sola por la tierra para lavarla y abona un poco menos.';
+
+  @override
+  String get doctorDroop => 'Hojas caídas';
+
+  @override
+  String get doctorDroopCause => 'Demasiado seca o demasiado húmeda';
+
+  @override
+  String get doctorDroopFix =>
+      'Toca la tierra. Si está seca, riega bien. Si está empapada, déjala secar y busca raíces blandas y marrones.';
+
+  @override
+  String get doctorFlies => 'Mosquitas';
+
+  @override
+  String get doctorFliesCause => 'Probablemente mosca del sustrato';
+
+  @override
+  String get doctorFliesFix =>
+      'Se crían en tierra húmeda. Deja secar del todo la superficie y usa trampas adhesivas para los adultos.';
+
+  @override
+  String get doctorLeggy => 'Tallos largos y pálidos';
+
+  @override
+  String get doctorLeggyCause => 'Falta de luz';
+
+  @override
+  String get doctorLeggyFix =>
+      'Acércala a una ventana poco a poco durante unos días y gira la maceta cada una o dos semanas.';
+
+  @override
+  String get doctorPests => 'Telarañas o zonas pegajosas';
+
+  @override
+  String get doctorPestsCause => 'Posible araña roja, cochinilla o pulgón';
+
+  @override
+  String get doctorPestsFix =>
+      'Aíslala de otras plantas. Limpia las hojas y aplica jabón insecticida cada semana hasta que desaparezcan.';
+
+  @override
+  String get doctorHistoryTitle => 'De tu historial de cuidados';
+
+  @override
+  String doctorOverwatered(int count, int days, int suggested) {
+    return 'Regada $count veces en los últimos $days días. Esta planta suele necesitar agua cada $suggested días.';
+  }
+
+  @override
+  String doctorChange(int n) {
+    return 'Cambiar a cada $n días';
+  }
+
+  @override
+  String get doctorDisclaimer =>
+      'Orientación general. Las plantas, los hogares y las estaciones varían.';
+
+  @override
+  String get holidaySheet => 'Hoja de vacaciones';
+
+  @override
+  String get holidayDates => '¿Cuándo estarás fuera?';
+
+  @override
+  String holidayVisits(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n visitas necesarias',
+      one: '1 visita necesaria',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get holidayNone => 'No hacen falta visitas en estas fechas';
+
+  @override
+  String get holidayAssume =>
+      'Si terminas todos los cuidados pendientes antes de irte';
+
+  @override
+  String get holidayShare => 'Compartir la hoja';
+
+  @override
+  String holidayMessage(String dates) {
+    return '🌿 Cuidado de las plantas mientras no estoy ($dates)';
+  }
+
+  @override
+  String get backup => 'Copia de seguridad';
+
+  @override
+  String get backupDesc =>
+      'Guarda plantas, historial y fotos en un archivo. Ábrelo en un teléfono nuevo para recuperarlo todo.';
+
+  @override
+  String get backupSave => 'Guardar una copia';
+
+  @override
+  String get backupRestore => 'Restaurar desde un archivo';
+
+  @override
+  String backupLast(String date) {
+    return 'Última copia: $date';
+  }
+
+  @override
+  String get backupNever => 'Aún no hay copia';
+
+  @override
+  String get backupConfirmTitle => '¿Reemplazar tu jardín?';
+
+  @override
+  String backupConfirmBody(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'plantas',
+      one: 'planta',
+    );
+    return 'La copia del $date tiene $count $_temp0. Reemplaza todas las plantas, el historial y las fotos que hay ahora en la app.';
+  }
+
+  @override
+  String get backupReplace => 'Reemplazar';
+
+  @override
+  String get backupRestored => 'Tu jardín está de vuelta 🌿';
+
+  @override
+  String get backupInvalid =>
+      'Este archivo no es una copia de PlantCare o está dañado. No se cambió nada.';
+
+  @override
+  String get backupFailed => 'La copia no terminó. Inténtalo de nuevo.';
 }

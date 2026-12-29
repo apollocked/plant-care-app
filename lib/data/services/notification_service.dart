@@ -1,8 +1,10 @@
 import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:flutter/material.dart';
+import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/notifications/notification_helper.dart';
 import 'package:plant_care_app/core/theme/app_colors.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
+import 'package:plant_care_app/logic/care_plan.dart';
 
 class NotificationService {
   Future<void> initialize() async {
@@ -44,37 +46,29 @@ class NotificationService {
     }
   }
 
-  Future<void> scheduleDailyWaterReminder(
-    PlantModel plant,
-    BuildContext context,
-  ) async {
-    await createPlantReminderNotification(
-      id: notificationIdForPlant(plant.id, PlantReminderType.water),
-      plantId: plant.id,
-      plantName: plant.name,
-      type: PlantReminderType.water,
-      hour: plant.waterReminderHour,
-      minute: plant.waterReminderMinute,
-      context: context,
-    );
-  }
+  Future<void> _queue = Future<void>.value();
 
-  Future<void> scheduleDailyFeedReminder(
-    PlantModel plant,
-    BuildContext context,
-  ) async {
-    await createPlantReminderNotification(
-      context: context,
-      id: notificationIdForPlant(plant.id, PlantReminderType.food),
-      plantId: plant.id,
-      plantName: plant.name,
-      type: PlantReminderType.food,
-      hour: plant.feedReminderHour,
-      minute: plant.feedReminderMinute,
-    );
-  }
-
-  Future<void> cancelPlantReminders(String plantId) async {
-    await cancelPlantNotifications(plantId);
-  }
+  /// Replaces every pending reminder with a fresh plan for [plants]. Calls run
+  /// one after another so two quick changes cannot mix their reminders.
+  Future<void> reschedule(
+    List<PlantModel> plants,
+    String languageCode, {
+    bool dismissShown = true,
+  }) => _queue = _queue.then((_) async {
+    try {
+      final AwesomeNotifications notifications = AwesomeNotifications();
+      // Also clears the daily repeating reminders of older app versions.
+      await notifications.cancelAllSchedules();
+      if (dismissShown) await notifications.dismissAllNotifications();
+      final String timeZone = await notifications.getLocalTimeZoneIdentifier();
+      final AppLocalizations l10n = lookupAppLocalizations(
+        Locale(languageCode),
+      );
+      for (final ReminderSlot slot in planReminders(plants, DateTime.now())) {
+        await createCareReminder(slot, l10n, timeZone);
+      }
+    } catch (e) {
+      debugPrint('Failed to reschedule plant reminders: $e');
+    }
+  });
 }

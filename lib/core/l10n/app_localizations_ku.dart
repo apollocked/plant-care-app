@@ -414,7 +414,8 @@ class AppLocalizationsKu extends AppLocalizations {
   String get pushReminders => 'بیرخستنەوەکان';
 
   @override
-  String get notificationsActive => 'ئاگادارکردنەوەی ڕۆژانە چالاکە';
+  String get notificationsActive =>
+      'بیرخستنەوەکان تەنها لەو ڕۆژانە دێن کە چاودێری پێویستە';
 
   @override
   String get tapToEnableNotifications =>
@@ -572,7 +573,8 @@ class AppLocalizationsKu extends AppLocalizations {
   String get privacyPolicyTitle => 'سیاسەی تایبەتی';
 
   @override
-  String get privacyPolicyLastUpdated => 'دوایین نوێکردنەوە: ئایاری 2026';
+  String get privacyPolicyLastUpdated =>
+      'دوایین نوێکردنەوە: کانوونی یەکەمی 2026';
 
   @override
   String get settingsAppearance => 'ڕووکار';
@@ -610,7 +612,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get privacySection1Body =>
-      'Plant Care هیچ داتایەکی تایبەتی کۆناکاتەوە، هەڵی ناگرێت، یان بۆ سێرڤەری دەرەکی نانێرێت. هەموو ئەو زانیارییانەی کە دابینی دەکەیت — لەوانە ناوی ڕووەک، جۆرەکانی، خشتەکانی چاودێری و هەڵبژاردەی بیرخستنەوە — تەنها لەسەر ئامێرەکەت هەڵدەگیرێت بە بەکارهێنانی Hive.\n\nئێمە هیچ SDK شیکاری، ئامرازی ڕاپۆرتی کێشە، یان هیچ خزمەتگوزارییەکی دەرەکی کە زانیاری تایبەتی کۆدەکەنەوە بەکارناهێنین.';
+      'Plant Care هیچ داتایەکی تایبەتی کۆناکاتەوە، هەڵی ناگرێت، یان بۆ سێرڤەری دەرەکی نانێرێت. هەموو ئەو زانیارییانەی کە دابینی دەکەیت — لەوانە ناوی ڕووەک، جۆرەکانی، خشتەکانی چاودێری و هەڵبژاردەی بیرخستنەوە و مێژووی چاودێری و وێنەکان — تەنها لەسەر ئامێرەکەت هەڵدەگیرێت بە بەکارهێنانی Hive.\n\nئێمە هیچ SDK شیکاری، ئامرازی ڕاپۆرتی کێشە، یان هیچ خزمەتگوزارییەکی دەرەکی کە زانیاری تایبەتی کۆدەکەنەوە بەکارناهێنین.';
 
   @override
   String get privacySection2Title => '2. ئاگادارکردنەوەکان';
@@ -624,14 +626,14 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get privacySection3Body =>
-      'داتاکەت بە شێوەیەکی ناوخۆیی هەڵدەگیرێت بە بەکارهێنانی Hive، کە بنکەدراوەیەکی ناوخۆیی و ڕمزکراوە. بەهۆی ئەوەی هیچ داتایەک ئامێرەکەت بەرنەدەوێت، مەترسی دزینی داتا لەلایەن ئێمەوە نییە.\n\nئەگەر ئەپەکەت سڕییەوە، هەموو داتا هەڵگیراوەکان بە شێوەیەکی هەرەمەکی دەسڕدرێنەوە.';
+      'داتاکەت بە شێوەیەکی ناوخۆیی هەڵدەگیرێت بە بەکارهێنانی Hive، کە بنکەدراوەیەکی ناوخۆیی سووکە، و وێنەکان لە بیرگەی تایبەتی ئەپەکەدا هەڵدەگیرێن. ئێمە هەرگیز داتاکەت وەرناگرین. تەنها کاتێک ئامێرەکەت بەجێدەهێڵێت کە خۆت فایلی پاڵپشت یان پەڕەی پشوو هاوبەش بکەیت. فایلی پاڵپشت ڕووەک و وێنەکانتی تێدایە و ڕمزکراو نییە، بۆیە تەنها لەگەڵ شوێنی جێی متمانە هاوبەشی بکە. بەهۆی ئەوەی هیچ داتایەکت لای ئێمە نییە، مەترسی دزینی داتا لەلایەن ئێمەوە نییە.\n\nئەگەر ئەپەکەت سڕییەوە، هەموو داتا هەڵگیراوەکان بە شێوەیەکی هەرەمەکی دەسڕدرێنەوە.';
 
   @override
   String get privacySection4Title => '4. خزمەتگوزارییەکانی لایەنی سێیەم';
 
   @override
   String get privacySection4Body =>
-      'ئەم ئەپە هیچ خزمەتگوزارییەکی شیکاری، ڕێکلام، یان شوێنکەوتنی لایەنی سێیەم تێدا نییە. ئەپەکە تەنها پاکێجەکانی خوارەوە بەکاردەهێنێت بۆ کارە ناوخۆییەکان:\n  • Hive — بنکەدراوەی ناوخۆیی\n  • Awesome Notifications — خشتەکردنی ئاگادارکردنەوەی ناوخۆیی\n  • Provider — بەڕێوەبردنی دۆخی ئەپ\n\nهیچ کام لەم پاکێجانە داتاکەت بۆ دەرەوە نانێرن.';
+      'ئەم ئەپە هیچ خزمەتگوزارییەکی شیکاری، ڕێکلام، یان شوێنکەوتنی لایەنی سێیەم تێدا نییە. ئەپەکە تەنها پاکێجەکانی خوارەوە بەکاردەهێنێت بۆ کارە ناوخۆییەکان:\n  • Hive — بنکەدراوەی ناوخۆیی\n  • Awesome Notifications — خشتەکردنی ئاگادارکردنەوەی ناوخۆیی\n  • Provider — بەڕێوەبردنی دۆخی ئەپ\n  • Image Picker — زیادکردنی ئەو وێنانەی هەڵیاندەبژێریت یان دەیانگریت\n  • Share Plus — هاوبەشکردنی فایل و لیست کاتێک داوای دەکەیت\n  • File Picker — کردنەوەی فایلی پاڵپشتێک کە هەڵیدەبژێریت\n\nهیچ کام لەم پاکێجانە داتاکەت بۆ دەرەوە نانێرن.';
 
   @override
   String get privacySection5Title => '5. تایبەتی منداڵان';
@@ -653,4 +655,318 @@ class AppLocalizationsKu extends AppLocalizations {
   @override
   String get privacySection7Body =>
       'ئەگەر پرسیارێکت هەبێت دەربارەی ئەم سیاسەی تایبەتییە، تکایە پەیوەندیمان پێوە بکە لە:\nmahamadbarznji712@gmail.com';
+
+  @override
+  String get today => 'ئەمڕۆ';
+
+  @override
+  String get tomorrow => 'سبەی';
+
+  @override
+  String get todayDueNow => 'ئێستا پێویستە';
+
+  @override
+  String get todayComingUp => 'لە داهاتوودا';
+
+  @override
+  String get todayAllDone => 'کارەکانی ئەمڕۆ تەواو بوون';
+
+  @override
+  String get done => 'تەواو';
+
+  @override
+  String careLogged(String label) {
+    return '✅ $label';
+  }
+
+  @override
+  String notifCareTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ڕووەک پێویستیان',
+      one: 'ڕووەکێک پێویستی',
+    );
+    return '$_temp0 بە چاودێرییە ئەمڕۆ';
+  }
+
+  @override
+  String get tabHistory => '📅 مێژوو';
+
+  @override
+  String get tabPhotos => '📷 وێنەکان';
+
+  @override
+  String get historyWatered => 'ئاودان';
+
+  @override
+  String get historyFed => 'خۆراکدان';
+
+  @override
+  String get historyLate => 'دواکەوتوو';
+
+  @override
+  String get historyNone => 'لەم ڕۆژەدا هیچ چاودێرییەک تۆمار نەکراوە';
+
+  @override
+  String historyDue(String label) {
+    return 'پێویستە: $label';
+  }
+
+  @override
+  String historyDaysLate(int n) {
+    return '$n ڕۆژ دواکەوتوو';
+  }
+
+  @override
+  String get historyStart =>
+      'مێژووەکەت لەگەڵ یەکەم چاودێری تۆمارکراو دەست پێدەکات.';
+
+  @override
+  String get addPhoto => 'وێنەیەک زیاد بکە';
+
+  @override
+  String get takePhoto => 'وێنەیەک بگرە';
+
+  @override
+  String get chooseFromGallery => 'لە گەلەری هەڵبژێرە';
+
+  @override
+  String get photosEmptyTitle => 'گەشەکردنی ببینە';
+
+  @override
+  String get photosEmptyBody =>
+      'ئێستا وێنەیەک زیاد بکە و یەکێکی تر دوای چەند هەفتەیەک، پاشان بیانخلیسکێنە بۆ بەراوردکردن.';
+
+  @override
+  String get photosCompare => 'بەراوردکردنی وێنەکان';
+
+  @override
+  String get deletePhoto => 'سڕینەوەی وێنە';
+
+  @override
+  String get deletePhotoConfirm =>
+      'ئەم وێنەیە بسڕدرێتەوە؟ ناتوانرێت بگەڕێندرێتەوە.';
+
+  @override
+  String get photoFailed =>
+      'نەتوانرا وێنەکە زیاد بکرێت. مۆڵەتی کامێرا و وێنە لە ڕێکخستنەکانی مۆبایلەکەت بپشکنە.';
+
+  @override
+  String get chooseFromLibrary => 'ڕووەکێکی باو هەڵبژێرە';
+
+  @override
+  String get libraryHint => 'خشتەی چاودێریت بۆ پڕ دەکاتەوە';
+
+  @override
+  String get searchPlants => 'گەڕان بۆ ڕووەک';
+
+  @override
+  String get libraryNoMatch =>
+      'هیچ نەدۆزرایەوە. هێشتا دەتوانیت هەر ناوێک بنووسیت و خشتەکە خۆت دابنێیت.';
+
+  @override
+  String get lightLow => 'ڕووناکی کەم تا زۆر';
+
+  @override
+  String get lightMedium => 'ڕووناکی مامناوەند و ناڕاستەوخۆ';
+
+  @override
+  String get lightBright => 'ڕووناکی زۆر و ناڕاستەوخۆ';
+
+  @override
+  String get lightSun => 'ڕووناکی زۆر لەگەڵ هەندێک خۆر';
+
+  @override
+  String get petsToxic => 'ژەهراوییە بۆ پشیلە و سەگ';
+
+  @override
+  String get petsSafe => 'سەلامەتە بۆ پشیلە و سەگ';
+
+  @override
+  String get careTasks => '🧺 کاری چاودێری زیاتر';
+
+  @override
+  String get taskMist => 'ئاوپرژاندنی گەڵاکان';
+
+  @override
+  String get taskRotate => 'سووڕاندنی گۆزە';
+
+  @override
+  String get taskWipe => 'سڕینی گەڵاکان';
+
+  @override
+  String get taskRepot => 'گۆڕینی گۆزە';
+
+  @override
+  String get taskAdd => 'کاری خۆت زیاد بکە';
+
+  @override
+  String get taskNameLabel => 'ناوی کار';
+
+  @override
+  String get taskEvery => 'دووبارەکردنەوە هەموو';
+
+  @override
+  String get taskOff => 'ناچالاک';
+
+  @override
+  String scheduleEveryNMonths(int n) {
+    return 'هەموو $n مانگێک';
+  }
+
+  @override
+  String get plantDoctor => 'پزیشکی ڕووەک';
+
+  @override
+  String get doctorPickPlant => 'کام ڕووەک؟';
+
+  @override
+  String get doctorWhatSee => 'چی دەبینیت؟';
+
+  @override
+  String get doctorYellow => 'گەڵای زەرد';
+
+  @override
+  String get doctorYellowCause => 'زۆرجار ئاوی زیاد هۆکارەکەیە';
+
+  @override
+  String get doctorYellowFix =>
+      'لێگەڕێ 3 سم سەرەوەی خاکەکە وشک بێتەوە پێش ئەوەی دووبارە ئاوی بدەیت، و دڵنیابە گۆزەکە ئاو دەردەکات. زەردبوونی گەڵایەکی کۆنی خوارەوە ئاساییە.';
+
+  @override
+  String get doctorBrown => 'سەری گەڵای قاوەیی';
+
+  @override
+  String get doctorBrownCause => 'زۆرجار هەوای وشک یان کۆبوونەوەی خوێ';
+
+  @override
+  String get doctorBrownFix =>
+      'لە گەرمکەرەوە و ساردکەرەوە دووری بخەرەوە. ئاوی ئاسایی بە خاکەکەدا بکە بۆ شوشتنی، و کەمێک کەمتر خۆراکی بدە.';
+
+  @override
+  String get doctorDroop => 'شۆڕبوونەوە';
+
+  @override
+  String get doctorDroopCause => 'زۆر وشک یان زۆر تەڕ';
+
+  @override
+  String get doctorDroopFix =>
+      'دەست لە خاکەکە بدە. ئەگەر وشک بوو باش ئاوی بدە. ئەگەر زۆر تەڕ بوو لێگەڕێ وشک بێتەوە و ڕەگە نەرم و قاوەییەکان بپشکنە.';
+
+  @override
+  String get doctorFlies => 'مێشی بچووک';
+
+  @override
+  String get doctorFliesCause => 'بەگومانی زۆر مێشی کەڕوو';
+
+  @override
+  String get doctorFliesFix =>
+      'لە خاکی تەڕدا زاوزێ دەکەن. لێگەڕێ سەرەوەی خاکەکە بە تەواوی وشک بێتەوە، و تەڵەی لکێنەر بۆ گەورەکان بەکاربهێنە.';
+
+  @override
+  String get doctorLeggy => 'قەدی درێژ و کاڵ';
+
+  @override
+  String get doctorLeggyCause => 'ڕووناکی پێویست نییە';
+
+  @override
+  String get doctorLeggyFix =>
+      'لە ماوەی چەند ڕۆژێکدا لە پەنجەرە نزیکی بکەرەوە، و هەموو هەفتەیەک یان دوو گۆزەکە بسووڕێنە.';
+
+  @override
+  String get doctorPests => 'تۆڕ یان پەڵەی لکاو';
+
+  @override
+  String get doctorPestsCause => 'بەگومان کنەی جاڵجاڵۆکە یان مێرووی توێکڵدار';
+
+  @override
+  String get doctorPestsFix =>
+      'لە ڕووەکەکانی تر دووری بخەرەوە. گەڵاکان بسڕە، پاشان هەموو هەفتەیەک سابوونی مێرووکوژ بەکاربهێنە تا نامێنن.';
+
+  @override
+  String get doctorHistoryTitle => 'لە مێژووی چاودێریتەوە';
+
+  @override
+  String doctorOverwatered(int count, int days, int suggested) {
+    return 'لە $days ڕۆژی ڕابردوودا $count جار ئاودراوە. ئەم ڕووەکە ئاساییە نزیکەی هەموو $suggested ڕۆژێک پێویستی بە ئاوە.';
+  }
+
+  @override
+  String doctorChange(int n) {
+    return 'بیگۆڕە بۆ هەموو $n ڕۆژێک';
+  }
+
+  @override
+  String get doctorDisclaimer =>
+      'ڕێنمایی گشتییە. ڕووەک و ماڵ و وەرزەکان جیاوازن.';
+
+  @override
+  String get holidaySheet => 'پەڕەی پشوو';
+
+  @override
+  String get holidayDates => 'کەی لە ماڵ نابیت؟';
+
+  @override
+  String holidayVisits(int n) {
+    return 'سەردانی پێویست: $n';
+  }
+
+  @override
+  String get holidayNone => 'لەم بەروارانەدا سەردان پێویست نییە';
+
+  @override
+  String get holidayAssume =>
+      'ئەگەر هەموو چاودێرییە پێویستەکان پێش ڕۆیشتنت تەواو بکەیت';
+
+  @override
+  String get holidayShare => 'پەڕەکە هاوبەش بکە';
+
+  @override
+  String holidayMessage(String dates) {
+    return '🌿 چاودێری ڕووەکەکان لە کاتی نەبوونمدا ($dates)';
+  }
+
+  @override
+  String get backup => 'پاڵپشت';
+
+  @override
+  String get backupDesc =>
+      'ڕووەک و مێژوو و وێنەکان لە یەک فایلدا هەڵبگرە. لە مۆبایلێکی نوێ بیکەرەوە بۆ گەڕاندنەوەی هەموو شتێک.';
+
+  @override
+  String get backupSave => 'پاڵپشتێک هەڵبگرە';
+
+  @override
+  String get backupRestore => 'گەڕاندنەوە لە فایلێکەوە';
+
+  @override
+  String backupLast(String date) {
+    return 'دوایین پاڵپشت: $date';
+  }
+
+  @override
+  String get backupNever => 'هێشتا پاڵپشت نییە';
+
+  @override
+  String get backupConfirmTitle => 'باخچەکەت بگۆڕدرێت؟';
+
+  @override
+  String backupConfirmBody(String date, int count) {
+    return 'پاڵپشتی $date $count ڕووەکی تێدایە. جێگەی هەموو ڕووەک و مێژوو و وێنەکانی ئێستای ئەپەکە دەگرێتەوە.';
+  }
+
+  @override
+  String get backupReplace => 'بیگۆڕە';
+
+  @override
+  String get backupRestored => 'باخچەکەت گەڕایەوە 🌿';
+
+  @override
+  String get backupInvalid =>
+      'ئەم فایلە پاڵپشتی PlantCare نییە یان تێکچووە. هیچ شتێک نەگۆڕدرا.';
+
+  @override
+  String get backupFailed =>
+      'پاڵپشتەکە تەواو نەبوو. تکایە دووبارە هەوڵ بدەرەوە.';
 }

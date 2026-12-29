@@ -32,6 +32,10 @@
 		<string>$(FLUTTER_BUILD_NUMBER)</string>
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
+		<key>NSCameraUsageDescription</key>
+		<string>Take photos of your plants to follow their growth.</string>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>Choose photos of your plants to follow their growth.</string>
 		<key>UIApplicationSceneManifest</key>
 		<dict>
 			<key>UIApplicationSupportsMultipleScenes</key>

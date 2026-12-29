@@ -441,7 +441,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pushReminders => 'تذكيرات فورية';
 
   @override
-  String get notificationsActive => 'الإشعارات اليومية مفعّلة';
+  String get notificationsActive =>
+      'تصلك التذكيرات فقط في أيام الرعاية المستحقة';
 
   @override
   String get tapToEnableNotifications => 'اضغط لتفعيل الإشعارات';
@@ -596,7 +597,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get privacyPolicyTitle => 'سياسة الخصوصية';
 
   @override
-  String get privacyPolicyLastUpdated => 'آخر تحديث: مايو 2026';
+  String get privacyPolicyLastUpdated => 'آخر تحديث: ديسمبر 2026';
 
   @override
   String get settingsAppearance => 'المظهر';
@@ -634,7 +635,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacySection1Body =>
-      'تطبيق Plant Care لا يجمع أو يخزن أو ينقل أي بيانات شخصية إلى خوادم خارجية. جميع المعلومات التي تقدمها — بما في ذلك أسماء النباتات وأنواعها وجداول الرعاية وتفضيلات التذكير — تُخزن حصراً على جهازك باستخدام التخزين المحلي (Hive).\n\nنحن لا نستخدم أدوات تحليلات أو تقارير الأعطال أو أي خدمات طرف ثالث تجمع معلومات تعريف شخصية.';
+      'تطبيق Plant Care لا يجمع أو يخزن أو ينقل أي بيانات شخصية إلى خوادم خارجية. جميع المعلومات التي تقدمها — بما في ذلك أسماء النباتات وأنواعها وجداول الرعاية وتفضيلات التذكير وسجل الرعاية والصور — تُخزن حصراً على جهازك باستخدام التخزين المحلي (Hive).\n\nنحن لا نستخدم أدوات تحليلات أو تقارير الأعطال أو أي خدمات طرف ثالث تجمع معلومات تعريف شخصية.';
 
   @override
   String get privacySection2Title => '2. الإشعارات';
@@ -648,14 +649,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacySection3Body =>
-      'بياناتك مخزنة محلياً باستخدام Hive، وهي قاعدة بيانات محلية مشفرة. نظراً لعدم مغادرة أي بيانات لجهازك، فلا يوجد خطر اختراق للبيانات من جهتنا.\n\nإذا قمت بإلغاء تثبيت التطبيق، سيتم حذف جميع البيانات المخزنة نهائياً.';
+      'بياناتك مخزنة محلياً باستخدام Hive، وهي قاعدة بيانات محلية خفيفة، وتُحفظ الصور في مساحة التخزين الخاصة بالتطبيق. نحن لا نتلقى بياناتك أبداً. لا تغادر بياناتك جهازك إلا إذا شاركت بنفسك ملف نسخة احتياطية أو ورقة إجازة. يحتوي ملف النسخة الاحتياطية على نباتاتك وصورك وهو غير مشفر، لذا شاركه فقط مع جهات تثق بها. ولأننا لا نحتفظ بأي من بياناتك، فلا يوجد خطر اختراق للبيانات من جهتنا.\n\nإذا قمت بإلغاء تثبيت التطبيق، سيتم حذف جميع البيانات المخزنة نهائياً.';
 
   @override
   String get privacySection4Title => '4. خدمات الطرف الثالث';
 
   @override
   String get privacySection4Body =>
-      'هذا التطبيق لا يدمج أي خدمات تحليلات أو إعلانات أو تتبع من طرف ثالث. يستخدم التطبيق الحزم التالية فقط للوظائف المحلية:\n  • Hive — قاعدة بيانات محلية\n  • Awesome Notifications — جدولة الإشعارات المحلية\n  • Provider — إدارة حالة التطبيق\n\nلا تقوم أي من هذه الحزم بنقل بياناتك خارجياً.';
+      'هذا التطبيق لا يدمج أي خدمات تحليلات أو إعلانات أو تتبع من طرف ثالث. يستخدم التطبيق الحزم التالية فقط للوظائف المحلية:\n  • Hive — قاعدة بيانات محلية\n  • Awesome Notifications — جدولة الإشعارات المحلية\n  • Provider — إدارة حالة التطبيق\n  • Image Picker — إضافة الصور التي تختارها أو تلتقطها\n  • Share Plus — مشاركة الملفات والقوائم عندما تطلب ذلك\n  • File Picker — فتح ملف النسخة الاحتياطية الذي تختاره\n\nلا تقوم أي من هذه الحزم بنقل بياناتك خارجياً.';
 
   @override
   String get privacySection5Title => '5. خصوصية الأطفال';
@@ -677,4 +678,334 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get privacySection7Body =>
       'إذا كان لديك أي أسئلة حول سياسة الخصوصية هذه، يرجى الاتصال بنا على:\nmahamadbarznji712@gmail.com';
+
+  @override
+  String get today => 'اليوم';
+
+  @override
+  String get tomorrow => 'غدًا';
+
+  @override
+  String get todayDueNow => 'مستحق الآن';
+
+  @override
+  String get todayComingUp => 'قادم';
+
+  @override
+  String get todayAllDone => 'تم كل شيء لهذا اليوم';
+
+  @override
+  String get done => 'تم';
+
+  @override
+  String careLogged(String label) {
+    return '✅ $label';
+  }
+
+  @override
+  String notifCareTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نبتة تحتاج',
+      few: '$count نباتات تحتاج',
+      two: 'نبتتان تحتاجان',
+      one: 'نبتة تحتاج',
+    );
+    return '$_temp0 إلى رعاية اليوم';
+  }
+
+  @override
+  String get tabHistory => '📅 السجل';
+
+  @override
+  String get tabPhotos => '📷 الصور';
+
+  @override
+  String get historyWatered => 'مرات الري';
+
+  @override
+  String get historyFed => 'مرات التسميد';
+
+  @override
+  String get historyLate => 'متأخرة';
+
+  @override
+  String get historyNone => 'لا توجد رعاية مسجلة في هذا اليوم';
+
+  @override
+  String historyDue(String label) {
+    return 'مستحق: $label';
+  }
+
+  @override
+  String historyDaysLate(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n يومًا',
+      few: '$n أيام',
+      two: 'يومين',
+      one: 'يومًا واحدًا',
+    );
+    return 'متأخر $_temp0';
+  }
+
+  @override
+  String get historyStart => 'يبدأ سجلك مع أول رعاية تسجلها.';
+
+  @override
+  String get addPhoto => 'إضافة صورة';
+
+  @override
+  String get takePhoto => 'التقاط صورة';
+
+  @override
+  String get chooseFromGallery => 'اختيار من المعرض';
+
+  @override
+  String get photosEmptyTitle => 'شاهدها تنمو';
+
+  @override
+  String get photosEmptyBody =>
+      'أضف صورة الآن وأخرى بعد بضعة أسابيع، ثم اسحب للمقارنة بينهما.';
+
+  @override
+  String get photosCompare => 'مقارنة الصور';
+
+  @override
+  String get deletePhoto => 'حذف الصورة';
+
+  @override
+  String get deletePhotoConfirm =>
+      'هل تريد حذف هذه الصورة؟ لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get photoFailed =>
+      'تعذرت إضافة الصورة. تحقق من إذن الكاميرا والصور في إعدادات هاتفك.';
+
+  @override
+  String get chooseFromLibrary => 'اختر نبتة شائعة';
+
+  @override
+  String get libraryHint => 'يملأ جدول الرعاية تلقائيًا';
+
+  @override
+  String get searchPlants => 'ابحث عن نبتة';
+
+  @override
+  String get libraryNoMatch =>
+      'لا توجد نتائج. يمكنك كتابة أي اسم وضبط الجدول بنفسك.';
+
+  @override
+  String get lightLow => 'إضاءة خافتة إلى ساطعة';
+
+  @override
+  String get lightMedium => 'إضاءة متوسطة غير مباشرة';
+
+  @override
+  String get lightBright => 'إضاءة ساطعة غير مباشرة';
+
+  @override
+  String get lightSun => 'إضاءة ساطعة مع بعض الشمس';
+
+  @override
+  String get petsToxic => 'سام للقطط والكلاب';
+
+  @override
+  String get petsSafe => 'آمن للقطط والكلاب';
+
+  @override
+  String get careTasks => '🧺 مهام رعاية إضافية';
+
+  @override
+  String get taskMist => 'رش الأوراق';
+
+  @override
+  String get taskRotate => 'تدوير الأصيص';
+
+  @override
+  String get taskWipe => 'مسح الأوراق';
+
+  @override
+  String get taskRepot => 'إعادة الزراعة في أصيص';
+
+  @override
+  String get taskAdd => 'أضف مهمتك الخاصة';
+
+  @override
+  String get taskNameLabel => 'اسم المهمة';
+
+  @override
+  String get taskEvery => 'التكرار كل';
+
+  @override
+  String get taskOff => 'متوقف';
+
+  @override
+  String scheduleEveryNMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n شهرًا',
+      few: '$n أشهر',
+      two: 'شهرين',
+      one: 'شهر',
+    );
+    return 'كل $_temp0';
+  }
+
+  @override
+  String get plantDoctor => 'طبيب النباتات';
+
+  @override
+  String get doctorPickPlant => 'أي نبتة؟';
+
+  @override
+  String get doctorWhatSee => 'ماذا تلاحظ؟';
+
+  @override
+  String get doctorYellow => 'أوراق صفراء';
+
+  @override
+  String get doctorYellowCause => 'السبب المعتاد هو كثرة الماء';
+
+  @override
+  String get doctorYellowFix =>
+      'اترك أعلى 3 سم من التربة تجف قبل الري مجددًا، وتأكد من تصريف الأصيص للماء. اصفرار ورقة سفلية قديمة أمر طبيعي.';
+
+  @override
+  String get doctorBrown => 'أطراف بنية';
+
+  @override
+  String get doctorBrownCause => 'غالبًا هواء جاف أو تراكم الأملاح';
+
+  @override
+  String get doctorBrownFix =>
+      'أبعدها عن المدافئ والتكييف. اسكب ماءً عاديًا عبر التربة لغسلها، وقلل التسميد قليلًا.';
+
+  @override
+  String get doctorDroop => 'ذبول';
+
+  @override
+  String get doctorDroopCause => 'جافة جدًا أو رطبة جدًا';
+
+  @override
+  String get doctorDroopFix =>
+      'تحسس التربة. إذا كانت جافة فاسقها جيدًا. وإذا كانت مشبعة بالماء فاتركها تجف وافحص الجذور البنية الطرية.';
+
+  @override
+  String get doctorFlies => 'ذباب صغير';
+
+  @override
+  String get doctorFliesCause => 'على الأرجح ذباب الفطريات';
+
+  @override
+  String get doctorFliesFix =>
+      'تتكاثر في التربة الرطبة. اترك سطح التربة يجف تمامًا، واستخدم مصائد لاصقة للحشرات البالغة.';
+
+  @override
+  String get doctorLeggy => 'سيقان طويلة شاحبة';
+
+  @override
+  String get doctorLeggyCause => 'الإضاءة غير كافية';
+
+  @override
+  String get doctorLeggyFix =>
+      'قرّبها من النافذة تدريجيًا خلال بضعة أيام، وأدر الأصيص كل أسبوع أو أسبوعين.';
+
+  @override
+  String get doctorPests => 'خيوط أو بقع لزجة';
+
+  @override
+  String get doctorPestsCause =>
+      'غالبًا عناكب حمراء أو حشرات قشرية أو بق دقيقي';
+
+  @override
+  String get doctorPestsFix =>
+      'أبعدها عن النباتات الأخرى. امسح الأوراق ثم استخدم صابونًا مبيدًا للحشرات كل أسبوع حتى تختفي.';
+
+  @override
+  String get doctorHistoryTitle => 'من سجل رعايتك';
+
+  @override
+  String doctorOverwatered(int count, int days, int suggested) {
+    return 'تم الري $count مرات خلال آخر $days يومًا. تحتاج هذه النبتة عادةً إلى الماء كل $suggested أيام تقريبًا.';
+  }
+
+  @override
+  String doctorChange(int n) {
+    return 'التغيير إلى كل $n أيام';
+  }
+
+  @override
+  String get doctorDisclaimer =>
+      'إرشادات عامة. تختلف النباتات والمنازل والفصول.';
+
+  @override
+  String get holidaySheet => 'ورقة الإجازة';
+
+  @override
+  String get holidayDates => 'متى ستكون غائبًا؟';
+
+  @override
+  String holidayVisits(int n) {
+    return 'الزيارات المطلوبة: $n';
+  }
+
+  @override
+  String get holidayNone => 'لا حاجة لزيارات في هذه التواريخ';
+
+  @override
+  String get holidayAssume => 'إذا أنهيت كل الرعاية المستحقة قبل مغادرتك';
+
+  @override
+  String get holidayShare => 'مشاركة الورقة';
+
+  @override
+  String holidayMessage(String dates) {
+    return '🌿 رعاية النباتات أثناء غيابي ($dates)';
+  }
+
+  @override
+  String get backup => 'النسخ الاحتياطي';
+
+  @override
+  String get backupDesc =>
+      'احفظ النباتات والسجل والصور في ملف واحد. افتحه على هاتف جديد لاستعادة كل شيء.';
+
+  @override
+  String get backupSave => 'حفظ نسخة احتياطية';
+
+  @override
+  String get backupRestore => 'استعادة من ملف';
+
+  @override
+  String backupLast(String date) {
+    return 'آخر نسخة احتياطية: $date';
+  }
+
+  @override
+  String get backupNever => 'لا توجد نسخة احتياطية بعد';
+
+  @override
+  String get backupConfirmTitle => 'استبدال حديقتك؟';
+
+  @override
+  String backupConfirmBody(String date, int count) {
+    return 'النسخة الاحتياطية بتاريخ $date تحتوي على نباتات عددها $count. ستحل محل كل النباتات والسجل والصور الموجودة الآن في التطبيق.';
+  }
+
+  @override
+  String get backupReplace => 'استبدال';
+
+  @override
+  String get backupRestored => 'عادت حديقتك 🌿';
+
+  @override
+  String get backupInvalid =>
+      'هذا الملف ليس نسخة احتياطية من PlantCare أو أنه تالف. لم يتغير شيء.';
+
+  @override
+  String get backupFailed => 'لم تكتمل العملية. حاول مرة أخرى.';
 }

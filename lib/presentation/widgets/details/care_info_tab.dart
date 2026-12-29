@@ -3,6 +3,9 @@ import 'package:intl/intl.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/theme/app_colors.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
+import 'package:plant_care_app/data/plant_library.dart';
+import 'package:plant_care_app/presentation/pages/doctor_page.dart';
+import 'package:plant_care_app/presentation/widgets/care/species_facts.dart';
 import 'package:plant_care_app/presentation/widgets/details/care_status_card.dart';
 import 'package:plant_care_app/presentation/widgets/settings/glass_container.dart';
 
@@ -26,6 +29,8 @@ class CareInfoTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final Color onSurface = Theme.of(context).colorScheme.onSurface;
+
+    final PlantSpecies? species = speciesById(plant.libraryId);
 
     final List<Map<String, String>> tips = <Map<String, String>>[
       {'icon': '💧', 'text': loc.tipWaterInterval(plant.waterIntervalDays)},
@@ -78,6 +83,28 @@ class CareInfoTab extends StatelessWidget {
                 ? loc.everyNWeeks(plant.feedIntervalDays ~/ 7)
                 : loc.everyNDays(plant.feedIntervalDays),
             onSurface: onSurface,
+          ),
+          const SizedBox(height: 12),
+          if (species != null) ...[
+            GlassContainer(
+              borderRadius: 18,
+              padding: const EdgeInsets.all(16),
+              child: SpeciesFacts(species: species),
+            ),
+            const SizedBox(height: 12),
+          ],
+          OutlinedButton.icon(
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(48),
+            ),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => DoctorPage(plantId: plant.id),
+              ),
+            ),
+            icon: const Icon(Icons.medical_services_outlined, size: 18),
+            label: Text(loc.plantDoctor),
           ),
           const SizedBox(height: 20),
           Text(

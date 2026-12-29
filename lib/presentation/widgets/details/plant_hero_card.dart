@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/theme/app_colors.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
+import 'package:plant_care_app/presentation/widgets/care/plant_avatar.dart';
 import 'package:plant_care_app/presentation/widgets/settings/glass_container.dart';
 
 class PlantHeroCard extends StatelessWidget {
@@ -39,7 +40,11 @@ class PlantHeroCard extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       child: Row(
         children: [
-          _HealthRing(healthScore: _healthScore(), healthColor: _healthColor()),
+          _HealthRing(
+            plant: plant,
+            healthScore: _healthScore(),
+            healthColor: _healthColor(),
+          ),
           const SizedBox(width: 16),
           Expanded(
             child: Column(
@@ -84,8 +89,13 @@ class PlantHeroCard extends StatelessWidget {
 }
 
 class _HealthRing extends StatelessWidget {
-  const _HealthRing({required this.healthScore, required this.healthColor});
+  const _HealthRing({
+    required this.plant,
+    required this.healthScore,
+    required this.healthColor,
+  });
 
+  final PlantModel plant;
   final double healthScore;
   final Color healthColor;
 
@@ -111,13 +121,7 @@ class _HealthRing extends StatelessWidget {
             shape: BoxShape.circle,
             color: healthColor.withValues(alpha: 0.1),
           ),
-          padding: const EdgeInsets.all(10),
-          child: Image.asset(
-            'assets/icons/plant_icon.png',
-            fit: BoxFit.contain,
-            cacheWidth: 112,
-            cacheHeight: 112,
-          ),
+          child: PlantAvatar(plant: plant, size: 56, iconPadding: 10),
         ),
       ],
     );

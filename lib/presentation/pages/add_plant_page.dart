@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/presentation/widgets/add/identity_section.dart';
+import 'package:plant_care_app/presentation/widgets/add/library_section.dart';
 import 'package:plant_care_app/presentation/widgets/add/schedule_section.dart';
 import 'package:plant_care_app/presentation/widgets/add/reminder_section.dart';
 import 'package:plant_care_app/presentation/widgets/add/add_plant_button.dart';
@@ -84,6 +85,8 @@ class _BuilderContent extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
               child: Column(
                 children: [
+                  LibrarySection(vm: vm),
+                  const SizedBox(height: 16),
                   PlantIdentitySection(
                     nameCtrl: vm.nameCtrl,
                     speciesCtrl: vm.speciesCtrl,

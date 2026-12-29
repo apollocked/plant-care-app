@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/theme/app_colors.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
+import 'package:plant_care_app/presentation/widgets/care/plant_avatar.dart';
 import 'quick_action_button.dart';
 
 class CardHeader extends StatelessWidget {
@@ -45,11 +46,7 @@ class CardHeader extends StatelessWidget {
                 shape: BoxShape.circle,
                 color: healthColor.withValues(alpha: 0.12),
               ),
-              padding: const EdgeInsets.all(6),
-              child: Image.asset(
-                'assets/icons/plant_icon.png',
-                fit: BoxFit.contain,
-              ),
+              child: PlantAvatar(plant: plant, size: 40, iconPadding: 6),
             ),
           ],
         ),

@@ -44,7 +44,7 @@ class _AddPlantButtonState extends State<AddPlantButton> {
           }
         }
 
-        await plantVm.addPlant(plant, context);
+        await plantVm.addPlant(plant);
         if (mounted) {
           Navigator.of(context).pop();
         }

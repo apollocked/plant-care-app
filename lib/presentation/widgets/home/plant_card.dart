@@ -3,7 +3,6 @@ import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/theme/app_colors.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
 import 'package:plant_care_app/logic/plant_viewmodel.dart';
-import 'package:plant_care_app/core/app_global.dart' as app;
 import 'package:plant_care_app/presentation/widgets/details/delete_plant_dialog.dart';
 import 'package:plant_care_app/presentation/widgets/settings/glass_container.dart';
 import 'package:plant_care_app/presentation/widgets/home/plant_card_components.dart';
@@ -87,18 +86,13 @@ class _PlantCardState extends State<PlantCard>
           action: SnackBarAction(
             textColor: AppColors.snackbarAction,
             label: AppLocalizations.of(context)!.undo,
-            onPressed: () {
-              final ctx = app.navigatorKey.currentContext;
-              if (ctx != null) {
-                viewModel.undoDeletePlant(removed, ctx);
-              }
-            },
+            onPressed: () => viewModel.undoDeletePlant(removed),
           ),
           duration: const Duration(seconds: 4),
         ),
       ).closed.then((SnackBarClosedReason reason) {
-        if (reason == SnackBarClosedReason.timeout) {
-          viewModel.confirmDeletePlant(removed.id);
+        if (reason != SnackBarClosedReason.action) {
+          viewModel.confirmDeletePlant(removed);
         }
       });
   }

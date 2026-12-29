@@ -1,7 +1,9 @@
+import 'dart:io';
+
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:plant_care_app/data/model/care.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
-import 'package:plant_care_app/data/services/notification_service.dart';
-import 'package:plant_care_app/logic/widget_manager_viewmodel.dart';
 
 class StorageService {
   static final StorageService _instance = StorageService._internal();
@@ -15,13 +17,23 @@ class StorageService {
   static const String themeKey = 'theme_mode';
   static const String firstTimeKey = 'isFirstTime';
   static const int _compactThreshold = 15;
-  final NotificationService _notificationService = NotificationService();
   int _operationCount = 0;
+  late Directory _photosDir;
 
-  Future<void> init() async {
-    await Hive.initFlutter();
+  /// [directory] replaces the app's documents folder in tests.
+  Future<void> init({Directory? directory}) async {
+    if (directory == null) {
+      await Hive.initFlutter();
+    } else {
+      Hive.init(directory.path);
+    }
     await Hive.openBox<Map>(plantsBoxName);
     await Hive.openBox(settingsBoxName);
+    final Directory base =
+        directory ?? await getApplicationDocumentsDirectory();
+    _photosDir = await Directory(
+      '${base.path}/plant_photos',
+    ).create(recursive: true);
   }
 
   Box<Map> get _plantsBox => Hive.box<Map>(plantsBoxName);
@@ -51,34 +63,57 @@ class StorageService {
 
   Future<void> savePlant(PlantModel plant) async {
     await _plantsBox.put(plant.id, plant.toMap());
-    _operationCount++;
-    if (_operationCount >= _compactThreshold) {
-      await _plantsBox.compact();
-      _operationCount = 0;
-    }
+    await _compactIfNeeded();
   }
 
   Future<void> deletePlant(String plantId) async {
     await _plantsBox.delete(plantId);
-    _operationCount++;
-    if (_operationCount >= _compactThreshold) {
-      await _plantsBox.compact();
-      _operationCount = 0;
-    }
-    await _notificationService.cancelPlantReminders(plantId);
-    await WidgetManager.updateHomeScreenWidget(getPlants());
+    await _compactIfNeeded();
   }
 
-  /// Deletes plant data from storage without cancelling notifications
-  /// or updating the widget. Used for swipe-to-delete with undo flow.
-  Future<void> removePlantData(String plantId) async {
-    await _plantsBox.delete(plantId);
+  /// Makes [plants] the whole collection. New data is written before old data
+  /// is removed, so a failure cannot leave the garden empty.
+  Future<void> replacePlants(List<PlantModel> plants) async {
+    final Set<String> keep = plants.map((PlantModel p) => p.id).toSet();
+    await _plantsBox.putAll(<String, Map>{
+      for (final PlantModel p in plants) p.id: p.toMap(),
+    });
+    await _plantsBox.deleteAll(
+      _plantsBox.keys.where((dynamic k) => !keep.contains(k)).toList(),
+    );
+  }
+
+  Future<void> _compactIfNeeded() async {
     _operationCount++;
     if (_operationCount >= _compactThreshold) {
       await _plantsBox.compact();
       _operationCount = 0;
     }
   }
+
+  File photoFile(String name) => File('${_photosDir.path}/$name');
+
+  /// Copies a picked image into the app and returns its new file name.
+  Future<String> importPhoto(String sourcePath) async {
+    final String name = '${DateTime.now().microsecondsSinceEpoch}.jpg';
+    await File(sourcePath).copy(photoFile(name).path);
+    return name;
+  }
+
+  Future<void> deletePhotos(Iterable<PlantPhoto> photos) async {
+    for (final PlantPhoto p in photos) {
+      final File file = photoFile(p.file);
+      if (await file.exists()) await file.delete();
+    }
+  }
+
+  DateTime? getLastBackup() {
+    final String? at = _settingsBox.get('last_backup') as String?;
+    return at == null ? null : DateTime.parse(at);
+  }
+
+  Future<void> saveLastBackup(DateTime at) =>
+      _settingsBox.put('last_backup', at.toIso8601String());
 
   String? getThemeMode() => _settingsBox.get(themeKey) as String?;
 

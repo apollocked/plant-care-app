@@ -39,17 +39,19 @@ class _EditScheduleDialogState extends State<EditScheduleDialog> {
   }
 
   Future<void> _save() async {
-    final int rawWater =
-        int.tryParse(_waterIntervalCtrl.text) ?? widget.plant.waterIntervalDays;
-    final int rawFeed =
-        int.tryParse(_feedIntervalCtrl.text) ?? widget.plant.feedIntervalDays;
-
-    widget.plant.waterIntervalDays = _waterInWeeks ? rawWater * 7 : rawWater;
-    widget.plant.feedIntervalDays = _feedInWeeks ? rawFeed * 7 : rawFeed;
+    // An empty or zero interval keeps the current one.
+    final int water = int.tryParse(_waterIntervalCtrl.text) ?? 0;
+    final int feed = int.tryParse(_feedIntervalCtrl.text) ?? 0;
+    if (water > 0) {
+      widget.plant.waterIntervalDays = _waterInWeeks ? water * 7 : water;
+    }
+    if (feed > 0) {
+      widget.plant.feedIntervalDays = _feedInWeeks ? feed * 7 : feed;
+    }
     widget.plant.waterReminderTime = _waterTime;
     widget.plant.feedReminderTime = _feedTime;
 
-    await widget.vm.updatePlant(widget.plant, context);
+    await widget.vm.updatePlant(widget.plant);
     if (mounted) Navigator.pop(context);
   }
 

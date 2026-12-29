@@ -7,6 +7,7 @@ import 'package:plant_care_app/logic/plant_viewmodel.dart';
 import 'schedule_components.dart';
 import 'notification_toggle.dart';
 import 'edit_schedule_dialog.dart';
+import 'tasks_card.dart';
 
 class ScheduleTab extends StatelessWidget {
   const ScheduleTab({super.key, required this.plant, required this.vm});
@@ -104,6 +105,8 @@ class ScheduleTab extends StatelessWidget {
               ),
             ],
           ),
+          const SizedBox(height: 12),
+          TasksCard(plant: plant, vm: vm),
           const SizedBox(height: 12),
           NotificationToggleCard(
             plant: plant,

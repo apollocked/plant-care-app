@@ -1,9 +1,15 @@
 import 'dart:io';
+import 'dart:ui';
 import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:plant_care_app/core/app_global.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
+import 'package:plant_care_app/core/l10n/care_labels.dart';
+import 'package:plant_care_app/data/model/care.dart';
+import 'package:plant_care_app/data/services/notification_service.dart';
 import 'package:plant_care_app/data/services/storage_service.dart';
+import 'package:plant_care_app/logic/care_plan.dart';
 import 'package:plant_care_app/logic/plant_viewmodel.dart';
 import 'package:plant_care_app/presentation/pages/home_page.dart';
 import 'package:plant_care_app/presentation/pages/plant_details_page.dart';
@@ -11,16 +17,6 @@ import 'package:provider/provider.dart';
 
 const String basicChannelKey = 'basic_channel';
 const String scheduledChannelKey = 'scheduled_channel';
-
-enum PlantReminderType { water, food }
-
-int notificationIdForPlant(String plantId, PlantReminderType type) {
-  final int hash = plantId.hashCode.abs().remainder(99999);
-  if (type == PlantReminderType.water) {
-    return hash * 10 + 1;
-  }
-  return hash * 10 + 2;
-}
 
 @pragma('vm:entry-point')
 Future<void> onActionReceivedMethod(ReceivedAction receivedAction) async {
@@ -32,8 +28,10 @@ Future<void> onActionReceivedMethod(ReceivedAction receivedAction) async {
     final int badgeCount = await AwesomeNotifications().getGlobalBadgeCounter();
     await AwesomeNotifications().setGlobalBadgeCounter(badgeCount - 1);
   }
-  final String? plantId = receivedAction.payload?['plantId'];
-  if (plantId == null || plantId.isEmpty) {
+  final Set<String> plantIds = _itemsIn(
+    receivedAction,
+  ).map((({String plantId, String type}) i) => i.plantId).toSet();
+  if (plantIds.length != 1) {
     navigatorKey.currentState?.pushAndRemoveUntil(
       MaterialPageRoute(
         builder: (_) => HomePage(storageService: StorageService()),
@@ -43,54 +41,87 @@ Future<void> onActionReceivedMethod(ReceivedAction receivedAction) async {
     return;
   }
   navigatorKey.currentState?.push(
-    MaterialPageRoute(builder: (_) => PlantDetailsPage(plantId: plantId)),
+    MaterialPageRoute(builder: (_) => PlantDetailsPage(plantId: plantIds.first)),
   );
 }
 
+/// The care a reminder is about, as written by [createCareReminder].
+List<({String plantId, String type})> _itemsIn(ReceivedAction action) =>
+    <({String plantId, String type})>[
+      for (final String item
+          in (action.payload?['items'] ?? '').split(','))
+        if (item.split('|') case [final String plantId, final String type])
+          (plantId: plantId, type: type),
+    ];
+
 Future<void> _markDone(ReceivedAction receivedAction) async {
-  final ctx = navigatorKey.currentContext;
-  if (ctx == null) return;
-  final vm = ctx.read<PlantViewModel>();
-  final String? plantId = receivedAction.payload?['plantId'];
-  final String? reminderType = receivedAction.payload?['reminderType'];
-  if (plantId == null || reminderType == null) return;
-  final plant = vm.getPlantById(plantId);
-  if (plant == null) return;
-  if (reminderType == 'water') {
-    plant.lastWateredAt = DateTime.now();
+  final BuildContext? ctx = navigatorKey.currentContext;
+  final PlantViewModel vm;
+  bool closeStorage = false;
+  if (ctx != null) {
+    vm = ctx.read<PlantViewModel>();
   } else {
-    plant.lastFedAt = DateTime.now();
+    // The app is closed: this runs in its own isolate with nothing set up.
+    DartPluginRegistrant.ensureInitialized();
+    closeStorage = !Hive.isBoxOpen(StorageService.plantsBoxName);
+    final StorageService storage = StorageService();
+    if (closeStorage) await storage.init();
+    vm = PlantViewModel(storage, NotificationService());
+    await vm.loadPlants(dismissShown: false);
   }
-  await vm.updatePlant(plant, ctx);
+  for (final ({String plantId, String type}) i in _itemsIn(receivedAction)) {
+    // Other reminders still on screen may not be done yet, so leave them.
+    await vm.markCareDone(i.plantId, i.type, dismissShown: false);
+  }
+  await vm.synced;
+  if (closeStorage) await Hive.close();
 }
 
-Future<void> createPlantReminderNotification({
-  required BuildContext context,
-  required int id,
-  required String plantId,
-  required String plantName,
-  required PlantReminderType type,
-  required int hour,
-  required int minute,
-}) async {
-  final bool isWater = type == PlantReminderType.water;
-  final l10n = AppLocalizations.of(context)!;
-  final String title = isWater
-      ? '${Emojis.icon_sweat_droplets} ${l10n.notifWaterTitle(plantName)}'
-      : '${Emojis.plant_cactus} ${l10n.notifFeedTitle(plantName)}';
+Future<void> createCareReminder(
+  ReminderSlot slot,
+  AppLocalizations l10n,
+  String timeZone,
+) async {
+  final CareItem first = slot.items.first;
+  final int plantCount = slot.items
+      .map((CareItem i) => i.plantId)
+      .toSet()
+      .length;
+  final String title;
+  final String body;
+  if (slot.items.length > 1) {
+    title = '${Emojis.plant_potted_plant} ${l10n.notifCareTitle(plantCount)}';
+    body = slot.items.map((CareItem i) => careLabel(l10n, i)).join('\n');
+  } else {
+    final String emoji = switch (first.type) {
+      CareType.water => Emojis.icon_sweat_droplets,
+      CareType.feed => Emojis.plant_cactus,
+      _ => Emojis.plant_potted_plant,
+    };
+    title = '$emoji ${careLabel(l10n, first)}';
+    body = switch (first.type) {
+      CareType.water => l10n.notifWaterBody(first.plantName),
+      CareType.feed => l10n.notifFeedBody(first.plantName),
+      _ => l10n.notifCareTitle(1),
+    };
+  }
 
-  final String body = isWater
-      ? l10n.notifWaterBody(plantName)
-      : l10n.notifFeedBody(plantName);
-
+  final DateTime at = slot.at;
   await AwesomeNotifications().createNotification(
     content: NotificationContent(
-      id: id,
+      // Minutes since 1970: unique per slot and small enough for an int32.
+      id: at.millisecondsSinceEpoch ~/ Duration.millisecondsPerMinute,
       channelKey: scheduledChannelKey,
       title: title,
       body: body,
-      notificationLayout: NotificationLayout.Default,
-      payload: <String, String>{'plantId': plantId, 'reminderType': type.name},
+      notificationLayout: slot.items.length > 1
+          ? NotificationLayout.BigText
+          : NotificationLayout.Default,
+      payload: <String, String>{
+        'items': slot.items
+            .map((CareItem i) => '${i.plantId}|${i.type}')
+            .join(','),
+      },
     ),
     actionButtons: [
       NotificationActionButton(
@@ -100,21 +131,14 @@ Future<void> createPlantReminderNotification({
       ),
     ],
     schedule: NotificationCalendar(
-      hour: hour,
-      minute: minute,
+      year: at.year,
+      month: at.month,
+      day: at.day,
+      hour: at.hour,
+      minute: at.minute,
       second: 0,
       millisecond: 0,
-      repeats: true,
-      timeZone: await AwesomeNotifications().getLocalTimeZoneIdentifier(),
+      timeZone: timeZone,
     ),
-  );
-}
-
-Future<void> cancelPlantNotifications(String plantId) async {
-  await AwesomeNotifications().cancel(
-    notificationIdForPlant(plantId, PlantReminderType.water),
-  );
-  await AwesomeNotifications().cancel(
-    notificationIdForPlant(plantId, PlantReminderType.food),
   );
 }

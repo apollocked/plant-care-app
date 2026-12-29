@@ -441,7 +441,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pushReminders => 'Push Reminders';
 
   @override
-  String get notificationsActive => 'Daily notifications are active';
+  String get notificationsActive => 'Reminders come only on days care is due';
 
   @override
   String get tapToEnableNotifications => 'Tap to enable notifications';
@@ -599,7 +599,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyPolicyTitle => 'Privacy Policy';
 
   @override
-  String get privacyPolicyLastUpdated => 'Last updated: May 2026';
+  String get privacyPolicyLastUpdated => 'Last updated: December 2026';
 
   @override
   String get settingsAppearance => 'Appearance';
@@ -637,7 +637,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacySection1Body =>
-      'Plant Care does not collect, store, or transmit any personal data to external servers. All information you provide — including plant names, species, care schedules, and reminder preferences — is stored exclusively on your device using local storage (Hive).\n\nWe do not use analytics SDKs, crash reporting tools, or any third-party services that collect personally identifiable information.';
+      'Plant Care does not collect, store, or transmit any personal data to external servers. All information you provide — including plant names, species, care schedules, reminder preferences, care history and photos — is stored exclusively on your device using local storage (Hive).\n\nWe do not use analytics SDKs, crash reporting tools, or any third-party services that collect personally identifiable information.';
 
   @override
   String get privacySection2Title => '2. Notifications';
@@ -651,14 +651,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacySection3Body =>
-      'Your data is stored locally using Hive, a lightweight and encrypted local database. Since no data leaves your device, there is no risk of data breach from our side.\n\nIf you uninstall the app, all stored data is permanently deleted.';
+      'Your data is stored locally using Hive, a lightweight local database, and photos are kept in the app\'s private storage. We never receive your data. It leaves your device only if you share a backup file or a holiday sheet yourself. A backup file contains your plants and photos and is not encrypted, so share it only with places you trust. Because we hold none of your data, there is no risk of data breach from our side.\n\nIf you uninstall the app, all stored data is permanently deleted.';
 
   @override
   String get privacySection4Title => '4. Third-Party Services';
 
   @override
   String get privacySection4Body =>
-      'This app does not integrate any third-party analytics, advertising, or tracking services. The app uses the following packages solely for local functionality:\n  • Hive — local database\n  • Awesome Notifications — local notification scheduling\n  • Provider — in-app state management\n\nNone of these packages transmit your data externally.';
+      'This app does not integrate any third-party analytics, advertising, or tracking services. The app uses the following packages solely for local functionality:\n  • Hive — local database\n  • Awesome Notifications — local notification scheduling\n  • Provider — in-app state management\n  • Image Picker — adding photos you choose or take\n  • Share Plus — sharing files and lists when you ask\n  • File Picker — opening a backup file you choose\n\nNone of these packages transmit your data externally.';
 
   @override
   String get privacySection5Title => '5. Children\'s Privacy';
@@ -680,4 +680,339 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacySection7Body =>
       'If you have any questions about this privacy policy, please contact us at:\nmahamadbarznji712@gmail.com';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get tomorrow => 'Tomorrow';
+
+  @override
+  String get todayDueNow => 'Due now';
+
+  @override
+  String get todayComingUp => 'Coming up';
+
+  @override
+  String get todayAllDone => 'All done for today';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String careLogged(String label) {
+    return '✅ $label';
+  }
+
+  @override
+  String notifCareTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plants need',
+      one: 'A plant needs',
+    );
+    return '$_temp0 care today';
+  }
+
+  @override
+  String get tabHistory => '📅 History';
+
+  @override
+  String get tabPhotos => '📷 Photos';
+
+  @override
+  String get historyWatered => 'Watered';
+
+  @override
+  String get historyFed => 'Fed';
+
+  @override
+  String get historyLate => 'Late';
+
+  @override
+  String get historyNone => 'No care logged on this day';
+
+  @override
+  String historyDue(String label) {
+    return 'Due: $label';
+  }
+
+  @override
+  String historyDaysLate(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'days',
+      one: 'day',
+    );
+    return '$n $_temp0 late';
+  }
+
+  @override
+  String get historyStart => 'Your history starts with the next care you log.';
+
+  @override
+  String get addPhoto => 'Add a photo';
+
+  @override
+  String get takePhoto => 'Take a photo';
+
+  @override
+  String get chooseFromGallery => 'Choose from gallery';
+
+  @override
+  String get photosEmptyTitle => 'Watch it grow';
+
+  @override
+  String get photosEmptyBody =>
+      'Add a photo now and another in a few weeks, then slide to compare them.';
+
+  @override
+  String get photosCompare => 'Compare photos';
+
+  @override
+  String get deletePhoto => 'Delete photo';
+
+  @override
+  String get deletePhotoConfirm => 'Delete this photo? This cannot be undone.';
+
+  @override
+  String get photoFailed =>
+      'The photo could not be added. Check camera and photo access in your phone settings.';
+
+  @override
+  String get chooseFromLibrary => 'Choose a common plant';
+
+  @override
+  String get libraryHint => 'Fills in the care schedule for you';
+
+  @override
+  String get searchPlants => 'Search plants';
+
+  @override
+  String get libraryNoMatch =>
+      'No match. You can still type any name and set the schedule yourself.';
+
+  @override
+  String get lightLow => 'Low to bright light';
+
+  @override
+  String get lightMedium => 'Medium, indirect light';
+
+  @override
+  String get lightBright => 'Bright, indirect light';
+
+  @override
+  String get lightSun => 'Bright light with some sun';
+
+  @override
+  String get petsToxic => 'Toxic to cats and dogs';
+
+  @override
+  String get petsSafe => 'Safe for cats and dogs';
+
+  @override
+  String get careTasks => '🧺 More care tasks';
+
+  @override
+  String get taskMist => 'Mist leaves';
+
+  @override
+  String get taskRotate => 'Rotate the pot';
+
+  @override
+  String get taskWipe => 'Wipe leaves';
+
+  @override
+  String get taskRepot => 'Repot';
+
+  @override
+  String get taskAdd => 'Add your own task';
+
+  @override
+  String get taskNameLabel => 'Task name';
+
+  @override
+  String get taskEvery => 'Repeat every';
+
+  @override
+  String get taskOff => 'Off';
+
+  @override
+  String scheduleEveryNMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'months',
+      one: 'month',
+    );
+    return 'Every $n $_temp0';
+  }
+
+  @override
+  String get plantDoctor => 'Plant doctor';
+
+  @override
+  String get doctorPickPlant => 'Which plant?';
+
+  @override
+  String get doctorWhatSee => 'What do you see?';
+
+  @override
+  String get doctorYellow => 'Yellow leaves';
+
+  @override
+  String get doctorYellowCause => 'Too much water is the usual cause';
+
+  @override
+  String get doctorYellowFix =>
+      'Let the top 3 cm of soil dry out before you water again, and make sure the pot can drain. One old lower leaf turning yellow is normal.';
+
+  @override
+  String get doctorBrown => 'Brown tips';
+
+  @override
+  String get doctorBrownCause => 'Often dry air or a build-up of salts';
+
+  @override
+  String get doctorBrownFix =>
+      'Keep it away from heaters and air conditioning. Pour plain water through the soil to rinse it, and feed a little less.';
+
+  @override
+  String get doctorDroop => 'Drooping';
+
+  @override
+  String get doctorDroopCause => 'Too dry or too wet';
+
+  @override
+  String get doctorDroopFix =>
+      'Feel the soil. If it is dry, water well. If it is soggy, let it dry and check for soft, brown roots.';
+
+  @override
+  String get doctorFlies => 'Tiny flies';
+
+  @override
+  String get doctorFliesCause => 'Probably fungus gnats';
+
+  @override
+  String get doctorFliesFix =>
+      'They breed in wet soil. Let the top of the soil dry fully, and use sticky traps for the adults.';
+
+  @override
+  String get doctorLeggy => 'Long, pale stems';
+
+  @override
+  String get doctorLeggyCause => 'Not enough light';
+
+  @override
+  String get doctorLeggyFix =>
+      'Move it closer to a window over a few days, and turn the pot every week or two.';
+
+  @override
+  String get doctorPests => 'Webs or sticky spots';
+
+  @override
+  String get doctorPestsCause => 'Likely spider mites, scale or mealybugs';
+
+  @override
+  String get doctorPestsFix =>
+      'Keep it away from other plants. Wipe the leaves, then use insecticidal soap every week until the pests are gone.';
+
+  @override
+  String get doctorHistoryTitle => 'From your care history';
+
+  @override
+  String doctorOverwatered(int count, int days, int suggested) {
+    return 'Watered $count times in the last $days days. This plant usually needs water about every $suggested days.';
+  }
+
+  @override
+  String doctorChange(int n) {
+    return 'Change to every $n days';
+  }
+
+  @override
+  String get doctorDisclaimer =>
+      'General guidance. Plants, homes and seasons differ.';
+
+  @override
+  String get holidaySheet => 'Holiday sheet';
+
+  @override
+  String get holidayDates => 'When are you away?';
+
+  @override
+  String holidayVisits(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n visits',
+      one: '1 visit',
+    );
+    return '$_temp0 needed';
+  }
+
+  @override
+  String get holidayNone => 'No visits needed on these dates';
+
+  @override
+  String get holidayAssume =>
+      'If you finish all care that is due before you leave';
+
+  @override
+  String get holidayShare => 'Share the sheet';
+
+  @override
+  String holidayMessage(String dates) {
+    return '🌿 Plant care while I am away ($dates)';
+  }
+
+  @override
+  String get backup => 'Backup';
+
+  @override
+  String get backupDesc =>
+      'Save plants, history and photos to one file. Open it on a new phone to bring everything back.';
+
+  @override
+  String get backupSave => 'Save a backup';
+
+  @override
+  String get backupRestore => 'Restore from a file';
+
+  @override
+  String backupLast(String date) {
+    return 'Last backup: $date';
+  }
+
+  @override
+  String get backupNever => 'No backup yet';
+
+  @override
+  String get backupConfirmTitle => 'Replace your garden?';
+
+  @override
+  String backupConfirmBody(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'plants',
+      one: 'plant',
+    );
+    return 'The backup from $date has $count $_temp0. It replaces all plants, history and photos in the app now.';
+  }
+
+  @override
+  String get backupReplace => 'Replace';
+
+  @override
+  String get backupRestored => 'Your garden is back 🌿';
+
+  @override
+  String get backupInvalid =>
+      'This file is not a PlantCare backup, or it is damaged. Nothing was changed.';
+
+  @override
+  String get backupFailed => 'The backup did not finish. Please try again.';
 }

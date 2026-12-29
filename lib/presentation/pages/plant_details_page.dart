@@ -5,6 +5,8 @@ import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
 import 'package:plant_care_app/presentation/widgets/details/action_bar.dart';
 import 'package:plant_care_app/presentation/widgets/details/care_info_tab.dart';
+import 'package:plant_care_app/presentation/widgets/details/history_tab.dart';
+import 'package:plant_care_app/presentation/widgets/details/photos_tab.dart';
 import 'package:plant_care_app/presentation/widgets/details/plant_hero_card.dart';
 import 'package:plant_care_app/presentation/widgets/details/schedule_tab.dart';
 import 'package:plant_care_app/presentation/widgets/details/plant_details_appbar.dart';
@@ -28,7 +30,7 @@ class _PlantDetailsPageState extends State<PlantDetailsPage>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
+    _tabController = TabController(length: 4, vsync: this);
   }
 
   @override
@@ -97,6 +99,8 @@ class _PlantDetailsPageState extends State<PlantDetailsPage>
                   children: [
                     CareInfoTab(plant: plant),
                     ScheduleTab(plant: plant, vm: vm),
+                    HistoryTab(plant: plant),
+                    PhotosTab(plant: plant, vm: vm),
                   ],
                 ),
               ),
@@ -104,11 +108,7 @@ class _PlantDetailsPageState extends State<PlantDetailsPage>
           ),
         ),
       ),
-      bottomNavigationBar: DetailsActionBar(
-        plant: plant,
-        vm: vm,
-        isDark: isDark,
-      ),
+      bottomNavigationBar: DetailsActionBar(plant: plant, isDark: isDark),
     );
   }
 

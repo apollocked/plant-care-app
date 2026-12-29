@@ -5,7 +5,9 @@ import 'package:plant_care_app/presentation/pages/plant_details_page.dart';
 import 'package:plant_care_app/presentation/widgets/home/add_plant_fab.dart';
 import 'package:plant_care_app/presentation/widgets/home/empty_state.dart';
 import 'package:plant_care_app/presentation/widgets/home/hero_banner.dart';
+import 'package:plant_care_app/presentation/widgets/care/care_visuals.dart';
 import 'package:plant_care_app/presentation/widgets/home/home_header.dart';
+import 'package:plant_care_app/presentation/widgets/home/home_shortcuts.dart';
 import 'package:plant_care_app/presentation/widgets/home/plant_card.dart';
 import 'package:plant_care_app/presentation/widgets/home/stats_row.dart';
 import 'package:plant_care_app/presentation/widgets/home/urgent_banner.dart';
@@ -178,6 +180,14 @@ class _HomePageState extends State<HomePage>
                 ),
               ),
 
+              if (plantCount > 0)
+                const SliverToBoxAdapter(
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(16, 10, 16, 0),
+                    child: HomeShortcuts(),
+                  ),
+                ),
+
               if (urgent > 0)
                 SliverToBoxAdapter(
                   child: Padding(
@@ -247,12 +257,8 @@ class _HomePageState extends State<HomePage>
                               builder: (_) => PlantDetailsPage(plantId: p.id),
                             ),
                           ),
-                          onWaterTap: () => context
-                              .read<PlantViewModel>()
-                              .markPlantWatered(p.id, context),
-                          onFeedTap: () => context
-                              .read<PlantViewModel>()
-                              .markPlantFed(p.id, context),
+                          onWaterTap: () => logCare(context, p.waterItem),
+                          onFeedTap: () => logCare(context, p.feedItem),
                         ),
                       );
                     },

@@ -270,7 +270,7 @@
     }
   },
   "pushReminders": "Push Reminders",
-  "notificationsActive": "Daily notifications are active",
+  "notificationsActive": "Reminders come only on days care is due",
   "tapToEnableNotifications": "Tap to enable notifications",
   "snackRemindersOn": "🔔 Reminders turned ON for {name}",
   "@snackRemindersOn": {
@@ -357,7 +357,7 @@
   "settings": "Settings",
   "privacyPolicy": "Privacy Policy",
   "privacyPolicyTitle": "Privacy Policy",
-  "privacyPolicyLastUpdated": "Last updated: May 2026",
+  "privacyPolicyLastUpdated": "Last updated: December 2026",
   "settingsAppearance": "Appearance",
   "settingsLanguage": "Language",
   "settingsAbout": "About",
@@ -369,17 +369,193 @@
   "darkMode": "Dark Mode",
   "lightMode": "Light Mode",
   "privacySection1Title": "1. Information We Collect",
-  "privacySection1Body": "Plant Care does not collect, store, or transmit any personal data to external servers. All information you provide — including plant names, species, care schedules, and reminder preferences — is stored exclusively on your device using local storage (Hive).\n\nWe do not use analytics SDKs, crash reporting tools, or any third-party services that collect personally identifiable information.",
+  "privacySection1Body": "Plant Care does not collect, store, or transmit any personal data to external servers. All information you provide — including plant names, species, care schedules, reminder preferences, care history and photos — is stored exclusively on your device using local storage (Hive).\n\nWe do not use analytics SDKs, crash reporting tools, or any third-party services that collect personally identifiable information.",
   "privacySection2Title": "2. Notifications",
   "privacySection2Body": "If you grant permission, Plant Care uses local push notifications to remind you about watering and feeding schedules. No notification data is sent to external servers. All notification scheduling happens entirely on your device.\n\nYou can revoke notification permission at any time through your device settings or within the app.",
   "privacySection3Title": "3. Data Storage & Security",
-  "privacySection3Body": "Your data is stored locally using Hive, a lightweight and encrypted local database. Since no data leaves your device, there is no risk of data breach from our side.\n\nIf you uninstall the app, all stored data is permanently deleted.",
+  "privacySection3Body": "Your data is stored locally using Hive, a lightweight local database, and photos are kept in the app's private storage. We never receive your data. It leaves your device only if you share a backup file or a holiday sheet yourself. A backup file contains your plants and photos and is not encrypted, so share it only with places you trust. Because we hold none of your data, there is no risk of data breach from our side.\n\nIf you uninstall the app, all stored data is permanently deleted.",
   "privacySection4Title": "4. Third-Party Services",
-  "privacySection4Body": "This app does not integrate any third-party analytics, advertising, or tracking services. The app uses the following packages solely for local functionality:\n  • Hive — local database\n  • Awesome Notifications — local notification scheduling\n  • Provider — in-app state management\n\nNone of these packages transmit your data externally.",
+  "privacySection4Body": "This app does not integrate any third-party analytics, advertising, or tracking services. The app uses the following packages solely for local functionality:\n  • Hive — local database\n  • Awesome Notifications — local notification scheduling\n  • Provider — in-app state management\n  • Image Picker — adding photos you choose or take\n  • Share Plus — sharing files and lists when you ask\n  • File Picker — opening a backup file you choose\n\nNone of these packages transmit your data externally.",
   "privacySection5Title": "5. Children's Privacy",
   "privacySection5Body": "Plant Care is safe for all ages. We do not collect any personal information from anyone, including children under 13. All data remains on the user's device.",
   "privacySection6Title": "6. Changes to This Policy",
   "privacySection6Body": "We may update this privacy policy from time to time. Any changes will be reflected within the app. Continued use of the app after changes constitutes acceptance of the updated policy.",
   "privacySection7Title": "7. Contact",
-  "privacySection7Body": "If you have any questions about this privacy policy, please contact us at:\nmahamadbarznji712@gmail.com"
+  "privacySection7Body": "If you have any questions about this privacy policy, please contact us at:\nmahamadbarznji712@gmail.com",
+  "today": "Today",
+  "tomorrow": "Tomorrow",
+  "todayDueNow": "Due now",
+  "todayComingUp": "Coming up",
+  "todayAllDone": "All done for today",
+  "done": "Done",
+  "careLogged": "✅ {label}",
+  "@careLogged": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "notifCareTitle": "{count, plural, one{A plant needs} other{{count} plants need}} care today",
+  "@notifCareTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tabHistory": "📅 History",
+  "tabPhotos": "📷 Photos",
+  "historyWatered": "Watered",
+  "historyFed": "Fed",
+  "historyLate": "Late",
+  "historyNone": "No care logged on this day",
+  "historyDue": "Due: {label}",
+  "@historyDue": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "historyDaysLate": "{n} {n, plural, one{day} other{days}} late",
+  "@historyDaysLate": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "historyStart": "Your history starts with the next care you log.",
+  "addPhoto": "Add a photo",
+  "takePhoto": "Take a photo",
+  "chooseFromGallery": "Choose from gallery",
+  "photosEmptyTitle": "Watch it grow",
+  "photosEmptyBody": "Add a photo now and another in a few weeks, then slide to compare them.",
+  "photosCompare": "Compare photos",
+  "deletePhoto": "Delete photo",
+  "deletePhotoConfirm": "Delete this photo? This cannot be undone.",
+  "photoFailed": "The photo could not be added. Check camera and photo access in your phone settings.",
+  "chooseFromLibrary": "Choose a common plant",
+  "libraryHint": "Fills in the care schedule for you",
+  "searchPlants": "Search plants",
+  "libraryNoMatch": "No match. You can still type any name and set the schedule yourself.",
+  "lightLow": "Low to bright light",
+  "lightMedium": "Medium, indirect light",
+  "lightBright": "Bright, indirect light",
+  "lightSun": "Bright light with some sun",
+  "petsToxic": "Toxic to cats and dogs",
+  "petsSafe": "Safe for cats and dogs",
+  "careTasks": "🧺 More care tasks",
+  "taskMist": "Mist leaves",
+  "taskRotate": "Rotate the pot",
+  "taskWipe": "Wipe leaves",
+  "taskRepot": "Repot",
+  "taskAdd": "Add your own task",
+  "taskNameLabel": "Task name",
+  "taskEvery": "Repeat every",
+  "taskOff": "Off",
+  "scheduleEveryNMonths": "Every {n} {n, plural, one{month} other{months}}",
+  "@scheduleEveryNMonths": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "plantDoctor": "Plant doctor",
+  "doctorPickPlant": "Which plant?",
+  "doctorWhatSee": "What do you see?",
+  "doctorYellow": "Yellow leaves",
+  "doctorYellowCause": "Too much water is the usual cause",
+  "doctorYellowFix": "Let the top 3 cm of soil dry out before you water again, and make sure the pot can drain. One old lower leaf turning yellow is normal.",
+  "doctorBrown": "Brown tips",
+  "doctorBrownCause": "Often dry air or a build-up of salts",
+  "doctorBrownFix": "Keep it away from heaters and air conditioning. Pour plain water through the soil to rinse it, and feed a little less.",
+  "doctorDroop": "Drooping",
+  "doctorDroopCause": "Too dry or too wet",
+  "doctorDroopFix": "Feel the soil. If it is dry, water well. If it is soggy, let it dry and check for soft, brown roots.",
+  "doctorFlies": "Tiny flies",
+  "doctorFliesCause": "Probably fungus gnats",
+  "doctorFliesFix": "They breed in wet soil. Let the top of the soil dry fully, and use sticky traps for the adults.",
+  "doctorLeggy": "Long, pale stems",
+  "doctorLeggyCause": "Not enough light",
+  "doctorLeggyFix": "Move it closer to a window over a few days, and turn the pot every week or two.",
+  "doctorPests": "Webs or sticky spots",
+  "doctorPestsCause": "Likely spider mites, scale or mealybugs",
+  "doctorPestsFix": "Keep it away from other plants. Wipe the leaves, then use insecticidal soap every week until the pests are gone.",
+  "doctorHistoryTitle": "From your care history",
+  "doctorOverwatered": "Watered {count} times in the last {days} days. This plant usually needs water about every {suggested} days.",
+  "@doctorOverwatered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "suggested": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorChange": "Change to every {n} days",
+  "@doctorChange": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorDisclaimer": "General guidance. Plants, homes and seasons differ.",
+  "holidaySheet": "Holiday sheet",
+  "holidayDates": "When are you away?",
+  "holidayVisits": "{n, plural, one{1 visit} other{{n} visits}} needed",
+  "@holidayVisits": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "holidayNone": "No visits needed on these dates",
+  "holidayAssume": "If you finish all care that is due before you leave",
+  "holidayShare": "Share the sheet",
+  "holidayMessage": "🌿 Plant care while I am away ({dates})",
+  "@holidayMessage": {
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "backup": "Backup",
+  "backupDesc": "Save plants, history and photos to one file. Open it on a new phone to bring everything back.",
+  "backupSave": "Save a backup",
+  "backupRestore": "Restore from a file",
+  "backupLast": "Last backup: {date}",
+  "@backupLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupNever": "No backup yet",
+  "backupConfirmTitle": "Replace your garden?",
+  "backupConfirmBody": "The backup from {date} has {count} {count, plural, one{plant} other{plants}}. It replaces all plants, history and photos in the app now.",
+  "@backupConfirmBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupReplace": "Replace",
+  "backupRestored": "Your garden is back 🌿",
+  "backupInvalid": "This file is not a PlantCare backup, or it is damaged. Nothing was changed.",
+  "backupFailed": "The backup did not finish. Please try again."
 }

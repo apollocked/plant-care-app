@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
+import 'package:plant_care_app/data/plant_library.dart';
 import 'package:plant_care_app/data/services/notification_service.dart';
 import 'package:plant_care_app/data/services/storage_service.dart';
 
@@ -24,6 +25,22 @@ class AddPlantViewModel extends ChangeNotifier {
 
   bool waterUnitIsWeeks = false;
   bool feedUnitIsWeeks = true;
+
+  PlantSpecies? species;
+  String _speciesText = '';
+
+  /// Fills the form from the library. A name already typed is kept.
+  void applySpecies(PlantSpecies picked, String languageCode) {
+    species = picked;
+    _speciesText = picked.nameIn(languageCode);
+    speciesCtrl.text = _speciesText;
+    if (nameCtrl.text.trim().isEmpty) nameCtrl.text = _speciesText;
+    waterUnitIsWeeks = false;
+    feedUnitIsWeeks = false;
+    waterDaysCtrl.text = '${picked.waterDays}';
+    feedDaysCtrl.text = '${picked.feedDays}';
+    notifyListeners();
+  }
 
   void updateWaterTime(TimeOfDay time) {
     waterTime = time;
@@ -82,6 +99,8 @@ class AddPlantViewModel extends ChangeNotifier {
       id: DateTime.now().microsecondsSinceEpoch.toString(),
       name: nameCtrl.text.trim(),
       species: speciesCtrl.text.trim().isEmpty ? null : speciesCtrl.text.trim(),
+      // Retyping the species means it is no longer the library plant.
+      libraryId: speciesCtrl.text.trim() == _speciesText ? species?.id : null,
       waterIntervalDays: _resolveInterval(waterDaysCtrl.text, waterUnitIsWeeks),
       feedIntervalDays: _resolveInterval(feedDaysCtrl.text, feedUnitIsWeeks),
       waterReminderHour: waterTime.hour,

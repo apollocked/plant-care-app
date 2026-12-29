@@ -31,6 +31,8 @@ class DetailsTabBar extends StatelessWidget {
               : Colors.white.withValues(alpha: 0.6),
           child: TabBar(
             controller: controller,
+            isScrollable: true,
+            tabAlignment: TabAlignment.start,
             dividerColor: Colors.transparent,
             indicatorSize: TabBarIndicatorSize.tab,
             indicator: BoxDecoration(
@@ -60,6 +62,8 @@ class DetailsTabBar extends StatelessWidget {
             tabs: [
               Tab(text: loc.tabCareInfo),
               Tab(text: loc.tabSchedule),
+              Tab(text: loc.tabHistory),
+              Tab(text: loc.tabPhotos),
             ],
           ),
         ),

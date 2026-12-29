@@ -2,18 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/theme/app_colors.dart';
 import 'package:plant_care_app/data/model/plant_model.dart';
-import 'package:plant_care_app/logic/plant_viewmodel.dart';
+import 'package:plant_care_app/presentation/widgets/care/care_visuals.dart';
 
 class DetailsActionBar extends StatelessWidget {
   const DetailsActionBar({
     super.key,
     required this.plant,
-    required this.vm,
     required this.isDark,
   });
 
   final PlantModel plant;
-  final PlantViewModel vm;
   final bool isDark;
 
   @override
@@ -53,15 +51,7 @@ class DetailsActionBar extends StatelessWidget {
               icon: Icons.water_drop_rounded,
               colors: [AppColors.actionWaterStart, AppColors.actionWaterEnd],
               shadowColor: AppColors.water,
-              onTap: () async {
-                await vm.markPlantWatered(plant.id, context);
-                if (context.mounted) {
-                  _snack(
-                    context,
-                    AppLocalizations.of(context)!.snackWatered(plant.name),
-                  );
-                }
-              },
+              onTap: () => logCare(context, plant.waterItem),
             ),
           ),
           const SizedBox(width: 12),
@@ -71,29 +61,10 @@ class DetailsActionBar extends StatelessWidget {
               icon: Icons.grass_rounded,
               colors: [AppColors.actionFeedStart, AppColors.actionFeedEnd],
               shadowColor: AppColors.success,
-              onTap: () async {
-                await vm.markPlantFed(plant.id, context);
-                if (context.mounted) {
-                  _snack(
-                    context,
-                    AppLocalizations.of(context)!.snackFed(plant.name),
-                  );
-                }
-              },
+              onTap: () => logCare(context, plant.feedItem),
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  void _snack(BuildContext ctx, String msg) {
-    ScaffoldMessenger.of(ctx).showSnackBar(
-      SnackBar(
-        content: Text(msg),
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        duration: const Duration(seconds: 2),
       ),
     );
   }

@@ -4,6 +4,8 @@ import 'package:plant_care_app/core/l10n/l10n.dart';
 import 'package:plant_care_app/logic/language_viewmodel.dart';
 import 'package:plant_care_app/logic/theme_viewmodel.dart';
 import 'package:plant_care_app/presentation/pages/privacy_policy_page.dart';
+import 'package:plant_care_app/logic/plant_viewmodel.dart';
+import 'package:plant_care_app/presentation/widgets/settings/backup_section.dart';
 import 'package:plant_care_app/presentation/widgets/settings/glass_container.dart';
 import 'package:plant_care_app/presentation/widgets/settings/gradient_scaffold.dart';
 import 'package:plant_care_app/presentation/widgets/settings/widget_creation_section.dart';
@@ -109,12 +111,17 @@ class SettingsPage extends StatelessWidget {
                                   color: scheme.primary,
                                 )
                               : null,
-                          onTap: () => langService.setLocale(locale),
+                          onTap: () {
+                            langService.setLocale(locale);
+                            context.read<PlantViewModel>().refreshReminders();
+                          },
                         );
                       }).toList(),
                     ),
                   ),
                 ),
+                const SizedBox(height: 24),
+                BackupSection(scheme: scheme),
                 const SizedBox(height: 24),
                 WidgetCreationSection(scheme: scheme),
                 const SizedBox(height: 24),

@@ -29,7 +29,7 @@ class DeletePlantDialog extends StatelessWidget {
         ),
         ElevatedButton(
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.error,
+            backgroundColor: AppColors.errorFill,
             foregroundColor: Colors.white,
           ),
           onPressed: () => _performDelete(context),

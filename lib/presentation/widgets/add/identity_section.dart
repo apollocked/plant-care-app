@@ -30,7 +30,7 @@ class PlantIdentitySection extends StatelessWidget {
           validator: (String? v) =>
               (v == null || v.trim().isEmpty) ? loc.validatorEnterName : null,
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 16),
         TextFormField(
           controller: speciesCtrl,
           decoration: InputDecoration(

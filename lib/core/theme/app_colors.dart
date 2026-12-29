@@ -36,6 +36,9 @@ abstract final class AppColors {
   static const Color warning = Color(0xFFF5B800); // "look at this"
   static const Color success = Color(0xFF1F9D55);
   static const Color error = Color(0xFFE5484D);
+  static const Color errorFill = Color(
+    0xFFD2333A,
+  ); // dark enough for white text
 
   // ── Tiles ──
   static const Tone waterTone = (bg: water, fg: Colors.white);

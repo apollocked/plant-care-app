@@ -59,7 +59,7 @@ class UpcomingDateRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final ThemeData theme = Theme.of(context);
-    final Color late = AppColors.readable(AppColors.error, theme.brightness);
+    final Color late = AppColors.alertTone(theme.brightness).fg;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(

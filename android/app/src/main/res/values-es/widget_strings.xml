@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_care">Mis plantas</string>
+    <string name="w_care_desc">Cuántas plantas necesitan cuidados hoy, y cuáles</string>
+    <string name="w_next">Lo próximo</string>
+    <string name="w_next_desc">Días hasta el próximo cuidado</string>
+    <string name="w_list">Lista de hoy</string>
+    <string name="w_list_desc">Todas las tareas de hoy, con su hora</string>
+    <string name="w_buttons">Botones de hecho</string>
+    <string name="w_buttons_desc">Marca los cuidados sin abrir la app</string>
+    <string name="w_one">Una planta</string>
+    <string name="w_one_desc">Una planta que eliges, con su foto y su próximo cuidado</string>
+    <string name="w_week">Semana</string>
+    <string name="w_week_desc">Los cuidados de los próximos siete días</string>
+    <string name="w_streak">Racha de cuidados</string>
+    <string name="w_streak_desc">Cuántos días seguidos cuidaste a tiempo</string>
+    <string name="w_memory">Recuerdo en foto</string>
+    <string name="w_memory_desc">Una foto antigua de tus plantas, otra cada día</string>
+    <string name="w_shortcuts">Accesos directos</string>
+    <string name="w_shortcuts_desc">Añade una planta, mira hoy o pregunta al doctor</string>
+    <string name="w_water">Agua</string>
+    <string name="w_feed">Comida</string>
+    <string name="w_mist">Rociar las hojas</string>
+    <string name="w_rotate">Girar la maceta</string>
+    <string name="w_wipe">Limpiar las hojas</string>
+    <string name="w_repot">Trasplantar</string>
+    <string name="w_today">Hoy</string>
+    <string name="w_due_now">Pendiente</string>
+    <string name="w_all_done">Todo listo</string>
+    <string name="w_next_item">Luego: %1$s, %2$s</string>
+    <string name="w_tomorrow">Mañana: %1$s</string>
+    <string name="w_done">Hecho</string>
+    <string name="w_add_plant">Añadir planta</string>
+    <string name="w_doctor">Doctor</string>
+    <string name="w_choose">¿Qué planta?</string>
+    <string name="w_open_app">Toca para abrir la app y llenar este widget</string>
+    <string name="w_no_plants">Toca para añadir tu primera planta</string>
+    <string name="w_no_photos">Las fotos de tus plantas vuelven aquí después de un mes</string>
+    <plurals name="w_need_care">
+        <item quantity="one">necesita cuidados hoy</item>
+        <item quantity="other">necesitan cuidados hoy</item>
+    </plurals>
+    <plurals name="w_days_left">
+        <item quantity="one">día restante</item>
+        <item quantity="other">días restantes</item>
+    </plurals>
+    <plurals name="w_days_on_time">
+        <item quantity="one">día de cuidados a tiempo</item>
+        <item quantity="other">días de cuidados a tiempo</item>
+    </plurals>
+    <plurals name="w_months_ago">
+        <item quantity="one">hace %1$s mes</item>
+        <item quantity="other">hace %1$s meses</item>
+    </plurals>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From design/plant-icons/build.py. White, so the widgets can tint it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M9.000 3.800H20.600V15.000C20.600 18.080 18.080 20.600 15.000 20.600H5.416C4.307 20.600 3.400 19.693 3.400 18.584V9.400C3.400 6.320 5.920 3.800 9.000 3.800Z" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M7.3 12.9C8.8 13.5 9.9 14.6 10.7 16.3C11.9 13.4 13.6 11.1 16.2 9.4" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>

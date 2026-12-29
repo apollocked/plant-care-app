@@ -55,7 +55,9 @@ void _open(Set<String> plantIds) {
     return;
   }
   navigator.push(
-    MaterialPageRoute(builder: (_) => PlantDetailsPage(plantId: plantIds.first)),
+    MaterialPageRoute(
+      builder: (_) => PlantDetailsPage(plantId: plantIds.first),
+    ),
   );
 }
 
@@ -69,34 +71,49 @@ void openPendingNotification() {
 /// The care a reminder is about, as written by [createCareReminder].
 List<({String plantId, String type})> _itemsIn(ReceivedAction action) =>
     <({String plantId, String type})>[
-      for (final String item
-          in (action.payload?['items'] ?? '').split(','))
+      for (final String item in (action.payload?['items'] ?? '').split(','))
         if (item.split('|') case [final String plantId, final String type])
           (plantId: plantId, type: type),
     ];
 
 Future<void> _markDone(ReceivedAction receivedAction) async {
+  Future<void> log(PlantViewModel vm) async {
+    for (final ({String plantId, String type}) i in _itemsIn(receivedAction)) {
+      // Other reminders still on screen may not be done yet, so leave them.
+      await vm.markCareDone(i.plantId, i.type, dismissShown: false);
+    }
+    await vm.synced;
+  }
+
   final BuildContext? ctx = navigatorKey.currentContext;
-  final PlantViewModel vm;
-  bool closeStorage = false;
-  if (ctx != null) {
-    vm = ctx.read<PlantViewModel>();
-  } else {
-    // The app is closed: this runs in its own isolate with nothing set up.
-    DartPluginRegistrant.ensureInitialized();
-    closeStorage = !Hive.isBoxOpen(StorageService.plantsBoxName);
-    final StorageService storage = StorageService();
-    if (closeStorage) await storage.init();
-    vm = PlantViewModel(storage, NotificationService());
-    await vm.loadPlants(dismissShown: false);
-  }
-  for (final ({String plantId, String type}) i in _itemsIn(receivedAction)) {
-    // Other reminders still on screen may not be done yet, so leave them.
-    await vm.markCareDone(i.plantId, i.type, dismissShown: false);
-  }
-  await vm.synced;
-  if (closeStorage) await Hive.close();
+  await (ctx != null ? log(ctx.read<PlantViewModel>()) : whileClosed(log));
 }
+
+Future<void> _closedQueue = Future<void>.value();
+
+/// Runs [action] on the saved plants while the app is closed: in an isolate of
+/// its own, with nothing set up. One at a time, because each closes the
+/// storage it opened.
+Future<void> whileClosed(Future<void> Function(PlantViewModel vm) action) =>
+    _closedQueue = _closedQueue.then((_) async {
+      DartPluginRegistrant.ensureInitialized();
+      final bool closeStorage = !Hive.isBoxOpen(StorageService.plantsBoxName);
+      final StorageService storage = StorageService();
+      try {
+        if (closeStorage) await storage.init();
+        final PlantViewModel vm = PlantViewModel(
+          storage,
+          NotificationService(),
+        );
+        await vm.loadPlants(dismissShown: false);
+        await action(vm);
+        await vm.synced;
+      } catch (e) {
+        debugPrint('Care could not be logged while the app is closed: $e');
+      } finally {
+        if (closeStorage) await Hive.close();
+      }
+    });
 
 Future<void> createCareReminder(
   ReminderSlot slot,

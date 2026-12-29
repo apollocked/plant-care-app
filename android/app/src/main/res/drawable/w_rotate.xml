@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From design/plant-icons/build.py. White, so the widgets can tint it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M6.800 6.600H17.200V10.632C17.200 13.253 16.160 15.000 14.080 15.000H9.920C7.840 15.000 6.800 13.253 6.800 10.632Z" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M12.000 6.400C14.005 7.138 16.357 4.450 16.200 1.600C13.355 1.822 11.003 4.510 12.000 6.400Z" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M4 11.6C1.8 13 1.6 14.8 3.4 16.4C5.4 18.2 8.8 19 12.8 19" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M20 11.6C22 13 22.4 14.6 20.8 16.2C20 17 18.8 17.6 17.4 18.1" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M10.6 16.2C11.1 17.5 11.9 18.4 13.2 19C11.9 19.6 11.1 20.5 10.6 21.8" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>

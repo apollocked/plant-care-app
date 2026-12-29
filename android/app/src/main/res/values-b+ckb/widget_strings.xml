@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_care">ڕووەکەکانم</string>
+    <string name="w_care_desc">ئەمڕۆ چەند ڕووەک پێویستیان بە چاودێرییە و کامانەن</string>
+    <string name="w_next">دواتر</string>
+    <string name="w_next_desc">ڕۆژەکانی ماوە بۆ چاودێری داهاتوو</string>
+    <string name="w_list">لیستی ئەمڕۆ</string>
+    <string name="w_list_desc">هەموو کارەکانی ئەمڕۆ لەگەڵ کاتەکانیان</string>
+    <string name="w_buttons">دوگمەکانی تەواو</string>
+    <string name="w_buttons_desc">چاودێری تۆمار بکە بەبێ کردنەوەی ئەپەکە</string>
+    <string name="w_one">یەک ڕووەک</string>
+    <string name="w_one_desc">ڕووەکێک کە هەڵیدەبژێریت، لەگەڵ وێنە و چاودێری داهاتووی</string>
+    <string name="w_week">هەفتە</string>
+    <string name="w_week_desc">چاودێری پێویست لە حەوت ڕۆژی داهاتوودا</string>
+    <string name="w_streak">زنجیرەی چاودێری</string>
+    <string name="w_streak_desc">چەند ڕۆژ لەسەر یەک چاودێری لە کاتی خۆیدا بووە</string>
+    <string name="w_memory">یادگاری وێنەیی</string>
+    <string name="w_memory_desc">وێنەیەکی کۆنی ڕووەکەکانت، هەموو ڕۆژێک دەگۆڕێت</string>
+    <string name="w_shortcuts">قەدبڕەکان</string>
+    <string name="w_shortcuts_desc">ڕووەک زیاد بکە، ئەمڕۆ ببینە، یان لە پزیشکی ڕووەک بپرسە</string>
+    <string name="w_water">ئاو</string>
+    <string name="w_feed">خۆراک</string>
+    <string name="w_mist">ئاوپرژاندنی گەڵاکان</string>
+    <string name="w_rotate">سووڕاندنی گۆزە</string>
+    <string name="w_wipe">سڕینی گەڵاکان</string>
+    <string name="w_repot">گۆڕینی گۆزە</string>
+    <string name="w_today">ئەمڕۆ</string>
+    <string name="w_due_now">ئێستا پێویستە</string>
+    <string name="w_all_done">هەموو تەواو</string>
+    <string name="w_next_item">دواتر: %1$s، %2$s</string>
+    <string name="w_tomorrow">سبەی: %1$s</string>
+    <string name="w_done">تەواو</string>
+    <string name="w_add_plant">زیادکردنی ڕووەک</string>
+    <string name="w_doctor">پزیشک</string>
+    <string name="w_choose">کام ڕووەک؟</string>
+    <string name="w_open_app">کرتە بکە بۆ کردنەوەی ئەپەکە و پڕکردنەوەی ئەم وێجەتە</string>
+    <string name="w_no_plants">کرتە بکە بۆ زیادکردنی یەکەم ڕووەک</string>
+    <string name="w_no_photos">وێنەی ڕووەکەکانت دوای مانگێک لێرە دەردەکەونەوە</string>
+    <plurals name="w_need_care">
+        <item quantity="other">پێویستی بە چاودێرییە ئەمڕۆ</item>
+    </plurals>
+    <plurals name="w_days_left">
+        <item quantity="other">ڕۆژ ماوە</item>
+    </plurals>
+    <plurals name="w_days_on_time">
+        <item quantity="other">ڕۆژ چاودێری لە کاتی خۆیدا</item>
+    </plurals>
+    <plurals name="w_months_ago">
+        <item quantity="other">%1$s مانگ لەمەوبەر</item>
+    </plurals>
+</resources>

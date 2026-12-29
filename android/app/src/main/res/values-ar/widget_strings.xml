@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_care">نباتاتي</string>
+    <string name="w_care_desc">كم نبتة تحتاج إلى رعاية اليوم، وأيها</string>
+    <string name="w_next">التالي</string>
+    <string name="w_next_desc">الأيام المتبقية حتى الرعاية التالية</string>
+    <string name="w_list">قائمة اليوم</string>
+    <string name="w_list_desc">كل مهام اليوم مع أوقاتها</string>
+    <string name="w_buttons">أزرار الإنجاز</string>
+    <string name="w_buttons_desc">سجّل الرعاية دون فتح التطبيق</string>
+    <string name="w_one">نبتة واحدة</string>
+    <string name="w_one_desc">نبتة تختارها مع صورتها ورعايتها التالية</string>
+    <string name="w_week">الأسبوع</string>
+    <string name="w_week_desc">الرعاية المستحقة في الأيام السبعة القادمة</string>
+    <string name="w_streak">سلسلة الرعاية</string>
+    <string name="w_streak_desc">كم يومًا متتاليًا تمت الرعاية في وقتها</string>
+    <string name="w_memory">ذكرى مصورة</string>
+    <string name="w_memory_desc">صورة قديمة لنباتاتك، تتغير كل يوم</string>
+    <string name="w_shortcuts">اختصارات</string>
+    <string name="w_shortcuts_desc">أضف نبتة أو شاهد مهام اليوم أو اسأل طبيب النباتات</string>
+    <string name="w_water">ماء</string>
+    <string name="w_feed">غذاء</string>
+    <string name="w_mist">رش الأوراق</string>
+    <string name="w_rotate">تدوير الأصيص</string>
+    <string name="w_wipe">مسح الأوراق</string>
+    <string name="w_repot">إعادة الزراعة في أصيص</string>
+    <string name="w_today">اليوم</string>
+    <string name="w_due_now">مستحق الآن</string>
+    <string name="w_all_done">تم كل شيء</string>
+    <string name="w_next_item">التالي: %1$s، %2$s</string>
+    <string name="w_tomorrow">غدًا: %1$s</string>
+    <string name="w_done">تم</string>
+    <string name="w_add_plant">إضافة نبتة</string>
+    <string name="w_doctor">الطبيب</string>
+    <string name="w_choose">أي نبتة؟</string>
+    <string name="w_open_app">اضغط لفتح التطبيق وملء هذه الأداة</string>
+    <string name="w_no_plants">اضغط لإضافة أول نبتة</string>
+    <string name="w_no_photos">تعود صور نباتاتك إلى هنا بعد شهر</string>
+    <plurals name="w_need_care">
+        <item quantity="zero">بحاجة إلى رعاية اليوم</item>
+        <item quantity="one">بحاجة إلى رعاية اليوم</item>
+        <item quantity="two">بحاجة إلى رعاية اليوم</item>
+        <item quantity="few">بحاجة إلى رعاية اليوم</item>
+        <item quantity="many">بحاجة إلى رعاية اليوم</item>
+        <item quantity="other">بحاجة إلى رعاية اليوم</item>
+    </plurals>
+    <plurals name="w_days_left">
+        <item quantity="zero">يومًا متبقيًا</item>
+        <item quantity="one">يوم متبقٍ</item>
+        <item quantity="two">يومان متبقيان</item>
+        <item quantity="few">أيام متبقية</item>
+        <item quantity="many">يومًا متبقيًا</item>
+        <item quantity="other">يومًا متبقيًا</item>
+    </plurals>
+    <plurals name="w_days_on_time">
+        <item quantity="zero">يوم رعاية في وقتها</item>
+        <item quantity="one">يوم رعاية في وقتها</item>
+        <item quantity="two">يوما رعاية في وقتها</item>
+        <item quantity="few">أيام رعاية في وقتها</item>
+        <item quantity="many">يوم رعاية في وقتها</item>
+        <item quantity="other">يوم رعاية في وقتها</item>
+    </plurals>
+    <plurals name="w_months_ago">
+        <item quantity="zero">قبل %1$s شهرًا</item>
+        <item quantity="one">قبل شهر</item>
+        <item quantity="two">قبل شهرين</item>
+        <item quantity="few">قبل %1$s أشهر</item>
+        <item quantity="many">قبل %1$s شهرًا</item>
+        <item quantity="other">قبل %1$s شهرًا</item>
+    </plurals>
+</resources>

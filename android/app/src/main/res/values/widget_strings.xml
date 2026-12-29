@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget texts. The app's own texts are in lib/core/l10n. -->
+<resources>
+    <string name="w_care">My plants</string>
+    <string name="w_care_desc">How many plants need care today, and which</string>
+    <string name="w_next">Next up</string>
+    <string name="w_next_desc">Days until the next care</string>
+    <string name="w_list">Today list</string>
+    <string name="w_list_desc">Every task for today, with its time</string>
+    <string name="w_buttons">Done buttons</string>
+    <string name="w_buttons_desc">Tick off care without opening the app</string>
+    <string name="w_one">One plant</string>
+    <string name="w_one_desc">A plant you choose, with its photo and next care</string>
+    <string name="w_week">Week</string>
+    <string name="w_week_desc">The care due in the next seven days</string>
+    <string name="w_streak">Care streak</string>
+    <string name="w_streak_desc">How many days in a row care was on time</string>
+    <string name="w_memory">Photo memory</string>
+    <string name="w_memory_desc">An older photo of your plants, a new one each day</string>
+    <string name="w_shortcuts">Shortcuts</string>
+    <string name="w_shortcuts_desc">Add a plant, see today, or ask the plant doctor</string>
+    <string name="w_water">Water</string>
+    <string name="w_feed">Feed</string>
+    <string name="w_mist">Mist leaves</string>
+    <string name="w_rotate">Rotate the pot</string>
+    <string name="w_wipe">Wipe leaves</string>
+    <string name="w_repot">Repot</string>
+    <string name="w_today">Today</string>
+    <string name="w_due_now">Due now</string>
+    <string name="w_all_done">All done</string>
+    <string name="w_next_item">Next: %1$s, %2$s</string>
+    <string name="w_tomorrow">Tomorrow: %1$s</string>
+    <string name="w_done">Done</string>
+    <string name="w_add_plant">Add plant</string>
+    <string name="w_doctor">Doctor</string>
+    <string name="w_choose">Which plant?</string>
+    <string name="w_open_app">Tap to open PlantCare and fill this widget</string>
+    <string name="w_no_plants">Tap to add your first plant</string>
+    <string name="w_no_photos">Photos of your plants come back here after a month</string>
+    <plurals name="w_need_care">
+        <item quantity="one">needs care today</item>
+        <item quantity="other">need care today</item>
+    </plurals>
+    <plurals name="w_days_left">
+        <item quantity="one">day left</item>
+        <item quantity="other">days left</item>
+    </plurals>
+    <plurals name="w_days_on_time">
+        <item quantity="one">day of care on time</item>
+        <item quantity="other">days of care on time</item>
+    </plurals>
+    <plurals name="w_months_ago">
+        <item quantity="one">%1$s month ago</item>
+        <item quantity="other">%1$s months ago</item>
+    </plurals>
+</resources>

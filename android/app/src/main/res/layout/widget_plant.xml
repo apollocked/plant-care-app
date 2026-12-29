@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/w_tile_panel"
+    android:orientation="vertical"
+    android:padding="10dp">
+    <FrameLayout android:id="@+id/tile" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ImageView android:id="@+id/icon" android:layout_width="40dp" android:layout_height="40dp" android:layout_gravity="center" android:src="@drawable/w_plant" android:importantForAccessibility="no" />
+        <ImageView android:id="@+id/photo" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:visibility="gone" android:importantForAccessibility="no" />
+    </FrameLayout>
+    <TextView android:id="@+id/name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAlignment="viewStart" android:maxLines="1" android:ellipsize="end" android:layout_marginTop="6dp" android:layout_marginHorizontal="4dp" android:textSize="14sp" android:fontFamily="sans-serif" android:textStyle="bold" />
+    <TextView android:id="@+id/detail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAlignment="viewStart" android:maxLines="1" android:ellipsize="end" android:layout_marginHorizontal="4dp" android:textSize="12sp" />
+    <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="4dp" android:layout_marginHorizontal="4dp" android:max="100" android:progressDrawable="@drawable/w_progress" android:importantForAccessibility="no" />
+</LinearLayout>

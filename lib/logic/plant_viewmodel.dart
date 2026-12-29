@@ -78,20 +78,23 @@ class PlantViewModel extends ChangeNotifier {
   Future<void> confirmDeletePlant(PlantModel plant) =>
       _storageService.deletePhotos(plant.photos);
 
-  /// Logs care done now. Returns a function that takes it back, or null if the
-  /// plant or task no longer exists.
+  /// Logs care done now, or [at] an earlier moment for a tap on a widget.
+  /// Returns a function that takes it back, or null if the plant or task no
+  /// longer exists or newer care is already logged.
   Future<Future<void> Function()?> markCareDone(
     String plantId,
     String type, {
     bool dismissShown = true,
+    DateTime? at,
   }) async {
     final PlantModel? plant = getPlantById(plantId);
     final CareItem? item = plant?.careItems
         .where((CareItem i) => i.type == type)
         .firstOrNull;
     if (plant == null || item == null) return null;
+    if (at != null && !at.isAfter(item.last)) return null;
 
-    final DateTime now = DateTime.now();
+    final DateTime now = at ?? DateTime.now();
     CareEntry? entry;
     // A second tap on the same day is the same care, not a new one.
     if (!plant.log.any(

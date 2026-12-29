@@ -93,39 +93,58 @@ int? overwateredCount(PlantModel plant, int suggestedDays, DateTime now) {
       : null;
 }
 
-/// What the home screen widget shows from [now] on: today's numbers, then one
-/// entry for each later day on which they change.
+/// Everything the home screen widgets show, as saved for the Android side.
 ///
-/// shortcut: looks [days] ahead. If the app stays closed longer, the widget
-/// keeps the last entry; count on the Android side if that ever matters.
-List<({DateTime from, int happy, int needWater, int needFood})> widgetDays(
+/// Days are numbers (days since 1970), so the widgets can count by themselves
+/// on days when the app is not opened. CareData.kt reads this; keep the two in
+/// step.
+Map<String, dynamic> widgetData(
   Iterable<PlantModel> plants,
   DateTime now, {
-  int days = 14,
+  required String language,
+  required String? theme,
+  required String Function(String file) photoPath,
 }) {
-  final List<({DateTime from, int happy, int needWater, int needFood})> result =
-      <({DateTime from, int happy, int needWater, int needFood})>[];
-  for (int d = 0; d < days; d++) {
-    final DateTime day = DateTime(now.year, now.month, now.day + d);
-    int happy = 0, needWater = 0, needFood = 0;
-    for (final PlantModel p in plants) {
-      final bool water = p.waterItem.isDueOn(day);
-      final bool food = p.feedItem.isDueOn(day);
-      if (water) needWater++;
-      if (food) needFood++;
-      if (!water && !food) happy++;
-    }
-    if (result.isEmpty ||
-        result.last.happy != happy ||
-        result.last.needWater != needWater ||
-        result.last.needFood != needFood) {
-      result.add((
-        from: day,
-        happy: happy,
-        needWater: needWater,
-        needFood: needFood,
-      ));
-    }
+  int dayNumber(DateTime d) => daysBetween(DateTime(1970), d);
+  final int today = dayNumber(now);
+  int? firstCare;
+  final Set<int> missed = <int>{};
+  for (final CareEntry e in plants.expand((PlantModel p) => p.log)) {
+    final int day = dayNumber(e.at);
+    firstCare = min(firstCare ?? day, day);
+    missed.addAll(<int>[for (int d = day - e.daysLate; d < day; d++) d]);
   }
-  return result;
+  return <String, dynamic>{
+    'language': language,
+    'theme': theme ?? 'system',
+    'plants': <Map<String, dynamic>>[
+      for (final PlantModel p in plants)
+        <String, dynamic>{
+          'id': p.id,
+          'name': p.name,
+          'items': <Map<String, dynamic>>[
+            for (final CareItem i in p.careItems)
+              <String, dynamic>{
+                'type': i.type,
+                'name': i.name,
+                'day': dayNumber(i.due),
+                'every': max(1, i.intervalDays),
+                'minute': i.hour * 60 + i.minute,
+              },
+          ],
+          'photos': <Map<String, dynamic>>[
+            for (final PlantPhoto photo in p.photos)
+              <String, dynamic>{
+                'file': photoPath(photo.file),
+                'day': dayNumber(photo.takenAt),
+              },
+          ],
+        },
+    ],
+    'streakFrom': firstCare == null
+        ? null
+        : missed.fold<int>(firstCare, (int a, int d) => max(a, d + 1)),
+    // The streak widget shows the last week.
+    'missed': missed.where((int d) => d > today - 7).toList()..sort(),
+  };
 }

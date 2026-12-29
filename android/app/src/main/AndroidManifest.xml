@@ -9,21 +9,86 @@
     <application
         android:label="Plant Care"
         android:name="${applicationName}"
-        android:icon="@mipmap/launcher_icon">
+        android:icon="@mipmap/launcher_icon"
+        android:supportsRtl="true">
         <!-- The plugin exports these, which lets any app send it fake reminder
              events. Only this app and the system need to reach them.
              DartRefreshSchedulesReceiver stays exported: it handles restarts. -->
         <receiver android:name="me.carda.awesome_notifications.DartNotificationActionReceiver" android:exported="false" tools:replace="android:exported" />
         <receiver android:name="me.carda.awesome_notifications.DartDismissedNotificationReceiver" android:exported="false" tools:replace="android:exported" />
         <receiver android:name="me.carda.awesome_notifications.DartScheduledNotificationReceiver" android:exported="false" tools:replace="android:exported" />
-         <receiver android:name=".MyWidgetProvider" android:exported="true">
+        <!-- Home screen widgets. Their class names are saved on home screens: never rename one. -->
+        <receiver android:name="com.apollo.plant_care.MyWidgetProvider" android:exported="true" android:label="@string/w_care">
             <intent-filter>
-                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
-             <meta-data
-        android:name="android.appwidget.provider"
-        android:resource="@xml/widget_info" />
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
         </receiver>
+        <receiver android:name="com.apollo.plant_care.NextWidget" android:exported="true" android:label="@string/w_next">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_next" />
+        </receiver>
+        <receiver android:name="com.apollo.plant_care.TodayWidget" android:exported="true" android:label="@string/w_list">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_today" />
+        </receiver>
+        <receiver android:name="com.apollo.plant_care.DoneWidget" android:exported="true" android:label="@string/w_buttons">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_done" />
+        </receiver>
+        <receiver android:name="com.apollo.plant_care.PlantWidget" android:exported="true" android:label="@string/w_one">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_plant" />
+        </receiver>
+        <receiver android:name="com.apollo.plant_care.WeekWidget" android:exported="true" android:label="@string/w_week">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_week" />
+        </receiver>
+        <receiver android:name="com.apollo.plant_care.StreakWidget" android:exported="true" android:label="@string/w_streak">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_streak" />
+        </receiver>
+        <receiver android:name="com.apollo.plant_care.PhotoWidget" android:exported="true" android:label="@string/w_memory">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_photo" />
+        </receiver>
+        <receiver android:name="com.apollo.plant_care.ShortcutWidget" android:exported="true" android:label="@string/w_shortcuts">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_shortcuts" />
+        </receiver>
+        <activity
+            android:name="com.apollo.plant_care.PlantChoiceActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+        <!-- Done taps, and drawing the widgets again when the day changes. -->
+        <receiver android:name="com.apollo.plant_care.CareReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name="es.antonborri.home_widget.HomeWidgetBackgroundReceiver" android:exported="false" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

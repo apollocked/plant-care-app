@@ -5,6 +5,7 @@ import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/l10n/l10n.dart';
 import 'package:plant_care_app/core/notifications/notification_helper.dart';
 import 'package:plant_care_app/core/theme/app_theme.dart';
+import 'package:plant_care_app/core/widget_actions.dart';
 import 'package:plant_care_app/data/services/notification_service.dart';
 import 'package:plant_care_app/data/services/storage_service.dart';
 import 'package:plant_care_app/logic/language_viewmodel.dart';
@@ -59,17 +60,15 @@ Future<void> main() async {
     ),
   );
 
-  // The widget picture needs a running app, so the one loadPlants tried to
-  // draw above did nothing.
   WidgetsBinding.instance.addPostFrameCallback((_) {
-    WidgetManager.updateHomeScreenWidget(plantViewModel.plants);
     openPendingNotification();
+    connectWidgets(plantViewModel);
   });
   // What is due changes while the app sits in the background.
   AppLifecycleListener(
     onResume: () => plantViewModel.rescheduleAll(dismissShown: false),
   );
-  // Reminders and the widget carry text and colours of their own.
+  // Reminders and the widgets carry text and colours of their own.
   languageService.addListener(plantViewModel.rescheduleAll);
   themeViewModel.addListener(
     () => WidgetManager.updateHomeScreenWidget(plantViewModel.plants),

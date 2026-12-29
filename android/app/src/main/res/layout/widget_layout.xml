@@ -1,23 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- One icon and one line: before the first data, without plants or photos. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/transparent">
-
-<!-- Shown until the app has drawn the widget's first picture. -->
-<ImageView
-    android:id="@+id/widget_placeholder"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="16dp"
-    android:scaleType="centerInside"
-    android:src="@mipmap/launcher_icon"
-    android:contentDescription="@null" />
-
-<ImageView
-    android:id="@+id/widget_image"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:scaleType="fitCenter" />
-</RelativeLayout>
+    android:background="@drawable/w_tile_panel"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="12dp">
+    <ImageView android:id="@+id/icon" android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/w_plant" android:tint="#2E7D52" android:importantForAccessibility="no" />
+    <TextView android:id="@+id/label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center" android:maxLines="3" android:ellipsize="end" android:textSize="13sp" android:textColor="#101312" android:text="@string/w_open_app" android:fontFamily="sans-serif" android:textStyle="bold" />
+</LinearLayout>

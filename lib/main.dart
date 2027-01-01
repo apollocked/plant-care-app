@@ -9,7 +9,6 @@ import 'package:plant_care_app/data/services/notification_service.dart';
 import 'package:plant_care_app/data/services/storage_service.dart';
 import 'package:plant_care_app/logic/language_viewmodel.dart';
 import 'package:plant_care_app/presentation/pages/home_page.dart';
-import 'package:plant_care_app/presentation/pages/splash_page.dart';
 import 'package:plant_care_app/logic/plant_viewmodel.dart';
 import 'package:plant_care_app/logic/theme_viewmodel.dart';
 import 'package:plant_care_app/logic/widget_manager_viewmodel.dart';
@@ -17,7 +16,7 @@ import 'package:plant_care_app/presentation/pages/onboarding_page.dart';
 import 'package:provider/provider.dart';
 
 Future<void> main() async {
-  WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+  WidgetsFlutterBinding.ensureInitialized();
   final StorageService storageService = StorageService();
   final NotificationService notificationService = NotificationService();
   final PlantViewModel plantViewModel = PlantViewModel(
@@ -88,17 +87,6 @@ class AppWidget extends StatefulWidget {
 }
 
 class _AppWidgetState extends State<AppWidget> {
-  bool _showSplash = true;
-
-  @override
-  void initState() {
-    super.initState();
-    // Show the animated splash long enough to see the full animation.
-    Future.delayed(const Duration(milliseconds: 1800), () {
-      if (mounted) setState(() => _showSplash = false);
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     final ThemeViewModel themeVm = context.watch<ThemeViewModel>();
@@ -119,11 +107,9 @@ class _AppWidgetState extends State<AppWidget> {
         ...AppLocalizations.localizationsDelegates,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      home: _showSplash
-          ? const SplashPage()
-          : (widget.isFirstTime
-              ? const OnboardingPage()
-              : HomePage(storageService: widget.storageService)),
+      home: widget.isFirstTime
+          ? const OnboardingPage()
+          : HomePage(storageService: widget.storageService),
     );
   }
 }

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:plant_care_app/core/app_global.dart';
 import 'package:plant_care_app/core/l10n/app_localizations.dart';
 import 'package:plant_care_app/core/l10n/l10n.dart';
@@ -10,6 +9,7 @@ import 'package:plant_care_app/data/services/notification_service.dart';
 import 'package:plant_care_app/data/services/storage_service.dart';
 import 'package:plant_care_app/logic/language_viewmodel.dart';
 import 'package:plant_care_app/presentation/pages/home_page.dart';
+import 'package:plant_care_app/presentation/pages/splash_page.dart';
 import 'package:plant_care_app/logic/plant_viewmodel.dart';
 import 'package:plant_care_app/logic/theme_viewmodel.dart';
 import 'package:plant_care_app/logic/widget_manager_viewmodel.dart';
@@ -18,7 +18,6 @@ import 'package:provider/provider.dart';
 
 Future<void> main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
-  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   final StorageService storageService = StorageService();
   final NotificationService notificationService = NotificationService();
   final PlantViewModel plantViewModel = PlantViewModel(
@@ -40,8 +39,7 @@ Future<void> main() async {
     await themeViewModel.loadThemeMode();
     await plantViewModel.loadPlants();
   } finally {
-    // Whatever happened, never leave the user looking at the splash screen.
-    FlutterNativeSplash.remove();
+    // Whatever happened, continue to the app.
   }
   final bool isFirstTime = storageService.getIsFirstTime();
 
@@ -75,7 +73,7 @@ Future<void> main() async {
   );
 }
 
-class AppWidget extends StatelessWidget {
+class AppWidget extends StatefulWidget {
   const AppWidget({
     super.key,
     required this.isFirstTime,
@@ -84,6 +82,22 @@ class AppWidget extends StatelessWidget {
 
   final bool isFirstTime;
   final StorageService storageService;
+
+  @override
+  State<AppWidget> createState() => _AppWidgetState();
+}
+
+class _AppWidgetState extends State<AppWidget> {
+  bool _showSplash = true;
+
+  @override
+  void initState() {
+    super.initState();
+    // Show the animated splash long enough to see the full animation.
+    Future.delayed(const Duration(milliseconds: 1800), () {
+      if (mounted) setState(() => _showSplash = false);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -105,9 +119,11 @@ class AppWidget extends StatelessWidget {
         ...AppLocalizations.localizationsDelegates,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      home: isFirstTime
-          ? const OnboardingPage()
-          : HomePage(storageService: storageService),
+      home: _showSplash
+          ? const SplashPage()
+          : (widget.isFirstTime
+              ? const OnboardingPage()
+              : HomePage(storageService: widget.storageService)),
     );
   }
 }
